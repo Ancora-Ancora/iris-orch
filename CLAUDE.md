@@ -61,8 +61,26 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 ## Project
 
 IRIS is a personal and office agentic assistant, built one step at a time following a course.
-The product spec is `materiali/L7-materiali/specifica-iris.md` (a later lesson may ship a revised
-one: the newest wins, and the difference is reviewed with `/mra-roadmap`).
+Our product spec is `docs/product/iris.md`: our own version (in English, with our decisions) of the
+course's reference spec `materiali/L7-materiali/specifica-iris.md`. If a later lesson ships a
+revised reference spec, the newest wins as reference, and the differences are reviewed with
+`/mra-roadmap` and folded into `docs/product/iris.md`.
+
+## Where specs live
+
+- Course specs stay in `materiali/L<N>-materiali/` as the immutable source, in Italian: never
+  edit them.
+- Our version of each course spec lives in the orchestrator, in English: the change in
+  `openspec/changes/<change-id>/` while it is in progress, then `openspec/specs/`.
+- `openspec/specs/` is organised by capability (e.g. `llm-gateway`, `identity`, `configuration`,
+  `cli`), never by lesson: a later spec that extends an existing capability is a delta (`MODIFIED`
+  / `ADDED` requirements) on that capability, not a new spec folder.
+- Every change's `proposal.md`, and its roadmap slice, cites the source course spec by path
+  (e.g. `materiali/L7-materiali/spec-00_first_contact.md`); every scenario derived from a course
+  acceptance criterion names it (e.g. `AC5`).
+- Change ids follow the course spec: `spec-00_first_contact.md` → `00-first-contact`.
+- Decisions taken while grilling go to `docs/adr/`, terms to `GLOSSARY.md`, the slice plan to
+  `docs/roadmap/iris.md`. The identity file `SOUL.md` lives in `iris-app/`, versioned with the code.
 
 ## Course materials
 
