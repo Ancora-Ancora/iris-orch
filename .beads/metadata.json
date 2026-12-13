@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "iris",
+  "project_id": "e9ca2b39-20a9-45cd-b4a9-a2e8ba446d2c"
+}
