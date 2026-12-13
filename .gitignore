@@ -7,3 +7,11 @@ materiali/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# mra-flow
+.worktrees/
+handoff/
+.beads/issues.jsonl
+.mra-flow/drift-state.json
+.mra-flow/update-state.json
+/iris-app/
