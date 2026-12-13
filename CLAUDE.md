@@ -61,18 +61,30 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 ## Project
 
 IRIS is a personal and office agentic assistant, built one step at a time following a course.
-The product spec is `materiali/L7-materiali/specifica-iris.md`; each course step has an executable
-spec (`materiali/<lesson>/spec-NN_*.md`) that becomes one OpenSpec change, a slice of the IRIS
-roadmap initiative.
+The product spec is `materiali/L7-materiali/specifica-iris.md` (a later lesson may ship a revised
+one: the newest wins, and the difference is reviewed with `/mra-roadmap`).
 
 ## Course materials
 
+The course arrives one lesson at a time. Each lesson is a folder `materiali/L<N>-materiali/`
+(`L7-materiali` is the first) holding one or more executable specs `spec-NN_<name>.md`, each
+usually with a reference solution folder `NN_<name>/` next to it, plus notebooks, exercises and a
+handout.
+
+- One spec `spec-NN_<name>.md` = one OpenSpec change = one slice of the IRIS roadmap initiative.
+  `NN` gives the order; a spec's *Contesto* section names the state it requires, i.e. the slices
+  it depends on.
+- When a new lesson folder appears, run `/mra-roadmap` (revise) to add its specs as slices before
+  grilling any of them.
 - `materiali/` is local only and git-ignored: never commit it, never copy it into a repo.
-- The course specs (`spec-NN_*.md`, `specifica-iris.md`, `esercitazioni.md`) are inputs for
-  `/mra-grill` and `/mra-propose`: read them freely.
-- Reference solutions (e.g. `materiali/L7-materiali/00_first_contact/`) must NOT be read, searched
-  or copied before `/mra-verify` of the matching change has passed. Afterwards they may be read only
-  to compare against our implementation, and differences are reported, not silently copied.
+- The course specs (`spec-NN_*.md`, `specifica-iris.md`, `esercitazioni.md`, `LEGGIMI.md`) are
+  inputs for `/mra-roadmap`, `/mra-grill` and `/mra-propose`: read them freely.
+- Reference solutions (any `materiali/*/NN_<name>/` folder) must NOT be read, searched or copied
+  before `/mra-verify` of the matching change has passed. Exclude them from searches over
+  `materiali/` (e.g. grep only `*.md` at the lesson folder's top level). Afterwards they may be
+  read only to compare against our implementation; differences are reported, not silently copied.
+  A later step's solution also contains earlier steps' code: the rule applies to every solution
+  whose change is not yet verified.
 - Contracts declared in a course spec (signatures in its *Contratti* section) are fixed: later
   steps build on them.
 
