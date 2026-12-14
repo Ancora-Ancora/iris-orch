@@ -1,0 +1,116 @@
+---
+initiative: iris
+title: IRIS, personal and office agentic assistant
+status: active
+epic: iris-aex
+created: 2026-12-13
+---
+
+# IRIS, personal and office agentic assistant
+
+## Destination
+
+The whole IRIS product of `materiali/L7-materiali/specifica-iris.md` (our version: `docs/product/iris.md`) exists: the 14 capabilities of its section 4, with success criteria CS1–CS9 verified, built one course step at a time.
+
+## Scope
+
+- In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-app/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise.
+- Expected later slices (no rows until their course specs arrive, since the course decides the cut): structured output and self-correction; tools; multi-step loop that always stops; long-conversation context; memory across sessions; evaluation suite and telemetry; document search with citations; images and PDFs; personal/professional modes via profiles, skills and MCP; deferred and recurring work with human approval; resistance to misuse; online (web app, Telegram, users, versions, monitoring); sub-agent delegation.
+- Out: what section 5 of the reference spec excludes (image generation, video processing, binding medical, legal or financial advice); features of our own the course does not ask for (only through an explicit revise, as a slice of their own); the reference solutions (comparison only, after `/mra-verify`); notebooks, Python refreshers and the handout (study material, not product).
+
+## Actors and constraints
+
+Actors: the daily user (the developer, in personal or professional mode); the builder (the developer with the agent); several online users, only from the "online" capability on (CS7: separate data). Until that slice IRIS is single-user and no slice prepares multi-user abstractions ahead of it.
+
+Constraints binding every slice:
+
+1. Python, in the one code repo `app` (`iris-app`).
+2. OpenAI (Responses API) as reference provider and default, always behind `LLMProvider`; model chosen by configuration. Claude is an additional provider, selected by configuration (ADR-0003).
+3. Credentials outside the code and outside the repo.
+4. By hand first, frameworks later: no agent framework until a course spec asks for one, and then behind the same contracts (CS9).
+5. Memory and state in a format readable with a standard tool.
+6. Tests never hit the network; live runs are separate and their outcome recorded, never retried until the first success.
+7. The prompt is not a security boundary: defences live in tools, permissions and isolation.
+8. The signatures in each course spec's *Contratti* are fixed; later slices extend them, never change them.
+9. Every tool declares its level on the risk scale (read-only, side effect, critical) or is not registered; critical actions always need explicit human approval (CS2).
+10. External dependencies only those the slice's spec allows; `anthropic` is allowed from `anthropic-provider` on, loaded only when that provider is selected.
+
+No deadline: the course sets the pace, one lesson at a time.
+
+## Decisions
+
+- ADR-0001 One evolving `iris` package, not one package per course step: one package extended in place, git history instead of per-step folders.
+- ADR-0002 `LLMResponse` built positionally in the contract's field order, with no defaults.
+- ADR-0003 Claude is an additional Provider; OpenAI stays the default and the course reference.
+- Glossary: **Identity**, **Mode**, **Gateway**, **Provider**, **Canonical response**, **Live run**.
+
+## Slicing rule
+
+One course spec = one slice = one change; change id from the spec name (`spec-00_first_contact.md` → `00-first-contact`), order from `NN`, dependencies from the spec's *Contesto*. Every slice ships alone: its spec's ACs verified and the network-free tests green. A spec estimated XL is split into `NN-<name>-a`, `NN-<name>-b`, each citing the same source spec, with a Log line. Slices of our own only through an explicit revise. The *Contract* column (interfaces between repos) is always `no` while there is one code repo; the course contracts are tracked inside each slice.
+
+## Size scale
+
+| Size | Hours | Meaning |
+|---|---|---|
+| S | 2–4 | one repo, no contract change, no new screen |
+| M | 4–8 | one or two repos, or one or two new screens, or a small optional contract addition |
+| L | 8–14 | several repos with a contract change, or a new pattern (lists, upload, role-scoped editing), or a new capability |
+| XL | > 14 | too large for one change: split it |
+
+## Slices
+
+| # | Change id | Goal | Repos | Contract | Depends on | UI preview | Size | Estimate (h) | Confidence | Revised (h) | Status | Epic | Start (UTC) | End (UTC) | Actual (h) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 00-first-contact | IRIS answers one question via an LLM, with an identity loaded from SOUL.md and the provider isolated behind LLMProvider | app | no | – | – | L | 8–14 | medium | 9–13 | done | iris-aex.1 | 2026-12-13 18:23 | 2026-12-14 16:11 | 1.2 |
+| 2 | anthropic-provider | IRIS can run on Claude: an Anthropic Provider behind LLMProvider, selected by IRIS_PROVIDER; AC1/AC5 of 00-first-contact proven live on Claude | app | no | 1 | – | M | 4–8 | medium |  | planned | iris-aex.2 |  |  |  |
+
+## Actuals by phase
+
+Effective hours per phase, written by `mra-effort record` at archive.
+
+| Change id | grill | prototype | research | propose | track | build | verify | fix | update | archive | hotfix | other | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 00-first-contact | 0.2 |  |  | 0.1 | 0.1 | 0.5 | 0.3 | 0.1 | 0 |  |  |  | 1.2 |
+
+## Total
+
+- Estimate: 12–22 h
+- Forecast: 5.2–9.2 h
+- Progress: 1/2 slices; actual 1.2 h vs. estimated 8–14 h
+- Period: 2026-12-13 18:23 → in progress (UTC)
+
+## Assumptions
+
+- One developer working with the agent; hours are effective hours from `/mra-grill` to `/mra-archive`.
+- The constraints above hold for every slice; no framework or extra dependency beyond what each spec allows.
+- `00-first-contact` is greenfield: its estimate includes package setup, the test harness, the commands in `iris-app/CLAUDE.md` and writing `docs/product/iris.md`.
+- No reference class yet: the first done slice calibrates the scale for the next ones.
+- `anthropic-provider` reuses the Provider pattern, harness and configuration of `00-first-contact` (about a third of its work), hence M.
+- An Anthropic API key (separate from a Claude subscription) is available for its live runs.
+- Actuals come from the orchestrator's session logs only; work run in other sessions (e.g. started inside a worktree or another project folder) is not counted, so actuals may be low. `00-first-contact` measured 1.2 h against 8–14 h: treat it with care as a reference class. Unattributed stretches left out of its actual: project and mra-flow setup, the first `/mra-roadmap`, a status question, the `anthropic-provider` roadmap session.
+
+## Risks and open points
+
+- [slice 1] Write `docs/product/iris.md` first (our English product spec, section 9 questions left open).
+- [slice 1] Our `SOUL.md` (personal mode): language, tone, the "no memory yet" lines.
+- [slice 1] Configuration loading with only `openai` and `pytest` allowed (`.env` parsed by hand?).
+- [slice 1] CLI flags from the exercises: `--verbose`, `--model`, `--identity`, `IRIS_IDENTITY`.
+- [slice 1] How the live run outcome (AC1, AC5) is recorded.
+- [slice 1] Package setup and test command recorded in `iris-app/CLAUDE.md`.
+- [all] Course model names (`gpt-6-luna`, `gpt-6.1-sol`, `gpt-6-astra`) change often; live runs may need another model.
+- [slice 1] Live runs of AC1/AC5 deferred to slice 2 (no OpenAI key; `iris-aex.1.26` deferred): slice 1 is archived without them.
+- [slice 2] Default Claude model, and how `IRIS_MODEL` defaults per provider.
+- [slice 2] Key variable (`ANTHROPIC_API_KEY`) and a per-provider key in `Settings`.
+- [slice 2] `max_tokens`, required by the Messages API: value, configurable or not.
+- [slice 2] `stop_reason` → `FINISH_REASONS` mapping (`end_turn`, `max_tokens`, `tool_use`, `refusal`, ...).
+- [slice 2] System messages → `system` parameter; no retries, as for OpenAI.
+- [slice 2] A provider column in `docs/live-runs.md`; AC1/AC5 of slice 1 run live on Claude and recorded.
+- [all] Declare `ui_paths` for `app` when the web app slice arrives (its UI preview is `prototype`).
+- [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
+
+## Log
+
+- 2026-12-13 created: initiative `iris` from lesson L7 (`specifica-iris.md`, `spec-00_first_contact.md`); one slice, later slices added per lesson.
+- 2026-12-14 revised (trigger: roadmap impact from verify of `00-first-contact`): added slice 2 `anthropic-provider` (M, 4–8 h, medium), our own slice, depends on slice 1; ADR-0003; live runs of AC1/AC5 moved from slice 1 to slice 2.
+- 2026-12-14 00-first-contact: processed roadmap impact (verify 2026-12-14): new slice `anthropic-provider` added as row 2; slice 1 archives without live runs (`iris-aex.1.26` deferred to slice 2).
+- 2026-12-14 00-first-contact done: actual 1.2 h vs. estimate 8–14 h (-91%); live runs AC1/AC5 deferred to `anthropic-provider`.

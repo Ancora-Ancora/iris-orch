@@ -91,7 +91,8 @@ handout.
 
 - One spec `spec-NN_<name>.md` = one OpenSpec change = one slice of the IRIS roadmap initiative.
   `NN` gives the order; a spec's *Contesto* section names the state it requires, i.e. the slices
-  it depends on.
+  it depends on. The one exception: a spec estimated XL is split by `/mra-roadmap` into
+  `NN-<name>-a`, `NN-<name>-b`, ..., each citing the same source spec, with a Log line.
 - When a new lesson folder appears, run `/mra-roadmap` (revise) to add its specs as slices before
   grilling any of them.
 - `materiali/` is local only and git-ignored: never commit it, never copy it into a repo.
