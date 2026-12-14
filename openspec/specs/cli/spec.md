@@ -17,10 +17,16 @@ The command line is IRIS's minimal entry point: it asks the model one question, 
 - **AND** the exit code is 0
 
 #### Scenario: Live answer (AC1)
-- **GIVEN** a real API key
-- **WHEN** a question is asked in a live run
+- **GIVEN** real credentials for a provider
+- **WHEN** a question is asked in a live run through that provider
 - **THEN** a non-empty answer is printed
-- **AND** the run's model and outcome are recorded
+- **AND** the run's provider, model and outcome are recorded
+
+#### Scenario: Live runs per provider
+- **GIVEN** credentials for one provider and none for the other
+- **WHEN** the live runs are started
+- **THEN** they run for the provider with credentials
+- **AND** they are skipped, not failed, for the provider without
 
 ### Requirement: Command-line options
 The entry point SHALL accept `--model` and `--identity` to override the configured model and identity for one run, and `--verbose` to print, after the answer, one line on standard error of the form `[model=<model> identity=<file> tokens in=<n> out=<n> finish=<reason>]`.

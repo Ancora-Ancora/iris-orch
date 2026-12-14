@@ -1,3 +1,7 @@
+---
+status: accepted
+---
+
 # Claude is an additional Provider; OpenAI stays the default and the course reference
 
 The course fixes OpenAI (Responses API) as IRIS's reference provider and allows only the `openai` library. We have no OpenAI key and want IRIS to run on Claude, so we add an Anthropic Provider behind the same Gateway, selected by configuration (`IRIS_PROVIDER`), while OpenAI stays the default and the provider every course spec, test and acceptance criterion is written against.

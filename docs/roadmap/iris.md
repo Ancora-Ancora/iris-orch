@@ -62,7 +62,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | # | Change id | Goal | Repos | Contract | Depends on | UI preview | Size | Estimate (h) | Confidence | Revised (h) | Status | Epic | Start (UTC) | End (UTC) | Actual (h) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 00-first-contact | IRIS answers one question via an LLM, with an identity loaded from SOUL.md and the provider isolated behind LLMProvider | app | no | – | – | L | 8–14 | medium | 9–13 | done | iris-aex.1 | 2026-12-13 18:23 | 2026-12-14 16:11 | 1.2 |
-| 2 | anthropic-provider | IRIS can run on Claude: an Anthropic Provider behind LLMProvider, selected by IRIS_PROVIDER; AC1/AC5 of 00-first-contact proven live on Claude | app | no | 1 | – | M | 4–8 | medium |  | planned | iris-aex.2 |  |  |  |
+| 2 | anthropic-provider | IRIS can run on Claude: an Anthropic Provider behind LLMProvider, selected by IRIS_PROVIDER; AC1/AC5 of 00-first-contact proven live on Claude | app | no | 1 | – | M | 4–8 | medium | 4–7 | done | iris-aex.2 | 2026-12-14 16:02 | 2026-12-14 16:55 | 0.8 |
 
 ## Actuals by phase
 
@@ -71,13 +71,14 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | Change id | grill | prototype | research | propose | track | build | verify | fix | update | archive | hotfix | other | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 00-first-contact | 0.2 |  |  | 0.1 | 0.1 | 0.5 | 0.3 | 0.1 | 0 |  |  |  | 1.2 |
+| anthropic-provider | 0.1 |  |  | 0.1 | 0 | 0.3 | 0.1 | 0 | 0 | 0.1 |  | 0.1 | 0.8 |
 
 ## Total
 
 - Estimate: 12–22 h
-- Forecast: 5.2–9.2 h
-- Progress: 1/2 slices; actual 1.2 h vs. estimated 8–14 h
-- Period: 2026-12-13 18:23 → in progress (UTC)
+- Forecast: 2–2 h
+- Progress: 2/2 slices; actual 2 h vs. estimated 12–22 h
+- Period: 2026-12-13 18:23 → 2026-12-14 16:55 (UTC)
 
 ## Assumptions
 
@@ -114,3 +115,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-14 revised (trigger: roadmap impact from verify of `00-first-contact`): added slice 2 `anthropic-provider` (M, 4–8 h, medium), our own slice, depends on slice 1; ADR-0003; live runs of AC1/AC5 moved from slice 1 to slice 2.
 - 2026-12-14 00-first-contact: processed roadmap impact (verify 2026-12-14): new slice `anthropic-provider` added as row 2; slice 1 archives without live runs (`iris-aex.1.26` deferred to slice 2).
 - 2026-12-14 00-first-contact done: actual 1.2 h vs. estimate 8–14 h (-91%); live runs AC1/AC5 deferred to `anthropic-provider`.
+- 2026-12-14 anthropic-provider done: actual 0.8 h vs. estimate 4–8 h (-90%); live runs AC1/AC5 on Claude and OpenAI still deferred (`iris-aex.1.26`, now under the initiative epic: needs credentials).
