@@ -1,5 +1,5 @@
 {
-  "version": "0.1.48",
+  "version": "0.1.50",
   "files": {
     ".claude/skills/mra-archive/SKILL.md": "cf6211b071dbc7e46efe899ce78a3e097fa86311f07036f3e54be1855adc31e1",
     ".claude/skills/mra-build/SKILL.md": "35497810490dc93109888d4d1fa4bd60105b4c8e551a44fda3d8c190edcd8fab",
