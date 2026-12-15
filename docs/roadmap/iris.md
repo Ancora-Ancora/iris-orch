@@ -14,8 +14,8 @@ The whole IRIS product of `materiali/L7-materiali/specifica-iris.md` (our versio
 
 ## Scope
 
-- In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-app/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise.
-- Expected later slices (no rows until their course specs arrive, since the course decides the cut): structured output and self-correction; tools; multi-step loop that always stops; long-conversation context; memory across sessions; evaluation suite and telemetry; document search with citations; images and PDFs; personal/professional modes via profiles, skills and MCP; deferred and recurring work with human approval; resistance to misuse; online (web app, Telegram, users, versions, monitoring); sub-agent delegation.
+- In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-app/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise; our own slice `verbose-provider` (the `--verbose` line names the provider, from issue `iris-4ub`), added by explicit revise; lesson L8 (`spec-01_structured_output.md`) as slice `01-structured-output`.
+- Expected later slices (no rows until their course specs arrive, since the course decides the cut): tools; multi-step loop that always stops; long-conversation context; memory across sessions; evaluation suite and telemetry; document search with citations; images and PDFs; personal/professional modes via profiles, skills and MCP; deferred and recurring work with human approval; resistance to misuse; online (web app, Telegram, users, versions, monitoring); sub-agent delegation.
 - Out: what section 5 of the reference spec excludes (image generation, video processing, binding medical, legal or financial advice); features of our own the course does not ask for (only through an explicit revise, as a slice of their own); the reference solutions (comparison only, after `/mra-verify`); notebooks, Python refreshers and the handout (study material, not product).
 
 ## Actors and constraints
@@ -33,7 +33,7 @@ Constraints binding every slice:
 7. The prompt is not a security boundary: defences live in tools, permissions and isolation.
 8. The signatures in each course spec's *Contratti* are fixed; later slices extend them, never change them.
 9. Every tool declares its level on the risk scale (read-only, side effect, critical) or is not registered; critical actions always need explicit human approval (CS2).
-10. External dependencies only those the slice's spec allows; `anthropic` is allowed from `anthropic-provider` on, loaded only when that provider is selected.
+10. External dependencies only those the slice's spec allows; `anthropic` is allowed from `anthropic-provider` on, loaded only when that provider is selected; `pydantic` (v2) is allowed from `01-structured-output` on, for domain schemas and output validation (ADR-0004).
 
 No deadline: the course sets the pace, one lesson at a time.
 
@@ -42,6 +42,7 @@ No deadline: the course sets the pace, one lesson at a time.
 - ADR-0001 One evolving `iris` package, not one package per course step: one package extended in place, git history instead of per-step folders.
 - ADR-0002 `LLMResponse` built positionally in the contract's field order, with no defaults.
 - ADR-0003 Claude is an additional Provider; OpenAI stays the default and the course reference.
+- ADR-0004 Pydantic v2 for domain schemas, as the course contracts require (from `01-structured-output` on).
 - Glossary: **Identity**, **Mode**, **Gateway**, **Provider**, **Canonical response**, **Live run**.
 
 ## Slicing rule
@@ -63,6 +64,8 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 00-first-contact | IRIS answers one question via an LLM, with an identity loaded from SOUL.md and the provider isolated behind LLMProvider | app | no | – | – | L | 8–14 | medium | 9–13 | done | iris-aex.1 | 2026-12-13 18:23 | 2026-12-14 16:11 | 1.2 |
 | 2 | anthropic-provider | IRIS can run on Claude: an Anthropic Provider behind LLMProvider, selected by IRIS_PROVIDER; AC1/AC5 of 00-first-contact proven live on Claude | app | no | 1 | – | M | 4–8 | medium | 4–7 | done | iris-aex.2 | 2026-12-14 16:02 | 2026-12-14 16:55 | 0.8 |
+| 3 | verbose-provider | The --verbose line names the provider | app | no | 2 | – | S | 0.3–1 | high | 0.3–1 | done | iris-aex.3 | 2026-12-14 17:14 | 2026-12-15 20:52 | 0.3 |
+| 4 | 01-structured-output | Model output becomes validated domain data (notes, reminders, contacts, agent response), retried with the error in context within a limit; a deterministic local mock store | app | no | 1 | – | L | 1–3 | medium |  | planned | iris-aex.4 |  |  |  |
 
 ## Actuals by phase
 
@@ -72,13 +75,14 @@ Effective hours per phase, written by `mra-effort record` at archive.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 00-first-contact | 0.2 |  |  | 0.1 | 0.1 | 0.5 | 0.3 | 0.1 | 0 |  |  |  | 1.2 |
 | anthropic-provider | 0.1 |  |  | 0.1 | 0 | 0.3 | 0.1 | 0 | 0 | 0.1 |  | 0.1 | 0.8 |
+| verbose-provider | 0 |  |  | 0 | 0 | 0.1 | 0 |  |  |  | 0 |  | 0.3 |
 
 ## Total
 
-- Estimate: 12–22 h
-- Forecast: 2–2 h
-- Progress: 2/2 slices; actual 2 h vs. estimated 12–22 h
-- Period: 2026-12-13 18:23 → 2026-12-14 16:55 (UTC)
+- Estimate: 13.3–26 h
+- Forecast: 3.3–5.3 h
+- Progress: 3/4 slices; actual 2.3 h vs. estimated 12.3–23 h
+- Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
 
@@ -89,6 +93,9 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - `anthropic-provider` reuses the Provider pattern, harness and configuration of `00-first-contact` (about a third of its work), hence M.
 - An Anthropic API key (separate from a Claude subscription) is available for its live runs.
 - Actuals come from the orchestrator's session logs only; work run in other sessions (e.g. started inside a worktree or another project folder) is not counted, so actuals may be low. `00-first-contact` measured 1.2 h against 8–14 h: treat it with care as a reference class. Unattributed stretches left out of its actual: project and mra-flow setup, the first `/mra-roadmap`, a status question, the `anthropic-provider` roadmap session.
+
+- Slices 3 and 4 are sized from the actuals of slices 1 and 2 (about a tenth of their scale ranges), not from the size scale: Size names the cut, *Estimate (h)* follows the reference class. The upper bounds leave room for hours the session logs may miss.
+- The live run of slice 4 needs credentials, like `iris-aex.1.26`; without them the slice archives without it.
 
 ## Risks and open points
 
@@ -106,6 +113,16 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 2] `stop_reason` → `FINISH_REASONS` mapping (`end_turn`, `max_tokens`, `tool_use`, `refusal`, ...).
 - [slice 2] System messages → `system` parameter; no retries, as for OpenAI.
 - [slice 2] A provider column in `docs/live-runs.md`; AC1/AC5 of slice 1 run live on Claude and recorded.
+- [slice 3] Position of the provider field in the `--verbose` line (proposed: `provider=` first); MODIFIED requirement 'Command-line options' on the cli spec; attach `iris-4ub` to the epic at `/mra-track`.
+- [slice 4] `pydantic` dependency and the update of `iris-app/CLAUDE.md` and `pyproject.toml` (ADR-0004).
+- [slice 4] Capability names (e.g. `structured-output`, `mock-backend`).
+- [slice 4] Entry points beyond the contracts: `structured_hello`, `demo_recupero`, `python -m iris.mock_backend`.
+- [slice 4] Retry outside the gateway ("do not change the gateway beyond what recovery needs"), working on both providers.
+- [slice 4] `parse` tolerance (a Markdown code fence around JSON), one log line per attempt, a token estimate when attempts run out.
+- [slice 4] Exercise 2 (a data type of our own) in scope or not.
+- [slice 4] Live run of the retry: separate and recorded.
+- [slice 4] module design: `iris/harness/output_parser` (the generate, validate, correct loop the tools step reuses).
+- [slice 4] module design: `iris/mock_backend/store` (the store the tools step acts on).
 - [all] Declare `ui_paths` for `app` when the web app slice arrives (its UI preview is `prototype`).
 - [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
 
@@ -116,3 +133,6 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-14 00-first-contact: processed roadmap impact (verify 2026-12-14): new slice `anthropic-provider` added as row 2; slice 1 archives without live runs (`iris-aex.1.26` deferred to slice 2).
 - 2026-12-14 00-first-contact done: actual 1.2 h vs. estimate 8–14 h (-91%); live runs AC1/AC5 deferred to `anthropic-provider`.
 - 2026-12-14 anthropic-provider done: actual 0.8 h vs. estimate 4–8 h (-90%); live runs AC1/AC5 on Claude and OpenAI still deferred (`iris-aex.1.26`, now under the initiative epic: needs credentials).
+- 2026-12-14 revised (trigger: lesson L8 arrived, and a roadmap impact from the hotfix of `iris-4ub`): added slice 3 `verbose-provider` (S, 0.3–1 h, high), our own slice, depends on slice 2; added slice 4 `01-structured-output` (L, 1–3 h, medium) from `materiali/L8-materiali/spec-01_structured_output.md`, depends on slice 1, kept as one slice; ADR-0004 (Pydantic v2); estimates of slices 3–4 from the actuals of slices 1–2.
+- 2026-12-14 anthropic-provider: processed roadmap impact (hotfix 2026-12-14): new slice `verbose-provider` added as row 3 (the `--verbose` format is fixed by the cli spec, so `iris-4ub` was escalated out of the hotfix path; note recorded on the initiative epic `iris-aex`, since the epic of `anthropic-provider` is closed).
+- 2026-12-15 verbose-provider done: actual 0.3 h vs. estimate 0.3–1 h (-70%); includes the hotfix attempt on `iris-4ub` that became this slice; roadmap sessions, the `iris-zst` hotfix and unrelated stretches left out.
