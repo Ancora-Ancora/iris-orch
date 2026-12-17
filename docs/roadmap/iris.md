@@ -67,7 +67,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 2 | anthropic-provider | IRIS can run on Claude: an Anthropic Provider behind LLMProvider, selected by IRIS_PROVIDER; AC1/AC5 of 00-first-contact proven live on Claude | app | no | 1 | – | M | 4–8 | medium | 4–7 | done | iris-aex.2 | 2026-12-14 16:02 | 2026-12-14 16:55 | 0.8 |
 | 3 | verbose-provider | The --verbose line names the provider | app | no | 2 | – | S | 0.3–1 | high | 0.3–1 | done | iris-aex.3 | 2026-12-14 17:14 | 2026-12-15 20:52 | 0.3 |
 | 4 | 01-structured-output | Model output becomes validated domain data (notes, reminders, contacts, agent response), retried with the error in context within a limit; a deterministic local mock store | app | no | 1 | – | L | 1–3 | medium | 1–2 | done | iris-aex.4 | 2026-12-15 20:56 | 2026-12-16 18:17 | 1.1 |
-| 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | | planned | iris-aex.5 | | | |
+| 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | 1.5–3 | proposed | iris-aex.5 | | | |
 
 ## Actuals by phase
 
@@ -83,7 +83,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 ## Total
 
 - Estimate: 14.8–29.5 h
-- Forecast: 4.9–6.9 h
+- Forecast: 4.9–6.4 h
 - Progress: 4/5 slices; actual 3.4 h vs. estimated 13.3–26 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
