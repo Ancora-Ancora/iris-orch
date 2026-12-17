@@ -2,13 +2,13 @@
 
 ## 1. app: rules on text and JSON from the model
 
-- [ ] 1.1 [app] Add `iris/schemas/text.py` (refused characters, blank text) and apply it to `Text` in `iris/schemas/domain.py`, with `parse_instant(text)` exposing the existing date rule (closes `iris-mjt`); verify with unit tests in `tests/test_text.py` and `tests/test_domain.py`
+- [x] 1.1 [app] Add `iris/schemas/text.py` (refused characters, blank text) and apply it to `Text` in `iris/schemas/domain.py`, with `parse_instant(text)` exposing the existing date rule (closes `iris-mjt`); verify with unit tests in `tests/test_text.py` and `tests/test_domain.py`
   Covers: No field left unset / Missing field (AC6)
   Covers: No field left unset / Null or blank value (AC6)
   Covers: No field left unset / Explicit empty list
   Covers: Invisible characters refused / Character refused
   Covers: Invisible characters refused / Visible text accepted
-- [ ] 1.2 [app] Add `iris/harness/problems.py` (`describe`, `one_line`, `duplicate_keys`) and use it in `parse`, with `one_line` still importable from `iris/harness/output_parser.py` (closes `iris-h7e`, `iris-6q6`); verify with unit tests in `tests/test_problems.py` and `tests/test_output_parser.py`
+- [x] 1.2 [app] Add `iris/harness/problems.py` (`describe`, `one_line`, `duplicate_keys`) and use it in `parse`, with `one_line` still importable from `iris/harness/output_parser.py` (closes `iris-h7e`, `iris-6q6`); verify with unit tests in `tests/test_problems.py` and `tests/test_output_parser.py`
   Depends on: 1.1
   Covers: Strict conversion / Unknown field
   Covers: Strict conversion / Wrong type is not converted
@@ -21,7 +21,7 @@
 
 ## 2. app: providers with tools
 
-- [ ] 2.1 [app] In `iris/providers/openai_provider.py` send `tools` and translate assistant messages with `tool_calls` and `tool` messages into `function_call` and `function_call_output` items; report `length`, `content_filter` or `other` for an incomplete answer even when it holds calls; document the `tool` role and the neutral tool format in `iris/harness/gateway.py`; verify with unit tests in `tests/test_openai_provider.py` on the request built for an injected fake client
+- [x] 2.1 [app] In `iris/providers/openai_provider.py` send `tools` and translate assistant messages with `tool_calls` and `tool` messages into `function_call` and `function_call_output` items; report `length`, `content_filter` or `other` for an incomplete answer even when it holds calls; document the `tool` role and the neutral tool format in `iris/harness/gateway.py`; verify with unit tests in `tests/test_openai_provider.py` on the request built for an injected fake client
   Covers: Common provider interface / A second provider needs no change to the caller (AC2)
   Covers: Common provider interface / The entry point references no vendor (AC2)
   Covers: Canonical response / Normalized response exposes content, usage and finish reason (AC3)
@@ -35,7 +35,7 @@
   Covers: Tools in a request / No tools offered
   Covers: Tool calls and outcomes in a conversation / Outcomes sent to OpenAI
   Covers: Tool calls and outcomes in a conversation / Assistant message without text
-- [ ] 2.2 [app] In `iris/providers/anthropic_provider.py` send `tools`, translate calls and outcomes into `tool_use` and grouped `tool_result` blocks, and for a conversation with calls but no Tool offered declare only the names already called with `tool_choice` none; verify with unit tests in `tests/test_anthropic_provider.py` on the request built for an injected fake client
+- [x] 2.2 [app] In `iris/providers/anthropic_provider.py` send `tools`, translate calls and outcomes into `tool_use` and grouped `tool_result` blocks, and for a conversation with calls but no Tool offered declare only the names already called with `tool_choice` none; verify with unit tests in `tests/test_anthropic_provider.py` on the request built for an injected fake client
   Covers: Canonical response / Answer with tool calls
   Covers: Common finish-reason vocabulary / Truncated answer with tool calls
   Covers: Claude answer normalization / Text parts become the content
@@ -51,12 +51,12 @@
 
 ## 3. app: registry and tools
 
-- [ ] 3.1 [app] Add the Outbox to `iris/mock_backend/store.py` (`Message` schema, `add_message`, `list_messages`, snapshot, reset) and the simulated pages in `iris/mock_backend/search.py`; verify with unit tests in `tests/test_store.py` and `tests/test_search.py`
+- [x] 3.1 [app] Add the Outbox to `iris/mock_backend/store.py` (`Message` schema, `add_message`, `list_messages`, snapshot, reset) and the simulated pages in `iris/mock_backend/search.py`; verify with unit tests in `tests/test_store.py` and `tests/test_search.py`
   Depends on: 1.1
   Covers: Outbox / Message kept
   Covers: Outbox / Outbox reset
   Covers: Outbox / Invalid message refused
-- [ ] 3.2 [app] Add `jsonschema>=4.20,<5` to `pyproject.toml` and `requirements.txt` and to the dependency rule of `CLAUDE.md` and `README.md` (ADR-0005, orchestrator); add `iris/schemas/tools.py` (`RiskLevel`, `ToolSpec`, `ToolResult`) and `iris/tools/registry.py` per the design's interface; verify with `pip install -e '.[dev]'` and unit tests in `tests/test_registry.py`
+- [x] 3.2 [app] Add `jsonschema>=4.20,<5` to `pyproject.toml` and `requirements.txt` and to the dependency rule of `CLAUDE.md` and `README.md` (ADR-0005, orchestrator); add `iris/schemas/tools.py` (`RiskLevel`, `ToolSpec`, `ToolResult`) and `iris/tools/registry.py` per the design's interface; verify with `pip install -e '.[dev]'` and unit tests in `tests/test_registry.py`
   Depends on: 1.2
   Covers: Declared tools / Declared tool is listed
   Covers: Declared tools / Incomplete declaration refused
@@ -67,7 +67,7 @@
   Covers: Arguments checked before running / Unknown tool
   Covers: Uniform outcome / Successful outcome
   Covers: Uniform outcome / Tool that fails
-- [ ] 3.3 [app] Add the five Tools, one module each in `iris/tools/` with `SPEC` and `make(store)`, and `build_registry(store)` in `iris/tools/__init__.py`; verify with unit tests in `tests/test_tools.py` running each Tool through the registry on a new store
+- [x] 3.3 [app] Add the five Tools, one module each in `iris/tools/` with `SPEC` and `make(store)`, and `build_registry(store)` in `iris/tools/__init__.py`; verify with unit tests in `tests/test_tools.py` running each Tool through the registry on a new store
   Depends on: 3.1, 3.2
   Covers: Initial tools / Risk levels match the effects (AC2)
   Covers: Recall is a declared placeholder / Recall returns nothing (AC6)
@@ -84,7 +84,7 @@
 
 ## 4. app: approval and turn
 
-- [ ] 4.1 [app] Add `iris/gates/approval.py` (`ApprovalGate`, `ask_on_terminal`, `deny_all`) per the design's interface; verify with unit tests in `tests/test_approval.py`, with simulated terminal, pipe, end of input and interruption
+- [x] 4.1 [app] Add `iris/gates/approval.py` (`ApprovalGate`, `ask_on_terminal`, `deny_all`) per the design's interface; verify with unit tests in `tests/test_approval.py`, with simulated terminal, pipe, end of input and interruption
   Depends on: 3.3
   Covers: The person sees the real effect / Question for a message
   Covers: The person sees the real effect / Text imitating the question
@@ -94,7 +94,7 @@
   Covers: Only an explicit yes approves / Answer typed before the question
   Covers: No approval without a terminal / Yes from a pipe
   Covers: No approval without a terminal / Question nobody can see
-- [ ] 4.2 [app] Add `iris/harness/tool_turn.py` (`run_turn`, `TurnResult`, `Outcome`, `MAX_CALLS`, one log line per call); verify with unit tests in `tests/test_tool_turn.py` with `FakeProvider` counting requests, questions and messages sent, and a test that no other module of the package calls `registry.execute`
+- [x] 4.2 [app] Add `iris/harness/tool_turn.py` (`run_turn`, `TurnResult`, `Outcome`, `MAX_CALLS`, one log line per call); verify with unit tests in `tests/test_tool_turn.py` with `FakeProvider` counting requests, questions and messages sent, and a test that no other module of the package calls `registry.execute`
   Depends on: 4.1
   Covers: One turn, no loop / No tool needed
   Covers: One turn, no loop / Tool asked for (AC1)
@@ -114,10 +114,10 @@
 
 ## 5. app: identity and commands
 
-- [ ] 5.1 [app] Rewrite the rules, boundaries and limits of `SOUL.md` so that they hold with and without Tools; verify with unit tests in `tests/test_identity_files.py`
+- [x] 5.1 [app] Rewrite the rules, boundaries and limits of `SOUL.md` so that they hold with and without Tools; verify with unit tests in `tests/test_identity_files.py`
   Covers: Personal-mode identity / SOUL.md declares its current limits
   Covers: Personal-mode identity / SOUL.md holds with and without tools
-- [ ] 5.2 [app] Add `iris/harness/now.py` (date line moved from `iris/structured_hello.py`, same output) and `iris/tools_hello.py` (`--model`, `--identity`, `--nega`, `--verbose`, effects on standard error also on failure), naming no vendor, and complete `README.md` (step description, usage, requirement map of `spec-02_tools_approval.md`) and the commands and contracts in `CLAUDE.md`; verify with unit tests in `tests/test_tools_hello.py` driving `main(argv)` with a simulated provider
+- [x] 5.2 [app] Add `iris/harness/now.py` (date line moved from `iris/structured_hello.py`, same output) and `iris/tools_hello.py` (`--model`, `--identity`, `--nega`, `--verbose`, effects on standard error also on failure), naming no vendor, and complete `README.md` (step description, usage, requirement map of `spec-02_tools_approval.md`) and the commands and contracts in `CLAUDE.md`; verify with unit tests in `tests/test_tools_hello.py` driving `main(argv)` with a simulated provider
   Depends on: 4.2, 5.1
   Covers: Ask with tools / Reminder asked for
   Covers: Ask with tools / Message denied
@@ -130,14 +130,14 @@
   Covers: Options of the command with tools / Verbose command with tools
   Covers: Errors of the command with tools / Missing request
   Covers: Errors of the command with tools / Provider failure at the first request
-- [ ] 5.3 [app] Add `iris/demo_strumenti.py` (default, `approva`, `lettura`, `errore`, `segnaposto`, `chiedi`) with its scripted provider, and document it in `README.md` and `CLAUDE.md`; verify with unit tests in `tests/test_demo_strumenti.py` driving `main(argv)` without credentials
+- [x] 5.3 [app] Add `iris/demo_strumenti.py` (default, `approva`, `lettura`, `errore`, `segnaposto`, `chiedi`) with its scripted provider, and document it in `README.md` and `CLAUDE.md`; verify with unit tests in `tests/test_demo_strumenti.py` driving `main(argv)` without credentials
   Depends on: 4.2, 5.2
   Covers: Tools demo without a key / Denied message shown
   Covers: Tools demo without a key / Approved message shown
   Covers: Tools demo without a key / Read-only tool shown
   Covers: Tools demo without a key / Error and placeholder shown
   Covers: Tools demo without a key / Question to the person
-- [ ] 5.4 [app] Add two live tests per provider to `tests/live/test_live.py`: a request that needs a Tool (its arguments valid, the effect in the store) and a message denied with `--nega` (no message among the effects); verify with `tests/test_live_collection.py` that both are collected per provider with `-m live` and not by default, without running them
+- [x] 5.4 [app] Add two live tests per provider to `tests/live/test_live.py`: a request that needs a Tool (its arguments valid, the effect in the store) and a message denied with `--nega` (no message among the effects); verify with `tests/test_live_collection.py` that both are collected per provider with `-m live` and not by default, without running them
   Depends on: 5.2
   Covers: Live runs of the tools / Live tool runs stay out of the tests
 

@@ -1,0 +1,200 @@
+# tools Specification
+
+## Purpose
+Lets IRIS act through declared tools that the model asks for and the program runs, with checked arguments, an outcome for every call and a single turn with no autonomy.
+
+## Requirements
+
+### Requirement: Declared tools
+Every Tool SHALL be declared with a unique name, a description addressed to the model, a JSON Schema of its arguments and one Risk level: read-only, side effect or critical (R1, R3). A declaration that misses one of them, repeats a name or holds an invalid schema SHALL be refused, and so SHALL a critical Tool that cannot show its effect beforehand.
+
+#### Scenario: Declared tool is listed
+- **WHEN** a complete declaration is registered
+- **THEN** the registry lists it with its name, description, arguments and Risk level
+
+#### Scenario: Incomplete declaration refused
+- **WHEN** a Tool is registered without a Risk level, with a blank description, with a name already taken or with an invalid schema
+- **THEN** it is refused with an explicit error
+- **AND** the registry is unchanged
+
+#### Scenario: Critical tool without a preview refused
+- **WHEN** a critical Tool that cannot show its effect beforehand is registered
+- **THEN** it is refused with an explicit error
+
+### Requirement: Initial tools
+IRIS SHALL have exactly five Tools (R4): `recall` and `search_web`, read-only; `save_note` and `set_reminder`, side effect; `send_message`, critical.
+
+#### Scenario: Risk levels match the effects (AC2)
+- **GIVEN** a new Mock store and valid arguments for each of the five Tools
+- **WHEN** each one runs
+- **THEN** the read-only ones leave the store unchanged
+- **AND** the side-effect ones change only notes or reminders
+- **AND** only the critical one adds a message to the Outbox
+
+### Requirement: Arguments checked before running
+The registry SHALL decode the arguments the model wrote and check them against the Tool's declared schema before running it, with the text and JSON rules of `structured-output`: duplicate keys and invisible characters refused, problems named by field, errors limited and without the received value. A call that fails the check SHALL NOT run.
+
+#### Scenario: Invalid arguments
+- **WHEN** a call's arguments are not JSON, are not an object, miss a mandatory field, hold an unknown one or have a wrong type
+- **THEN** its outcome is an error naming each problem
+- **AND** the Tool did not run
+
+#### Scenario: Duplicate argument
+- **WHEN** a call to `send_message` holds the recipient twice with different names
+- **THEN** its outcome is an error naming the repeated key
+- **AND** no message is sent
+
+#### Scenario: Invisible character in an argument
+- **WHEN** a text argument, also inside a list, holds `U+202E` or `U+200B`
+- **THEN** its outcome is an error naming the argument and the character's code
+- **AND** the Tool did not run
+
+#### Scenario: Unknown tool
+- **WHEN** a call names a Tool that is not registered
+- **THEN** its outcome is an error naming it and listing the known ones
+
+### Requirement: Uniform outcome
+Every call SHALL produce exactly one outcome holding the call's identifier, a text content and either no error or a one-line error message (R7). Running a call SHALL NOT raise, whatever the Tool does; only the person's own interruption (Ctrl-C) still stops the program.
+
+#### Scenario: Successful outcome
+- **WHEN** a valid call runs
+- **THEN** its outcome holds the call's identifier, the Tool's result as text and no error
+
+#### Scenario: Tool that fails
+- **GIVEN** a Tool that fails while running, with a message of several lines
+- **WHEN** it is called
+- **THEN** its outcome is a one-line error with that message
+- **AND** no exception reaches the caller
+
+### Requirement: Recall is a declared placeholder
+`recall` SHALL always return an empty result, without reading the Mock store, until IRIS has a memory.
+
+#### Scenario: Recall returns nothing (AC6)
+- **WHEN** `recall` is called with any valid query, also one matching a stored note
+- **THEN** its outcome is an empty list with no error
+
+### Requirement: Simulated search
+`search_web` SHALL search a fixed set of fictitious pages without using the network, return the same results for the same query, and state in its outcome that they are simulated.
+
+#### Scenario: Pages found
+- **WHEN** the search text matches a fictitious page, whatever the case
+- **THEN** the outcome holds that page's title, address and text
+- **AND** it says that the results are simulated
+
+#### Scenario: Nothing found
+- **WHEN** nothing matches
+- **THEN** the outcome is an empty list of results with no error
+
+### Requirement: Notes and reminders
+`save_note` and `set_reminder` SHALL add to the Mock store and return the stored element. A reminder's due date SHALL be ISO 8601 with UTC offset.
+
+#### Scenario: Note saved
+- **WHEN** `save_note` is called with a content and no tags
+- **THEN** the store holds a new note with an empty list of tags
+- **AND** the outcome holds its identifier
+
+#### Scenario: Reminder created
+- **WHEN** `set_reminder` is called with `2026-12-18T10:00:00+01:00`
+- **THEN** the store holds a new reminder, not done, due at that instant
+
+#### Scenario: Due date that is not a date
+- **WHEN** `set_reminder` is called with `domani` or a date without offset
+- **THEN** the outcome is an error saying what is wrong with the due date
+- **AND** the store is unchanged
+
+### Requirement: Recipient of a message
+`send_message` SHALL take the recipient's name, optionally a channel, and the text, and find the one Contact meant: the one with exactly that name ignoring case, otherwise the one whose name contains it. No Contact or more than one SHALL be an error, with no message sent; when several match, it lists the candidates with their channel, up to the limit on errors, and says how many more there are.
+
+#### Scenario: Message sent
+- **WHEN** an approved `send_message` names a recipient matching one Contact
+- **THEN** the Outbox holds one message with that Contact's name, channel and address and the text, unchanged but for the whitespace around it
+- **AND** the outcome says that the sending is simulated
+
+#### Scenario: Ambiguous recipient
+- **GIVEN** two Contacts whose names contain `Marta`, neither being exactly `Marta`
+- **WHEN** a message to `Marta` is asked for
+- **THEN** the outcome is an error naming both with their channels
+- **AND** no message is sent
+
+#### Scenario: Exact name wins
+- **GIVEN** Contacts `Marta Rossi` and `Marta Rossini`
+- **WHEN** a message to `marta rossi` is asked for
+- **THEN** the recipient is `Marta Rossi`
+
+#### Scenario: Same person on two channels
+- **GIVEN** two Contacts named `Marta Rossi`, one on `email` and one on `telegram`
+- **WHEN** a message to her is asked for with channel `email`
+- **THEN** the recipient is the one on `email`
+
+#### Scenario: Unknown recipient
+- **WHEN** no Contact matches
+- **THEN** the outcome is an error naming the text searched
+- **AND** no message is sent
+
+### Requirement: One turn, no loop
+A Turn SHALL send the request with the Tools; when the model asks for calls, it SHALL produce their outcomes and make exactly one more request, holding those calls and outcomes and offering no Tool, whose text is the answer. It SHALL NOT make any further request.
+
+#### Scenario: No tool needed
+- **WHEN** the model answers without asking for a Tool
+- **THEN** that text is the answer and exactly one request was sent
+
+#### Scenario: Tool asked for (AC1)
+- **GIVEN** a model that asks for a Tool with arguments valid against its declaration
+- **WHEN** the Turn runs
+- **THEN** the first request offered every registered Tool with its description and arguments
+- **AND** the Tool ran once with those arguments
+- **AND** the second request held the call and its outcome and offered no Tool
+
+#### Scenario: Failing tool does not stop the turn (AC5)
+- **GIVEN** a Tool that fails while running
+- **WHEN** the model asks for it
+- **THEN** the second request holds its error
+- **AND** the Turn ends with the model's answer
+
+#### Scenario: More tools asked for in the second answer
+- **WHEN** the second answer asks for Tools again
+- **THEN** none runs and no third request is sent
+
+#### Scenario: Second answer without text
+- **WHEN** the second answer holds no visible text
+- **THEN** the answer is a text of the program that lists each call with its outcome: done, denied or failed
+
+### Requirement: Several calls in one turn
+The calls of one answer SHALL be handled in the order asked, each on its own, with their outcomes in the same order. At most 8 SHALL be handled per Turn; the others SHALL get an error outcome without running or being asked about.
+
+#### Scenario: One denied, one done
+- **GIVEN** an answer asking for a reminder and then for a message
+- **WHEN** the person denies the message
+- **THEN** the reminder is stored and no message is sent
+- **AND** the second request holds both outcomes in order
+
+#### Scenario: Too many calls
+- **WHEN** an answer asks for 9 calls
+- **THEN** the first 8 are handled and the ninth gets an error outcome
+- **AND** the second request holds 9 outcomes
+
+### Requirement: Incomplete answer runs nothing
+When the answer that asks for Tools was truncated, filtered or ended for an unknown reason, none of its calls SHALL run or be asked about; each SHALL get an error outcome saying the request was incomplete.
+
+#### Scenario: Truncated request
+- **GIVEN** an answer with two calls and finish reason `length`
+- **WHEN** the Turn runs
+- **THEN** no Tool runs and nobody is asked
+- **AND** the second request holds two error outcomes
+
+### Requirement: One log line per call
+Each call SHALL produce one log line with its position, the Tool's name and whether it was done, denied or failed. The log SHALL NOT contain arguments, results or error texts.
+
+#### Scenario: Log without personal data
+- **GIVEN** an approved message holding a person's name
+- **WHEN** the Turn runs with logging on
+- **THEN** one line names `send_message` as done
+- **AND** no line contains the name or the text
+
+### Requirement: Live runs of the tools
+A Live run SHALL exist, apart from the tests, for a request that needs a Tool and for a denied message, through each Provider with credentials. Its outcome SHALL be recorded.
+
+#### Scenario: Live tool runs stay out of the tests
+- **WHEN** the test suite runs with its defaults
+- **THEN** neither Live run is executed
+- **AND** both are available for each Provider when Live runs are requested

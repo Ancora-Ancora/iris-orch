@@ -67,7 +67,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 2 | anthropic-provider | IRIS can run on Claude: an Anthropic Provider behind LLMProvider, selected by IRIS_PROVIDER; AC1/AC5 of 00-first-contact proven live on Claude | app | no | 1 | – | M | 4–8 | medium | 4–7 | done | iris-aex.2 | 2026-12-14 16:02 | 2026-12-14 16:55 | 0.8 |
 | 3 | verbose-provider | The --verbose line names the provider | app | no | 2 | – | S | 0.3–1 | high | 0.3–1 | done | iris-aex.3 | 2026-12-14 17:14 | 2026-12-15 20:52 | 0.3 |
 | 4 | 01-structured-output | Model output becomes validated domain data (notes, reminders, contacts, agent response), retried with the error in context within a limit; a deterministic local mock store | app | no | 1 | – | L | 1–3 | medium | 1–2 | done | iris-aex.4 | 2026-12-15 20:56 | 2026-12-16 18:17 | 1.1 |
-| 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | 1.5–3 | in progress | iris-aex.5 | 2026-12-17 16:30 |  |  |
+| 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.5 | 2026-12-17 16:30 | 2026-12-17 18:31 | 1.8 |
 
 ## Actuals by phase
 
@@ -79,13 +79,14 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | anthropic-provider | 0.1 |  |  | 0.1 | 0 | 0.3 | 0.1 | 0 | 0 | 0.1 |  | 0.1 | 0.8 |
 | verbose-provider | 0 |  |  | 0 | 0 | 0.1 | 0 |  |  |  | 0 |  | 0.3 |
 | 01-structured-output | 0.2 |  |  | 0.1 | 0 | 0.4 | 0.4 | 0 |  | 0 |  |  | 1.1 |
+| 02-tools-approval | 0.1 |  |  | 0.1 |  | 0.8 | 0.3 | 0.2 |  | 0.2 |  | 0.1 | 1.8 |
 
 ## Total
 
 - Estimate: 14.8–29.5 h
-- Forecast: 4.9–6.4 h
-- Progress: 4/5 slices; actual 3.4 h vs. estimated 13.3–26 h
-- Period: 2026-12-13 18:23 → in progress (UTC)
+- Forecast: 5.2–5.2 h
+- Progress: 5/5 slices; actual 5.2 h vs. estimated 14.8–29.5 h
+- Period: 2026-12-13 18:23 → 2026-12-17 18:31 (UTC)
 
 ## Assumptions
 
@@ -157,3 +158,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-15 verbose-provider done: actual 0.3 h vs. estimate 0.3–1 h (-70%); includes the hotfix attempt on `iris-4ub` that became this slice; roadmap sessions, the `iris-zst` hotfix and unrelated stretches left out.
 - 2026-12-16 01-structured-output done: actual 1.1 h vs. estimate 1–3 h (-63%); live runs not executed, added to the deferred `iris-aex.1.26`.
 - 2026-12-17 revised (trigger: lesson L9 arrived): added slice 5 `02-tools-approval` (L, 1.5–3.5 h, medium) from `materiali/L9-materiali/spec-02_tools_approval.md`, depends on slices 2 and 4, kept as one slice; ADR-0005 (`jsonschema`); `iris-h7e`, `iris-6q6` and `iris-mjt` are solved in it, for the existing parser too; estimate from the actuals of the done slices.
+- 2026-12-17 02-tools-approval done: actual 1.8 h vs. estimate 1.5–3.5 h (-49%); live runs not executed, left in the deferred `iris-aex.1.26`; parked outside the slice, small: `iris-8we`, `iris-auo`, `iris-rt4`, `iris-r87`, `iris-d7s`, `iris-87i`.
