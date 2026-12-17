@@ -16,13 +16,37 @@ _Avoid_: profile (when meaning the mode itself), personality
 Something IRIS says it would do for the person, described in words in its answer; never something already done.
 _Avoid_: action (alone), tool call, task
 
+**Tool**:
+Something IRIS can do beyond answering, declared with a name, a description addressed to the model, the arguments it accepts and a risk level. The model asks for it; the program runs it.
+_Avoid_: function, skill, plugin, command
+
+**Risk level**:
+Where a tool sits on the product's risk scale: **read-only** changes nothing; **side effect** changes something inside the system that can be undone; **critical** leaves the system or cannot be undone. When in doubt, the higher level.
+_Avoid_: permission, severity
+
+**Approval**:
+The explicit yes of a person to one critical call, given after seeing its real effect. Anything else, silence included, is a denial.
+_Avoid_: confirmation (of something already done), consent, authorization
+
+**Denial**:
+The outcome of a critical call that was not approved: the action did not happen, and IRIS says so. It is an outcome, not an error.
+_Avoid_: refusal (that is the model declining to answer), rejection, failure
+
+**Turn**:
+One request of the person, the tool calls it leads to with their outcomes, and the one answer that closes it.
+_Avoid_: conversation, session, attempt
+
 **Contact**:
 One way to reach a person: a name, one channel and one address on it. A person reachable on two channels is two contacts.
 _Avoid_: person, recipient, address book entry
 
 **Mock store**:
-The local, deliberately fictitious archive of notes, reminders and contacts: it starts from a known state and the same operations always give the same result.
+The local, deliberately fictitious archive of notes, reminders, contacts and sent messages: it starts from a known state and the same operations always give the same result.
 _Avoid_: database, backend, memory
+
+**Outbox**:
+The part of the mock store holding the messages IRIS has "sent": simulated, inspectable, never delivered to anyone.
+_Avoid_: queue, sent folder, mailbox
 
 ## Models
 

@@ -113,6 +113,10 @@ good will.
 
 A new tool with no declared level is not registered.
 
+A tool is critical when its effect leaves the system **or** cannot be undone; when in doubt, it takes
+the higher level. So a reminder shared with a colleague is critical (it leaves the system), and so is
+deleting a note when there is no trash (it cannot be undone).
+
 ---
 
 ## 7 · Success criteria
@@ -164,9 +168,6 @@ the capability it touches:
 
 - Which skills truly characterise *our* professional mode? — with capability 10 (modes, profiles,
   skills).
-- Where is the line between "side effect" and "critical" for a tool we add? (Is a reminder shared
-  with a colleague still only a side effect?) — with capability 3 (tools), and again for every new
-  tool.
 - What must IRIS forget, and after how long? — with capability 6 (memory across sessions).
 
 ---
@@ -194,4 +195,6 @@ Pointers only; the decisions themselves live in their files.
 
 - Roadmap and slicing: `docs/roadmap/iris.md`.
 - ADR-0001 One evolving `iris` package, not one package per course step.
-- Glossary: `GLOSSARY.md` (**Identity**, **Mode**).
+- ADR-0006 A critical call is approved only by a person at a terminal, on what will actually happen.
+- The line between "side effect" and "critical": §6, settled while grilling `02-tools-approval`.
+- Glossary: `GLOSSARY.md` (**Identity**, **Mode**, **Tool**, **Risk level**, **Approval**).
