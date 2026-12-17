@@ -57,7 +57,7 @@ N/A - no dependent repos touched.
 
 ### iris/gates/approval
 
-- **Interface**: `ApprovalGate(registry, ask=ask_on_terminal)`; `requires_approval(call) -> bool` (true for critical and for unknown Risk levels); `request(call) -> bool` (shows `registry.preview(call)`, returns the answer; a preview that fails is a no). `ask: Callable[[str], bool]` gets the description. `ask_on_terminal` refuses when standard input is not a terminal, writes to standard error, reads one line, and takes end of input or an interruption as no; `deny_all` is the `--nega` answer.
+- **Interface**: `ApprovalGate(registry, ask=ask_on_terminal)`; `requires_approval(call) -> bool` (true for critical and for unknown Risk levels); `request(call) -> bool` (shows `registry.preview(call)`, returns the answer; a preview that fails is a no). `ask: Callable[[str], bool]` gets the description. `ask_on_terminal` refuses when standard input or standard error is not a terminal, discards what was typed before the question (`termios.tcflush`, where the platform has it), writes to standard error, reads one line, and takes a line without its end, end of input or an interruption as no; `deny_all` is the `--nega` answer.
 - **Seam**: `ask`, with two real adapters (terminal, `--nega`) and the tests' and demo's own.
 - **Rejected**: the gate receiving a description instead of the call: the contract fixes `request(call)`.
 - **Callers**: the Turn; later the loop, and the deferred work with another `ask`.

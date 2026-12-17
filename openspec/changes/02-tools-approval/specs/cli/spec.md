@@ -26,7 +26,7 @@ The request SHALL hold one system message with the identity and the current loca
 - **AND** it holds `2026-12-17T22:00:00+01:00` and `Thursday`
 
 ### Requirement: Effects always shown
-After the Turn, the command SHALL print on standard error what the run added to the Mock store (notes, reminders, messages), or that there were no effects, and that these effects are simulated and not kept. It SHALL do so also when the Turn fails.
+After the Turn, the command SHALL print on standard error what the run added to the Mock store (notes, reminders, messages), or that there were no effects, and that these effects are simulated and not kept. It SHALL do so also when the Turn fails. The answer SHALL NOT be able to hide or change these lines: its control characters other than line feed and tab, and its other refused invisible characters, SHALL be printed as spaces.
 
 #### Scenario: Effects of a run
 - **WHEN** a run saves a note and sends an approved message
@@ -41,6 +41,11 @@ After the Turn, the command SHALL print on standard error what the run added to 
 - **WHEN** the command runs
 - **THEN** standard error lists the message and holds one `iris: ` line with the failure
 - **AND** standard output is empty and the exit code is 1
+
+#### Scenario: Answer with control characters
+- **GIVEN** a run that saved a note and an answer holding terminal codes that move the cursor up and clear the screen
+- **WHEN** the command prints the answer
+- **THEN** the codes are printed without their control characters and the lines of the effects stay
 
 ### Requirement: Options of the command with tools
 The command SHALL accept `--model` and `--identity` as `llm_hello` does, `--nega` to deny every critical call without asking, and `--verbose` to print on standard error the provider, model and identity, then one line per call. It SHALL have no option that approves.

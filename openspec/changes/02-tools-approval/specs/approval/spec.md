@@ -47,7 +47,7 @@ The question SHALL show the action, the recipient's full name, channel and addre
 - **THEN** that line appears with the mark of the text lines
 
 ### Requirement: Only an explicit yes approves
-Only `y`, `yes`, `s`, `si` or `sì`, ignoring case and surrounding spaces, SHALL approve. Anything else SHALL deny, without asking again.
+Only `y`, `yes`, `s`, `si` or `sì`, ignoring case and surrounding spaces, SHALL approve. Anything else SHALL deny, without asking again. What was typed before the question appeared SHALL be discarded: it never approves.
 
 #### Scenario: Answers that approve
 - **WHEN** the person types `s`, `Sì` or `YES`
@@ -62,14 +62,24 @@ Only `y`, `yes`, `s`, `si` or `sì`, ignoring case and surrounding spaces, SHALL
 - **THEN** the call is denied
 - **AND** the Turn goes on to its answer
 
+#### Scenario: Answer typed before the question
+- **GIVEN** the person typed `s` and Enter while the model was still answering
+- **WHEN** the question appears and the person then closes the input
+- **THEN** the call is denied
+
 ### Requirement: No approval without a terminal
-When standard input is not a terminal, every critical call SHALL be denied without reading the input, and a line on standard error SHALL say so. No option SHALL approve automatically.
+When standard input or standard error is not a terminal, every critical call SHALL be denied without reading the input, and a line on standard error SHALL say so. No option SHALL approve automatically.
 
 #### Scenario: Yes from a pipe
 - **GIVEN** standard input is a pipe holding `s`
 - **WHEN** the model asks for a message
 - **THEN** the call is denied and no message is sent
 - **AND** standard error says that approval needs a terminal
+
+#### Scenario: Question nobody can see
+- **GIVEN** standard input is a terminal and standard error is redirected to a file
+- **WHEN** the model asks for a message
+- **THEN** the call is denied without reading the input and no message is sent
 
 ### Requirement: A denial is an outcome
 A denied call SHALL have the outcome error `DENIED`, told to the model as an action the person did not approve and that did not happen (R6). The Turn SHALL go on to its answer.

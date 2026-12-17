@@ -91,7 +91,9 @@
   Covers: Only an explicit yes approves / Answers that approve
   Covers: Only an explicit yes approves / Answers that deny
   Covers: Only an explicit yes approves / Question interrupted
+  Covers: Only an explicit yes approves / Answer typed before the question
   Covers: No approval without a terminal / Yes from a pipe
+  Covers: No approval without a terminal / Question nobody can see
 - [ ] 4.2 [app] Add `iris/harness/tool_turn.py` (`run_turn`, `TurnResult`, `Outcome`, `MAX_CALLS`, one log line per call); verify with unit tests in `tests/test_tool_turn.py` with `FakeProvider` counting requests, questions and messages sent, and a test that no other module of the package calls `registry.execute`
   Depends on: 4.1
   Covers: One turn, no loop / No tool needed
@@ -123,6 +125,7 @@
   Covers: Effects always shown / Effects of a run
   Covers: Effects always shown / Read-only run
   Covers: Effects always shown / Failure after an action
+  Covers: Effects always shown / Answer with control characters
   Covers: Options of the command with tools / Deny without asking
   Covers: Options of the command with tools / Verbose command with tools
   Covers: Errors of the command with tools / Missing request
