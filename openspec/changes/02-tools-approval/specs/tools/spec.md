@@ -104,11 +104,11 @@ Every call SHALL produce exactly one outcome holding the call's identifier, a te
 - **AND** the store is unchanged
 
 ### Requirement: Recipient of a message
-`send_message` SHALL take the recipient's name, optionally a channel, and the text, and find the one Contact meant: the one with exactly that name ignoring case, otherwise the one whose name contains it. No Contact or more than one SHALL be an error listing the candidates with their channel, with no message sent.
+`send_message` SHALL take the recipient's name, optionally a channel, and the text, and find the one Contact meant: the one with exactly that name ignoring case, otherwise the one whose name contains it. No Contact or more than one SHALL be an error, with no message sent; when several match, it lists the candidates with their channel, up to the limit on errors, and says how many more there are.
 
 #### Scenario: Message sent
 - **WHEN** an approved `send_message` names a recipient matching one Contact
-- **THEN** the Outbox holds one message with that Contact's name, channel and address and the exact text
+- **THEN** the Outbox holds one message with that Contact's name, channel and address and the text, unchanged but for the whitespace around it
 - **AND** the outcome says that the sending is simulated
 
 #### Scenario: Ambiguous recipient

@@ -47,7 +47,7 @@ The question SHALL show the action, the recipient's full name, channel and addre
 - **THEN** that line appears with the mark of the text lines
 
 ### Requirement: Only an explicit yes approves
-Only `y`, `yes`, `s`, `si` or `sì`, ignoring case and surrounding spaces, SHALL approve. Anything else SHALL deny, without asking again. What was typed before the question appeared SHALL be discarded: it never approves.
+Only `y`, `yes`, `s`, `si` or `sì`, ignoring case and surrounding spaces, SHALL approve. Anything else SHALL deny, without asking again. What was typed before the question appeared SHALL be discarded: it never approves. Where the platform gives no way to discard it (Python without `termios`, as on Windows), this does not hold, and the documentation SHALL say so.
 
 #### Scenario: Answers that approve
 - **WHEN** the person types `s`, `Sì` or `YES`
