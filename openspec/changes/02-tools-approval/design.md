@@ -46,7 +46,7 @@ N/A - no dependent repos touched.
 - **Interface**:
   - `ToolRegistry()`; `register(spec: ToolSpec, fn: Callable) -> None`: `ValueError` when the declaration is incomplete, the name taken, the schema invalid or a critical `fn` has no callable `preview`; nothing is registered then.
   - `specs() -> list[ToolSpec]`, in order of registration.
-  - `execute(call: ToolCall) -> ToolResult`: checks the arguments, calls `fn(**arguments)` and expects text; never raises. It does not ask for approval.
+  - `execute(call: ToolCall) -> ToolResult`: checks the arguments, calls `fn(**arguments)` and expects text; raises nothing but `KeyboardInterrupt`. It does not ask for approval.
   - `check(call) -> ToolResult | None`: the error outcome `execute` would give before running (unknown name, arguments, and for a critical Tool a `preview` that fails), or `None`. No effect.
   - `preview(call) -> str`: the real effect of a checked critical call, for the person.
   - `risk(name) -> RiskLevel | None`.

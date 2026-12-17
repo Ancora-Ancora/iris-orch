@@ -55,7 +55,7 @@ The registry SHALL decode the arguments the model wrote and check them against t
 - **THEN** its outcome is an error naming it and listing the known ones
 
 ### Requirement: Uniform outcome
-Every call SHALL produce exactly one outcome holding the call's identifier, a text content and either no error or a one-line error message (R7). Running a call SHALL NOT raise, whatever the Tool does.
+Every call SHALL produce exactly one outcome holding the call's identifier, a text content and either no error or a one-line error message (R7). Running a call SHALL NOT raise, whatever the Tool does; only the person's own interruption (Ctrl-C) still stops the program.
 
 #### Scenario: Successful outcome
 - **WHEN** a valid call runs
