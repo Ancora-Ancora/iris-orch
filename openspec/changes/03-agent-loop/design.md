@@ -27,7 +27,7 @@ The course fixes `AgentLoop.run(user_message) -> AgentRun`, `TurnController.shou
 - **In-progress run.** `should_continue` takes an `AgentRun`, but a Run in progress has no final answer, Stop reason or end yet. `final_message`, `stop_reason` and `ended_at` are typed optional and are `None` only while the Run is in progress; a Run returned by `run` always has all three. Alternative: a separate progress type. Rejected: it changes the type the fixed signature takes.
 - **One clock.** The clock lives in the `TurnController` (default `local_now`); the loop reads `started_at`, `ended_at` and the elapsed time from it, so a test injects one fake clock and the time limit and the trace agree.
 - **Limits checked before each request.** Order of checks when several are reached at once: turns, then time, then tokens. Tokens are input plus output of every request of the Run so far. A request already sent is never interrupted, so time and tokens may pass their limit by one request.
-- **Denial.** A Turn with at least one Denial is followed by one request with the accumulated conversation and `tools=None`, recorded as a Turn (no proposed calls); its text is the final answer and the Run stops as `denied`. It is skipped when `check` reports `max_time` or `max_cost`; `max_turns` does not skip it. On a failure or a blank text: the fixed answer `The action was not performed: it was not approved.` followed by the outcome lines.
+- **Denial.** A Turn with at least one Denial is followed by one request with the accumulated conversation and `tools=None`, recorded as a Turn (the calls the model proposes there are traced and never run); its text is the final answer and the Run stops as `denied`. It is skipped when `check_budget` reports `max_time` or `max_cost`; `max_turns` does not skip it. On a failure or a blank text: the fixed answer `The action was not performed: it was not approved.` followed by the outcome lines; a failure is logged as a warning.
 - **Program-written answers**, English, first line then `What happened:` and one `Outcome.line` per call of the Run (or `No action was taken.`):
   - limits: `I stopped before finishing: the limit of 8 turns was reached.` (`... of 60 seconds ...`, `... of 1000 tokens ...`);
   - provider failure: `I stopped before finishing: the model could not be reached.`;
@@ -59,9 +59,9 @@ N/A - no dependent repos touched.
 
 ### iris/harness/turn_controller
 
-- **Interface**: `TurnController(max_turns: int = 8, max_seconds: int | None = None, max_tokens: int | None = None, clock: Callable[[], datetime] = local_now)`; `ValueError` for a limit below 1. `check(run) -> Stop | None` with `Stop(reason: StopReason, detail: str)`, pure, order turns, time, tokens; `should_continue(run) -> bool` is `check(run) is None`; `clock` readable by the loop.
+- **Interface**: `TurnController(max_turns: int = 8, max_seconds: int | None = None, max_tokens: int | None = None, clock: Callable[[], datetime] = local_now)`; `ValueError` for a limit below 1. `check(run) -> Stop | None` with `Stop(reason: StopReason, detail: str)`, pure, order turns, time, tokens; `should_continue(run) -> bool` is `check(run) is None`; `check_budget(run) -> Stop | None`, pure, only time then tokens; `check` uses it after the turn check, and the loop uses it alone to decide the request after a Denial; `clock` readable by the loop.
 - **Seam**: the clock (`local_now`, `FakeClock`).
-- **Rejected**: limits as pluggable objects with a protocol (one adapter each today, more interface to fix); a `Limits` value object (one more name for three numbers).
+- **Rejected**: limits as pluggable objects with a protocol (one adapter each today, more interface to fix); a `Limits` value object (one more name for three numbers); deciding the post-Denial skip from `check` (it returns only the first limit reached, so a reached time or token limit would be hidden by the turn limit); a progress Run rebuilt so the turn limit cannot trip (hides the rule in the loop).
 - **Callers**: the loop; later the framework steps, which keep the limits.
 
 ### iris/harness/loop
