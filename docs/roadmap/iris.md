@@ -14,8 +14,8 @@ The whole IRIS product of `materiali/L7-materiali/specifica-iris.md` (our versio
 
 ## Scope
 
-- In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-app/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise; our own slice `verbose-provider` (the `--verbose` line names the provider, from issue `iris-4ub`), added by explicit revise; lesson L8 (`spec-01_structured_output.md`) as slice `01-structured-output`; lesson L9 (`spec-02_tools_approval.md`) as slice `02-tools-approval`.
-- Expected later slices (no rows until their course specs arrive, since the course decides the cut): multi-step loop that always stops; long-conversation context; memory across sessions; evaluation suite and telemetry; document search with citations; images and PDFs; personal/professional modes via profiles, skills and MCP; deferred and recurring work with human approval; resistance to misuse; online (web app, Telegram, users, versions, monitoring); sub-agent delegation.
+- In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-app/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise; our own slice `verbose-provider` (the `--verbose` line names the provider, from issue `iris-4ub`), added by explicit revise; lesson L8 (`spec-01_structured_output.md`) as slice `01-structured-output`; lesson L9 (`spec-02_tools_approval.md`) as slice `02-tools-approval`; lesson L10 (`spec-03_agent_loop.md`) as slice `03-agent-loop`; lesson L11 (`spec-04_context.md`), estimated XL and split into slices `04-context-a` and `04-context-b`, the second with our own `iris.chat` command (the course's exercises use one, its spec does not ask for it).
+- Expected later slices (no rows until their course specs arrive, since the course decides the cut): memory across sessions; evaluation suite and telemetry; document search with citations; images and PDFs; personal/professional modes via profiles, skills and MCP; deferred and recurring work with human approval; resistance to misuse; online (web app, Telegram, users, versions, monitoring); sub-agent delegation.
 - Out: what section 5 of the reference spec excludes (image generation, video processing, binding medical, legal or financial advice); features of our own the course does not ask for (only through an explicit revise, as a slice of their own); the reference solutions (comparison only, after `/mra-verify`); notebooks, Python refreshers and the handout (study material, not product).
 
 ## Actors and constraints
@@ -33,7 +33,7 @@ Constraints binding every slice:
 7. The prompt is not a security boundary: defences live in tools, permissions and isolation.
 8. The signatures in each course spec's *Contratti* are fixed; later slices extend them, never change them.
 9. Every tool declares its level on the risk scale (read-only, side effect, critical) or is not registered; critical actions always need explicit human approval (CS2).
-10. External dependencies only those the slice's spec allows; `anthropic` is allowed from `anthropic-provider` on, loaded only when that provider is selected; `pydantic` (v2) is allowed from `01-structured-output` on, for domain schemas and output validation (ADR-0004); `jsonschema` is allowed from `02-tools-approval` on, for tool arguments (ADR-0005).
+10. External dependencies only those the slice's spec allows; `anthropic` is allowed from `anthropic-provider` on, loaded only when that provider is selected; `pydantic` (v2) is allowed from `01-structured-output` on, for domain schemas and output validation (ADR-0004); `jsonschema` is allowed from `02-tools-approval` on, for tool arguments (ADR-0005). Context tokens are counted with our own documented, prudent estimate from the text's length, the same for both providers: no tokenizer library (from `04-context-a` on).
 
 No deadline: the course sets the pace, one lesson at a time.
 
@@ -69,6 +69,8 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 4 | 01-structured-output | Model output becomes validated domain data (notes, reminders, contacts, agent response), retried with the error in context within a limit; a deterministic local mock store | app | no | 1 | – | L | 1–3 | medium | 1–2 | done | iris-aex.4 | 2026-12-15 20:56 | 2026-12-16 18:17 | 1.1 |
 | 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.5 | 2026-12-17 16:30 | 2026-12-17 18:31 | 1.8 |
 | 6 | 03-agent-loop | IRIS pursues a goal on its own: a hand-written loop that proposes, runs and feeds results back, always stops for one of six reasons, traces every turn and asks for approval inside the loop, on both providers | app | no | 5 | – | L | 1.5–3 | medium | 1.5–3 | done | iris-aex.6 | 2026-12-18 00:24 | 2026-12-18 02:20 | 1.1 |
+| 7 | 04-context-a | The context of every request is built by one dedicated component, measured and kept within a budget: a stable prefix, oversized tool results moved to an archive the model reads in portions, an explicit error when the minimum does not fit | app | no | 6 | – | L | 1–2.5 | medium |  | planned | iris-aex.7 |  |  |  |
+| 8 | 04-context-b | IRIS holds a long conversation without losing what matters: protected messages, compaction into summaries with the original archived, restart from a clean context with a handoff, and an interactive chat command | app | no | 7 | – | L | 1.5–3.5 | medium |  | planned | iris-aex.8 |  |  |  |
 
 ## Actuals by phase
 
@@ -85,10 +87,10 @@ Effective hours per phase, written by `mra-effort record` at archive.
 
 ## Total
 
-- Estimate: 16.3–32.5 h
-- Forecast: 6.3–6.3 h
-- Progress: 6/6 slices; actual 6.3 h vs. estimated 16.3–32.5 h
-- Period: 2026-12-13 18:23 → 2026-12-18 02:20 (UTC)
+- Estimate: 18.8–38.5 h
+- Forecast: 8.8–12.3 h
+- Progress: 6/8 slices; actual 6.3 h vs. estimated 16.3–32.5 h
+- Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
 
@@ -104,6 +106,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - The live run of slice 4 needs credentials, like `iris-aex.1.26`; without them the slice archives without it.
 - Slice 5 is sized from the actuals too, with slice 4 (1.1 h, the most similar) as reference, raised for the two provider translations, the new capabilities and the three parked issues. It assumes simulated search and sending, `jsonschema` as the only new dependency, and an archive without live runs if credentials are still missing.
 - Slice 6 is sized from the actuals of slice 5 (1.8 h, the most similar), slightly lower: no new tools and no provider translations, but a course contract fixed for good and six stop reasons to prove. It assumes no agent framework, simple accumulation of messages, and an archive without live runs if credentials are still missing.
+- Slices 7 and 8 split one course spec (13 requirements, 17 ACs, about twice slice 5 or 6), taken as XL from its drivers; their hours follow the actuals of slices 5 and 6 (1.8 h and 1.1 h), slice 8 wider for group integrity, restart and the chat command. They assume no new dependency, an archive in memory only, simulated summaries in the tests, and an archive of the change without live runs if credentials are still missing.
 
 ## Risks and open points
 
@@ -160,6 +163,29 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 6] Live runs: separate and recorded; credentials still missing (`iris-aex.1.26`).
 - [slice 6] module design: `iris/harness/loop` and `iris/harness/turn_controller` (the later framework steps keep their contract).
 - [slice 6] After verify, run the course's contract tests (`materiali/L10-materiali/03_agent_loop/tests/contratti/`) on our code.
+- [slice 7] Source spec `materiali/L11-materiali/spec-04_context.md`: R1, R2, R5, R6, R7, R9, R10, R11; AC5, AC6, AC8, AC9, AC12, AC13, AC14.
+- [slice 7] `ContextManager.build(run, extra)` takes an `AgentRun`, which holds neither the request nor the system text, and its schema must not change: where the manager gets them.
+- [slice 7] The request after a denial and the one after the last turn go through the manager too; which of them may end in `ERROR`.
+- [slice 7] The estimate rule of the token counter, and how tool schemas enter it (both providers).
+- [slice 7] Policy defaults and names (`IRIS_CONTEXT_MAX_TOKENS`, `IRIS_MAX_TOOL_RESULT_TOKENS`), distinct from the Run's cost limit `IRIS_MAX_TOKENS`.
+- [slice 7] Where the current date goes: after the stable prefix, never in it (R2).
+- [slice 7] R5: the criterion and the numeric limit of `extra`, with `recall` still returning nothing.
+- [slice 7] The archive: line length limit, preview size, what happens when saving fails; how a truncated read says where to go on.
+- [slice 7] `iris-87i` (text a tool returns that the provider cannot send): clean or refuse; attach it to the epic at `/mra-track`.
+- [slice 7] How the measures are shown (trace, `--verbose`), without new fields in `Turn` or `Usage`.
+- [slice 7] `SOUL.md` and the instructions to the model about archive references.
+- [slice 7] Terms to settle: context, archive, preview, protected.
+- [slice 7] module design: `iris/harness/context_manager` and `iris/harness/context_archive` (the memory step builds on them; signatures fixed by the course).
+- [slice 8] Source spec `materiali/L11-materiali/spec-04_context.md`: R3, R4, R8, R12, R13; AC1–AC4, AC7, AC10, AC11, AC15–AC17.
+- [slice 8] How a conversation of several Runs meets `build(run, ...)`, made for one Run.
+- [slice 8] What is protected by default; the irreversible decisions compaction must never alter (approved and denied critical calls).
+- [slice 8] The summary request: prompt, model, what happens when it fails; its cost reported apart, and whether it counts towards the Run's limits.
+- [slice 8] Defaults of `IRIS_COMPACT_THRESHOLD` and `IRIS_KEEP_RECENT`; how compaction is switched off for the comparison.
+- [slice 8] `iris.chat`: options, `!` to protect a message, the measures and exit commands (names in English?), approval inside a chat, control characters in the answers (`iris-rt4`).
+- [slice 8] The demo: which of the course's four scenarios (comparison, archive, restart, budget), and which of them already ship with slice 7.
+- [slice 8] Exercise 2: the file listing what we protect and why; the table of measures of two configurations.
+- [slice 8] Live runs: separate and recorded, with the cached tokens when the provider reports them; credentials still missing (`iris-aex.1.26`).
+- [slice 8] After verify, run the course's contract tests (`materiali/L11-materiali/04_context/tests/contratti/`) on our code; the reference solution stays closed until then, slice 7 included.
 - [all] Declare `ui_paths` for `app` when the web app slice arrives (its UI preview is `prototype`).
 - [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
 
@@ -178,3 +204,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-17 02-tools-approval done: actual 1.8 h vs. estimate 1.5–3.5 h (-49%); live runs not executed, left in the deferred `iris-aex.1.26`; parked outside the slice, small: `iris-8we`, `iris-auo`, `iris-rt4`, `iris-r87`, `iris-d7s`, `iris-87i`.
 - 2026-12-18 revised (trigger: lesson L10 arrived): added slice 6 `03-agent-loop` (L, 1.5–3 h, medium) from `materiali/L10-materiali/spec-03_agent_loop.md`, depends on slice 5, kept as one slice (the `AgentRun` contract is fixed whole); `iris-r87` is an open point of it, `iris-87i` stays parked; estimate from the actuals of slice 5.
 - 2026-12-18 03-agent-loop done: actual 1.1 h vs. estimate 1.5–3 h (-63%); live runs not executed, left in the deferred `iris-aex.1.26`; `iris-r87` closed by the slice; parked outside the slice, small: `iris-zow`.
+- 2026-12-18 revised (trigger: lesson L11 arrived): `materiali/L11-materiali/spec-04_context.md` taken as XL and split into slice 7 `04-context-a` (L, 1–2.5 h, medium; manager, budget, measures, archive; depends on slice 6) and slice 8 `04-context-b` (L, 1.5–3.5 h, medium; protection, compaction, restart, our `iris.chat`; depends on slice 7), archive first so that compaction never loses anything; own token estimate, no tokenizer library; `iris-87i` moves from parked into slice 7; estimates from the actuals of slices 5–6.

@@ -36,6 +36,10 @@ _Avoid_: refusal (that is the model declining to answer), rejection, failure
 One request of the person pursued by the agent loop until it stops: its turns, the reason it stopped and the final answer.
 _Avoid_: session, conversation, job, task
 
+**Conversation**:
+A sequence of messages between the person and IRIS in which each request is pursued by its own run and later ones build on the earlier; it ends when the person closes it, and nothing of it is kept.
+_Avoid_: session, chat (except the command's name), thread
+
 **Turn**:
 One call to the model within a run, the tool calls it proposes and their outcomes.
 _Avoid_: step, iteration (in prose), attempt
