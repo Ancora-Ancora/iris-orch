@@ -69,7 +69,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 4 | 01-structured-output | Model output becomes validated domain data (notes, reminders, contacts, agent response), retried with the error in context within a limit; a deterministic local mock store | app | no | 1 | – | L | 1–3 | medium | 1–2 | done | iris-aex.4 | 2026-12-15 20:56 | 2026-12-16 18:17 | 1.1 |
 | 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.5 | 2026-12-17 16:30 | 2026-12-17 18:31 | 1.8 |
 | 6 | 03-agent-loop | IRIS pursues a goal on its own: a hand-written loop that proposes, runs and feeds results back, always stops for one of six reasons, traces every turn and asks for approval inside the loop, on both providers | app | no | 5 | – | L | 1.5–3 | medium | 1.5–3 | done | iris-aex.6 | 2026-12-18 00:24 | 2026-12-18 02:20 | 1.1 |
-| 7 | 04-context-a | The context of every request is built by one dedicated component, measured and kept within a budget: a stable prefix, oversized tool results moved to an archive the model reads in portions, an explicit error when the minimum does not fit | app | no | 6 | – | L | 1–2.5 | medium | 1.5–2.5 | in progress | iris-aex.7 | 2026-12-18 10:32 |  |  |
+| 7 | 04-context-a | The context of every request is built by one dedicated component, measured and kept within a budget: a stable prefix, oversized tool results moved to an archive the model reads in portions, an explicit error when the minimum does not fit | app | no | 6 | – | L | 1–2.5 | medium | 1.5–2.5 | done | iris-aex.7 | 2026-12-18 10:32 | 2026-12-18 16:38 | 0.9 |
 | 8 | 04-context-b | IRIS holds a long conversation without losing what matters: protected messages, compaction into summaries with the original archived, restart from a clean context with a handoff, and an interactive chat command | app | no | 7 | – | L | 1.5–3.5 | medium |  | planned | iris-aex.8 |  |  |  |
 
 ## Actuals by phase
@@ -84,12 +84,13 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | 01-structured-output | 0.2 |  |  | 0.1 | 0 | 0.4 | 0.4 | 0 |  | 0 |  |  | 1.1 |
 | 02-tools-approval | 0.1 |  |  | 0.1 |  | 0.8 | 0.3 | 0.2 |  | 0.2 |  | 0.1 | 1.8 |
 | 03-agent-loop | 0.1 |  |  | 0.1 | 0 | 0.5 | 0.1 | 0.1 | 0 |  |  | 0.2 | 1.1 |
+| 04-context-a | 0.1 |  |  | 0.1 | 0.1 | 0.5 | 0.1 | 0 |  | 0 |  |  | 0.9 |
 
 ## Total
 
 - Estimate: 18.8–38.5 h
-- Forecast: 9.3–12.3 h
-- Progress: 6/8 slices; actual 6.3 h vs. estimated 16.3–32.5 h
+- Forecast: 8.7–10.7 h
+- Progress: 7/8 slices; actual 7.2 h vs. estimated 17.3–35 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -205,3 +206,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-18 revised (trigger: lesson L10 arrived): added slice 6 `03-agent-loop` (L, 1.5–3 h, medium) from `materiali/L10-materiali/spec-03_agent_loop.md`, depends on slice 5, kept as one slice (the `AgentRun` contract is fixed whole); `iris-r87` is an open point of it, `iris-87i` stays parked; estimate from the actuals of slice 5.
 - 2026-12-18 03-agent-loop done: actual 1.1 h vs. estimate 1.5–3 h (-63%); live runs not executed, left in the deferred `iris-aex.1.26`; `iris-r87` closed by the slice; parked outside the slice, small: `iris-zow`.
 - 2026-12-18 revised (trigger: lesson L11 arrived): `materiali/L11-materiali/spec-04_context.md` taken as XL and split into slice 7 `04-context-a` (L, 1–2.5 h, medium; manager, budget, measures, archive; depends on slice 6) and slice 8 `04-context-b` (L, 1.5–3.5 h, medium; protection, compaction, restart, our `iris.chat`; depends on slice 7), archive first so that compaction never loses anything; own token estimate, no tokenizer library; `iris-87i` moves from parked into slice 7; estimates from the actuals of slices 5–6.
+- 2026-12-18 04-context-a done: actual 0.9 h vs. estimate 1–2.5 h (-64%); live run not executed, left in the deferred `iris-aex.1.26`; `iris-87i` closed by the slice; parked outside the slice, small: `iris-4hf`, `iris-y6h`, `iris-6y7`.
