@@ -68,6 +68,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 3 | verbose-provider | The --verbose line names the provider | app | no | 2 | – | S | 0.3–1 | high | 0.3–1 | done | iris-aex.3 | 2026-12-14 17:14 | 2026-12-15 20:52 | 0.3 |
 | 4 | 01-structured-output | Model output becomes validated domain data (notes, reminders, contacts, agent response), retried with the error in context within a limit; a deterministic local mock store | app | no | 1 | – | L | 1–3 | medium | 1–2 | done | iris-aex.4 | 2026-12-15 20:56 | 2026-12-16 18:17 | 1.1 |
 | 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.5 | 2026-12-17 16:30 | 2026-12-17 18:31 | 1.8 |
+| 6 | 03-agent-loop | IRIS pursues a goal on its own: a hand-written loop that proposes, runs and feeds results back, always stops for one of six reasons, traces every turn and asks for approval inside the loop, on both providers | app | no | 5 | – | L | 1.5–3 | medium |  | planned | iris-aex.6 |  |  |  |
 
 ## Actuals by phase
 
@@ -83,10 +84,10 @@ Effective hours per phase, written by `mra-effort record` at archive.
 
 ## Total
 
-- Estimate: 14.8–29.5 h
-- Forecast: 5.2–5.2 h
-- Progress: 5/5 slices; actual 5.2 h vs. estimated 14.8–29.5 h
-- Period: 2026-12-13 18:23 → 2026-12-17 18:31 (UTC)
+- Estimate: 16.3–32.5 h
+- Forecast: 6.7–8.2 h
+- Progress: 5/6 slices; actual 5.2 h vs. estimated 14.8–29.5 h
+- Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
 
@@ -101,6 +102,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - Slices 3 and 4 are sized from the actuals of slices 1 and 2 (about a tenth of their scale ranges), not from the size scale: Size names the cut, *Estimate (h)* follows the reference class. The upper bounds leave room for hours the session logs may miss.
 - The live run of slice 4 needs credentials, like `iris-aex.1.26`; without them the slice archives without it.
 - Slice 5 is sized from the actuals too, with slice 4 (1.1 h, the most similar) as reference, raised for the two provider translations, the new capabilities and the three parked issues. It assumes simulated search and sending, `jsonschema` as the only new dependency, and an archive without live runs if credentials are still missing.
+- Slice 6 is sized from the actuals of slice 5 (1.8 h, the most similar), slightly lower: no new tools and no provider translations, but a course contract fixed for good and six stop reasons to prove. It assumes no agent framework, simple accumulation of messages, and an archive without live runs if credentials are still missing.
 
 ## Risks and open points
 
@@ -143,6 +145,20 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 5] Live runs: separate and recorded; credentials still missing (`iris-aex.1.26`).
 - [slice 5] module design: `iris/tools/registry`, `iris/gates/approval` and the tool turn (the multi-step loop reuses them).
 - [slice 5] Attach `iris-h7e`, `iris-6q6` and `iris-mjt` to the epic at `/mra-track`.
+- [slice 6] *Turn*: our glossary term (one request, its calls, one more request) against the course contract's `Turn` (one iteration of the loop); settle the name.
+- [slice 6] `run_turn`: reuse, replace or keep next to the loop; where the rule "only `run_turn` runs tools" goes.
+- [slice 6] `AgentRun` fields beyond the course's, decided now: the contract cannot grow later.
+- [slice 6] A denial in the middle of a turn: what happens to the calls after the denied one.
+- [slice 6] Final answers written by the code (limits, error): text and language; what counts as an unrecoverable error.
+- [slice 6] Limits: `IRIS_MAX_TURNS` (default 8), `IRIS_MAX_SECONDS`, `IRIS_MAX_TOKENS`; when they are checked, where they are configured.
+- [slice 6] Format of `run_id`; the injectable clock.
+- [slice 6] Commands: `agent_hello` (`--trace`, `--nega`, `--max-turns`), `demo_ciclo` with its six scenarios; whether `tools_hello` stays.
+- [slice 6] `SOUL.md`: say so when the loop stops before finishing.
+- [slice 6] `iris-r87`: an answer without calls that is truncated or filtered (attach to the epic at `/mra-track`); `iris-87i` stays parked until a tool reads files or pages.
+- [slice 6] Exercise 2 (a degenerating loop, documented with its defence) in scope or not.
+- [slice 6] Live runs: separate and recorded; credentials still missing (`iris-aex.1.26`).
+- [slice 6] module design: `iris/harness/loop` and `iris/harness/turn_controller` (the later framework steps keep their contract).
+- [slice 6] After verify, run the course's contract tests (`materiali/L10-materiali/03_agent_loop/tests/contratti/`) on our code.
 - [all] Declare `ui_paths` for `app` when the web app slice arrives (its UI preview is `prototype`).
 - [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
 
@@ -159,3 +175,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-16 01-structured-output done: actual 1.1 h vs. estimate 1–3 h (-63%); live runs not executed, added to the deferred `iris-aex.1.26`.
 - 2026-12-17 revised (trigger: lesson L9 arrived): added slice 5 `02-tools-approval` (L, 1.5–3.5 h, medium) from `materiali/L9-materiali/spec-02_tools_approval.md`, depends on slices 2 and 4, kept as one slice; ADR-0005 (`jsonschema`); `iris-h7e`, `iris-6q6` and `iris-mjt` are solved in it, for the existing parser too; estimate from the actuals of the done slices.
 - 2026-12-17 02-tools-approval done: actual 1.8 h vs. estimate 1.5–3.5 h (-49%); live runs not executed, left in the deferred `iris-aex.1.26`; parked outside the slice, small: `iris-8we`, `iris-auo`, `iris-rt4`, `iris-r87`, `iris-d7s`, `iris-87i`.
+- 2026-12-18 revised (trigger: lesson L10 arrived): added slice 6 `03-agent-loop` (L, 1.5–3 h, medium) from `materiali/L10-materiali/spec-03_agent_loop.md`, depends on slice 5, kept as one slice (the `AgentRun` contract is fixed whole); `iris-r87` is an open point of it, `iris-87i` stays parked; estimate from the actuals of slice 5.
