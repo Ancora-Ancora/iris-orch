@@ -32,9 +32,17 @@ _Avoid_: confirmation (of something already done), consent, authorization
 The outcome of a critical call that was not approved: the action did not happen, and IRIS says so. It is an outcome, not an error.
 _Avoid_: refusal (that is the model declining to answer), rejection, failure
 
+**Run**:
+One request of the person pursued by the agent loop until it stops: its turns, the reason it stopped and the final answer.
+_Avoid_: session, conversation, job, task
+
 **Turn**:
-One request of the person, the tool calls it leads to with their outcomes, and the one answer that closes it.
-_Avoid_: conversation, session, attempt
+One call to the model within a run, the tool calls it proposes and their outcomes.
+_Avoid_: step, iteration (in prose), attempt
+
+**Stop reason**:
+Why a run ended: its final answer came (completed), a limit was reached (turns, time or tokens), an error could not be recovered, or a critical call was denied. Every run has exactly one.
+_Avoid_: exit code, status, outcome
 
 **Contact**:
 One way to reach a person: a name, one channel and one address on it. A person reachable on two channels is two contacts.
