@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # A run records three fields beyond the course contract

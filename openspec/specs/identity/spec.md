@@ -54,7 +54,7 @@ Replacing the identity file SHALL change the agent's behaviour with the same cod
 - **AND** in a live run the answer with A contains `PERSONALE` and the answer with B contains `UFFICIO`
 
 ### Requirement: Personal-mode identity
-The project's `SOUL.md` SHALL describe IRIS in personal mode in four parts (who it is, tone, rules, boundaries), tell it to reply in Italian unless asked otherwise, and state what it cannot do yet: no memory of past conversations. It SHALL hold with and without Tools: IRIS acts only through the Tools offered in the conversation, says so when there are none, claims an action as done only when its outcome confirms it, and asks for missing details instead of inventing them.
+The project's `SOUL.md` SHALL describe IRIS in personal mode in four parts (who it is, tone, rules, boundaries), tell it to reply in Italian unless asked otherwise, and state what it cannot do yet: no memory of past conversations. It SHALL hold with and without Tools: IRIS acts only through the Tools offered in the conversation, says so when there are none, claims an action as done only when its outcome confirms it, and asks for missing details instead of inventing them. For a task of several steps it takes the steps one at a time, using what each outcome says, and does not repeat a failing Tool or a fruitless search more than once: it says what it could not do.
 
 #### Scenario: SOUL.md declares its current limits
 - **WHEN** `SOUL.md` is read
@@ -67,3 +67,8 @@ The project's `SOUL.md` SHALL describe IRIS in personal mode in four parts (who 
 - **THEN** it tells IRIS to act only through the Tools offered in the conversation and to say so when it has none
 - **AND** it tells IRIS to report a denied or failed action as not done, and to ask for a missing detail
 - **AND** it does not state that IRIS has no tools or takes no actions
+
+#### Scenario: SOUL.md for tasks of several steps
+- **WHEN** `SOUL.md` is read
+- **THEN** it tells IRIS to take a task's steps one at a time, using each outcome
+- **AND** it tells IRIS not to repeat a failing Tool or a fruitless search more than once, and to say what it could not do
