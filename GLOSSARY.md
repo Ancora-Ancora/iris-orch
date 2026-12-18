@@ -48,6 +48,22 @@ _Avoid_: step, iteration (in prose), attempt
 Why a run ended: its final answer came (completed), a limit was reached (turns, time or tokens), an error could not be recovered, or a critical call was denied. Every run has exactly one.
 _Avoid_: exit code, status, outcome
 
+**Context**:
+Everything the model receives in one request: the identity, the conversation so far and what was added for this request. It is built anew for every request.
+_Avoid_: memory, history, prompt
+
+**Context budget**:
+The largest context one request may have. It bounds a single request; the limits of a run bound the run as a whole.
+_Avoid_: token limit, window, max tokens
+
+**Archive**:
+Where content taken out of the context is kept whole for the length of the conversation, so that IRIS can read portions of it again. Leaving the context never means being deleted.
+_Avoid_: memory, cache, log
+
+**Excerpt**:
+The bounded beginning of an archived content that stays in the context in its place, with the reference to read the rest and its total size.
+_Avoid_: preview (that is what a person sees before an approval), summary
+
 **Contact**:
 One way to reach a person: a name, one channel and one address on it. A person reachable on two channels is two contacts.
 _Avoid_: person, recipient, address book entry
