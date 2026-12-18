@@ -68,7 +68,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 3 | verbose-provider | The --verbose line names the provider | app | no | 2 | – | S | 0.3–1 | high | 0.3–1 | done | iris-aex.3 | 2026-12-14 17:14 | 2026-12-15 20:52 | 0.3 |
 | 4 | 01-structured-output | Model output becomes validated domain data (notes, reminders, contacts, agent response), retried with the error in context within a limit; a deterministic local mock store | app | no | 1 | – | L | 1–3 | medium | 1–2 | done | iris-aex.4 | 2026-12-15 20:56 | 2026-12-16 18:17 | 1.1 |
 | 5 | 02-tools-approval | IRIS acts through declared tools: a registry with risk levels, human approval of critical actions, one single tool turn on both providers | app | no | 2, 4 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.5 | 2026-12-17 16:30 | 2026-12-17 18:31 | 1.8 |
-| 6 | 03-agent-loop | IRIS pursues a goal on its own: a hand-written loop that proposes, runs and feeds results back, always stops for one of six reasons, traces every turn and asks for approval inside the loop, on both providers | app | no | 5 | – | L | 1.5–3 | medium |  | planned | iris-aex.6 |  |  |  |
+| 6 | 03-agent-loop | IRIS pursues a goal on its own: a hand-written loop that proposes, runs and feeds results back, always stops for one of six reasons, traces every turn and asks for approval inside the loop, on both providers | app | no | 5 | – | L | 1.5–3 | medium | 1.5–3 | proposed | iris-aex.6 |  |  |  |
 
 ## Actuals by phase
 
