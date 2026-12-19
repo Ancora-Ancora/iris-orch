@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted, amended by ADR-0008 (the page of the Conversation is a second place to approve)
 ---
 
 # A critical call is approved only by a person at a terminal, on what will actually happen
