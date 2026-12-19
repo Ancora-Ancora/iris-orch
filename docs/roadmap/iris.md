@@ -76,7 +76,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 6 | 03-agent-loop | IRIS pursues a goal on its own: a hand-written loop that proposes, runs and feeds results back, always stops for one of six reasons, traces every turn and asks for approval inside the loop, on both providers | app | no | 5 | – | L | 1.5–3 | medium | 1.5–3 | done | iris-aex.6 | 2026-12-18 00:24 | 2026-12-18 02:20 | 1.1 |
 | 7 | 04-context-a | The context of every request is built by one dedicated component, measured and kept within a budget: a stable prefix, oversized tool results moved to an archive the model reads in portions, an explicit error when the minimum does not fit | app | no | 6 | – | L | 1–2.5 | medium | 1.5–2.5 | done | iris-aex.7 | 2026-12-18 10:32 | 2026-12-18 16:38 | 0.9 |
 | 8 | 04-context-b | IRIS holds a long conversation without losing what matters: protected messages, compaction into summaries with the original archived, restart from a clean context with a handoff, and an interactive chat command | app | no | 7 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.8 | 2026-12-18 16:46 | 2026-12-19 16:05 | 1.7 |
-| 9 | web-conversation | One command opens a local page where the person holds a Conversation: requests and answers, steps live and then folded, a column with what was done, messages to keep in mind, narrow layout; critical calls are denied and the page says so | app | no | 8 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3.5 | medium | | planned | iris-aex.9 | | | |
+| 9 | web-conversation | One command opens a local page where the person holds a Conversation: requests and answers, steps live and then folded, a column with what was done, messages to keep in mind, narrow layout; critical calls are denied and the page says so | app | no | 8 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3.5 | medium | 1.5–3 | proposed | iris-aex.9 | | | |
 | 10 | web-approval | The page asks in the thread before a critical call, showing its real effect; one yes approves that call only, every doubt is a denial | app | no | 9 | prototype docs/prototypes/conversation-screen.md | M | 0.8–2 | medium | | planned | iris-aex.10 | | | |
 
 ## Actuals by phase
@@ -97,7 +97,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 ## Total
 
 - Estimate: 21.1–44 h
-- Forecast: 11.2–14.4 h
+- Forecast: 11.2–13.9 h
 - Progress: 8/10 slices; actual 8.9 h vs. estimated 18.8–38.5 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 

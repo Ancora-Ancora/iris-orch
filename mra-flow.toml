@@ -32,4 +32,5 @@
 path = "iris-app"
 remote = "https://github.com/Ancora-Ancora/iris-app.git"
 description = "IRIS: Python agent harness (gateway, prompt loader, CLI, tests)"
+ui_paths = ["iris/web/"]
 depends_on = []
