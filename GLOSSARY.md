@@ -64,6 +64,22 @@ _Avoid_: memory, cache, log
 The bounded beginning of an archived content that stays in the context in its place, with the reference to read the rest and its total size.
 _Avoid_: preview (that is what a person sees before an approval), summary
 
+**Protected**:
+Said of content that stays in the context word for word for the whole conversation: the identity, the request in progress, what the person marks, and every critical action performed or denied.
+_Avoid_: pinned (in prose), locked, permanent
+
+**Compaction**:
+Replacing the older part of a conversation in the context with a summary of its decisions, facts and commitments, while the part itself moves whole to the archive. Protected content is never compacted.
+_Avoid_: truncation, trimming, compression
+
+**Restart**:
+Going on with the same run from a clean context, when compaction is not enough to fit the budget: only protected content and a handoff remain. The run does not end and nothing is done again.
+_Avoid_: reset, new run, retry
+
+**Handoff**:
+What a restart passes on: the goal, what was done and produced, taken from the record of the actions, what is left to do, as the model's estimate, and where the previous context is archived.
+_Avoid_: summary (that is compaction's), recap
+
 **Contact**:
 One way to reach a person: a name, one channel and one address on it. A person reachable on two channels is two contacts.
 _Avoid_: person, recipient, address book entry

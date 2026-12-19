@@ -160,7 +160,7 @@ A Live run SHALL exist, apart from the tests, for a task of two steps and for a 
 - **AND** both are available for each Provider when Live runs are requested
 
 ### Requirement: Context over budget in a run
-When the Context of a request does not fit the Context budget, the Run SHALL NOT send it and SHALL stop as error, keeping the Turns already done, with the tokens needed and the budget in the stop detail and the program's final answer. At the request that follows a Denial the Run SHALL stop as denied instead, with the fixed final answer.
+When the Context of a request does not fit the Context budget, not even after a compaction and a Restart, the Run SHALL NOT send it and SHALL stop as error, keeping the Turns already done, with the tokens needed and the budget in the stop detail and the program's final answer. At the request that follows a Denial the Run SHALL stop as denied instead, with the fixed final answer.
 
 #### Scenario: Budget exceeded at the first request (AC8)
 - **GIVEN** an identity larger than the Context budget
@@ -169,11 +169,11 @@ When the Context of a request does not fit the Context budget, the Run SHALL NOT
 - **AND** the final answer says that the context does not fit and that no action was taken
 
 #### Scenario: Budget exceeded after some turns
-- **GIVEN** a Run that saved a note and whose second request does not fit the budget
+- **GIVEN** a Run that saved a note and whose second request does not fit the budget, not even from a clean Context
 - **WHEN** the Run ends
 - **THEN** it stops as error with 1 Turn, the note stays saved and the final answer lists it as done
 
 #### Scenario: Budget exceeded after a denial
-- **GIVEN** a denied message, and a budget that the final request does not fit
+- **GIVEN** a denied message, and a budget that the final request does not fit, not even from a clean Context
 - **WHEN** the Run ends
 - **THEN** no further request is sent, the Run stops as denied and the final answer says that the action was not performed
