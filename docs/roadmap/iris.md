@@ -77,7 +77,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 7 | 04-context-a | The context of every request is built by one dedicated component, measured and kept within a budget: a stable prefix, oversized tool results moved to an archive the model reads in portions, an explicit error when the minimum does not fit | app | no | 6 | – | L | 1–2.5 | medium | 1.5–2.5 | done | iris-aex.7 | 2026-12-18 10:32 | 2026-12-18 16:38 | 0.9 |
 | 8 | 04-context-b | IRIS holds a long conversation without losing what matters: protected messages, compaction into summaries with the original archived, restart from a clean context with a handoff, and an interactive chat command | app | no | 7 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.8 | 2026-12-18 16:46 | 2026-12-19 16:05 | 1.7 |
 | 9 | web-conversation | One command opens a local page where the person holds a Conversation: requests and answers, steps live and then folded, a column with what was done, messages to keep in mind, narrow layout; critical calls are denied and the page says so | app | no | 8 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.9 | 2026-12-19 15:26 | 2026-12-20 21:25 | 3 |
-| 10 | web-approval | The page asks in the thread before a critical call, showing its real effect; one yes approves that call only, every doubt is a denial | app | no | 9 | prototype docs/prototypes/conversation-screen.md | M | 0.8–2 | medium |  | planned | iris-aex.10 |  |  |  |
+| 10 | web-approval | The page asks in the thread before a critical call, showing its real effect; one yes approves that call only, every doubt is a denial | app | no | 9 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3 | medium |  | planned | iris-aex.10 |  |  |  |
 
 ## Actuals by phase
 
@@ -97,8 +97,8 @@ Effective hours per phase, written by `mra-effort record` at archive.
 
 ## Total
 
-- Estimate: 21.1–44 h
-- Forecast: 12.7–13.9 h
+- Estimate: 21.8–45 h
+- Forecast: 13.4–14.9 h
 - Progress: 9/10 slices; actual 11.9 h vs. estimated 20.3–42 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
@@ -119,6 +119,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - Slices 7 and 8 split one course spec (13 requirements, 17 ACs, about twice slice 5 or 6), taken as XL from its drivers; their hours follow the actuals of slices 5 and 6 (1.8 h and 1.1 h), slice 8 wider for group integrity, restart and the chat command. They assume no new dependency, an archive in memory only, simulated summaries in the tests, and an archive of the change without live runs if credentials are still missing.
 - Slices 9 and 10 are sized from the actuals of slices 8 (1.7 h, which included the chat) and 5 (1.8 h), not from the size scale: slice 9 wider for the new technology, the first screen and the first browser checks, slice 10 smaller since the approval gate exists and only who is asked changes. They assume one process, one person, one open Conversation, the prototype's variant D as accepted, and an archive without live runs if credentials are still missing.
 - 2026-12-20 web-conversation done: actual 3 h vs. estimate 1.5–3.5 h (-14%), the first slice near its upper bound (a page, a server and threads, checked in a real browser). Assigned by hand: three sessions with no command on 2026-12-19 15:26–16:20 UTC (0.4 h, the end of the prototype `conversation-screen`) to prototype, a status question of 2026-12-19 21:40 to verify; left out: the `/mra-roadmap` session that added the slice. Parked outside the slice, small: `iris-5fw`, `iris-5x6`.
+- 2026-12-20 web-approval re-estimated after its grill: L, 1.5–3 h (was M, 0.8–2 h), from the actuals of slices 9 (3 h, which included the new technology), 5 (1.8 h) and 8 (1.7 h); it assumes the gate, the server, the page and the browser scripts of slice 9 are extended, not rebuilt.
 
 ## Risks and open points
 
@@ -208,8 +209,8 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 9] Declare `ui_paths` for `app` in `mra-flow.toml`, so that `/mra-qa-ui` runs.
 - [slice 9] The page's font: served locally or the system's (the prototype loads it from the network).
 - [slice 9] module design: the web layer's seam with the loop (slice 10 and later web steps build on it).
-- [slice 10] How long the gate waits for an answer, and whether the time limit of the Run goes on meanwhile.
-- [slice 10] A page reloaded or closed while a call waits: shown again, or denied at once.
+- [slice 10] How long the gate waits for an answer, and whether the time limit of the Run goes on meanwhile. Settled by the grill of 2026-12-20: no limit of its own, and the wait does not count.
+- [slice 10] A page reloaded or closed while a call waits: shown again, or denied at once. Settled by the grill of 2026-12-20: shown again (ADR-0008 amended).
 - [slice 10] Long messages: the recipient stays in view beside the buttons (see `iris-8we` for the terminal).
 - [slices 9, 10] No model has ever answered IRIS live (`iris-aex.1.26`): running the live tests before slice 9 is advised, not required.
 - [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
@@ -234,3 +235,5 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-19 04-context-b done: actual 1.7 h vs. estimate 1.5–3.5 h (-51%); live run not executed, left in the deferred `iris-aex.1.26`; parked outside the slice, small: `iris-d54`, `iris-qls`, `iris-tb4`.
 - 2026-12-19 revised (trigger: explicit request, after the prototype `docs/prototypes/conversation-screen.md`): added slice 9 `web-conversation` (L, 1.5–3.5 h, medium), depends on slice 8, and slice 10 `web-approval` (M, 0.8–2 h, medium), depends on slice 9, our own slices; a local web app ahead of the course's "online" capability, split so that the first slice can send nothing; ADR-0008 (amends ADR-0006) and ADR-0009; estimates from the actuals of slices 5 and 8.
 - 2026-12-20 web-conversation done: actual 3 h vs. estimate 1.5–3.5 h (-14%); verify passed at the fourth run (six bugs of the final review, then 3, 1 and 1 found by verify, all fixed); parked outside the slice, small: `iris-5fw`, `iris-5x6`.
+- 2026-12-20 revised (trigger: roadmap impact from the grill of `web-approval`): slice 10 from M, 0.8–2 h to L, 1.5–3 h, confidence medium.
+- 2026-12-20 web-approval: processed roadmap impact (grill 2026-12-20): larger: range 0.8–2 h → 1.5–3 h (the wait with wake-up on restart and close, a clock without the waits, steps shown as they happen, first answer wins, four box states, tab title and announcement, the demo's new request); cut and dependencies unchanged.

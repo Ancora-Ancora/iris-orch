@@ -28,6 +28,10 @@ _Avoid_: permission, severity
 The explicit yes of a person to one critical call, given after seeing its real effect. Anything else, silence included, is a denial.
 _Avoid_: confirmation (of something already done), consent, authorization
 
+**Pending call**:
+A critical call shown to the person with its real effect, waiting for their yes or no. Nothing has happened yet; it ends as an approval or a denial, and only the person, a new conversation or the end of the server end it.
+_Avoid_: pending approval, question, prompt
+
 **Denial**:
 The outcome of a critical call that was not approved: the action did not happen, and IRIS says so. It is an outcome, not an error.
 _Avoid_: refusal (that is the model declining to answer), rejection, failure
