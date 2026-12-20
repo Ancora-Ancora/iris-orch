@@ -121,7 +121,7 @@ The box is grey: yellow stays for what waits for the person (`web-approval`). On
 
 ## Risks / Trade-offs
 
-- [Python's threads: a Tool may be running while `close` reads the store] → the Tools take microseconds and only append; the worst case is one effect missing from the last list.
+- [Python's threads: a Tool may be running while `close` reads the store] → the Tools take microseconds and only append; in the worst case the effects of the rest of that Turn (at most 8 calls) are missing from the last list.
 - [A blocked thread per abandoned Run, for up to 10 minutes] → daemon threads of one person's computer; they hold no lock.
 - [Another program or user of the same computer can use the page] → accepted in the grill; written in the README.
 - [The model is told that the person did not approve, though nobody asked] → accepted for one slice; the page's box says how it went.

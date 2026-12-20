@@ -160,7 +160,7 @@ A Live run SHALL exist, apart from the tests, in which the model finds a detail 
 - **AND** it is available for each Provider when Live runs are requested
 
 ### Requirement: Conversation of several runs
-In a Conversation, the Context of a Run SHALL hold, before its own request, the earlier Runs in order: each request, the calls with their outcomes, and the final answer as the person read it, the program's own answers included. A call proposed but never handled SHALL be left out. A Run that stopped as error stays in the Conversation.
+In a Conversation, the Context of a Run SHALL hold, before its own request, the earlier Runs in order: each request, the calls with their outcomes, and the final answer of the Run record, the program's own answers included. A page may show the person an answer of the program in other words of the same meaning. A call proposed but never handled SHALL be left out. A Run that stopped as error stays in the Conversation.
 
 #### Scenario: Second request sees the first
 - **GIVEN** a Conversation whose first Run saved a note and answered
