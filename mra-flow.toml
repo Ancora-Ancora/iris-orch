@@ -29,8 +29,8 @@
 # (merge sha or PR url) as its last line, and exit non-zero on any failure.
 
 [repos.app]
-path = "iris-orch"
-remote = "https://github.com/Ancora-Ancora/iris-orch.git"
+path = "iris-app"
+remote = "https://github.com/Ancora-Ancora/iris-app.git"
 description = "IRIS: Python agent harness (gateway, prompt loader, CLI, tests)"
 ui_paths = ["iris/web/"]
 depends_on = []

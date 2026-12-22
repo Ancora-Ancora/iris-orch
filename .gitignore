@@ -14,4 +14,4 @@ handoff/
 .beads/issues.jsonl
 .mra-flow/drift-state.json
 .mra-flow/update-state.json
-/iris-orch/
+/iris-app/

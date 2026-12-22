@@ -14,7 +14,7 @@ The whole IRIS product of `materiali/L7-materiali/specifica-iris.md` (our versio
 
 ## Scope
 
-- In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-orch/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise; our own slice `verbose-provider` (the `--verbose` line names the provider, from issue `iris-4ub`), added by explicit revise; lesson L8 (`spec-01_structured_output.md`) as slice `01-structured-output`; lesson L9 (`spec-02_tools_approval.md`) as slice `02-tools-approval`; lesson L10 (`spec-03_agent_loop.md`) as slice `03-agent-loop`; lesson L11 (`spec-04_context.md`), estimated XL and split into slices `04-context-a` and `04-context-b`, the second with our own `iris.chat` command (the course's exercises use one, its spec does not ask for it); our own slices `web-conversation` and `web-approval` (a web app on the person's own computer with the Conversation screen), added by explicit revise.
+- In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-app/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise; our own slice `verbose-provider` (the `--verbose` line names the provider, from issue `iris-4ub`), added by explicit revise; lesson L8 (`spec-01_structured_output.md`) as slice `01-structured-output`; lesson L9 (`spec-02_tools_approval.md`) as slice `02-tools-approval`; lesson L10 (`spec-03_agent_loop.md`) as slice `03-agent-loop`; lesson L11 (`spec-04_context.md`), estimated XL and split into slices `04-context-a` and `04-context-b`, the second with our own `iris.chat` command (the course's exercises use one, its spec does not ask for it); our own slices `web-conversation` and `web-approval` (a web app on the person's own computer with the Conversation screen), added by explicit revise.
 - Expected later slices (no rows until their course specs arrive, since the course decides the cut): memory across sessions; evaluation suite and telemetry; document search with citations; images and PDFs; personal/professional modes via profiles, skills and MCP; deferred and recurring work with human approval; resistance to misuse; online (the web app reachable from other devices, Telegram, users, versions, monitoring); sub-agent delegation.
 - Out: what section 5 of the reference spec excludes (image generation, video processing, binding medical, legal or financial advice); features of our own the course does not ask for (only through an explicit revise, as a slice of their own); the reference solutions (comparison only, after `/mra-verify`); notebooks, Python refreshers and the handout (study material, not product).
 
@@ -24,7 +24,7 @@ Actors: the daily user (the developer, in personal or professional mode); the bu
 
 Constraints binding every slice:
 
-1. Python, in the one code repo `app` (`iris-orch`).
+1. Python, in the one code repo `app` (`iris-app`).
 2. OpenAI (Responses API) as reference provider and default, always behind `LLMProvider`; model chosen by configuration. Claude is an additional provider, selected by configuration (ADR-0003).
 3. Credentials outside the code and outside the repo.
 4. By hand first, frameworks later: no agent framework until a course spec asks for one, and then behind the same contracts (CS9).
@@ -48,7 +48,7 @@ No deadline: the course sets the pace, one lesson at a time.
 - ADR-0006 A critical call is approved only by a person, on what will actually happen (amended by ADR-0008).
 - ADR-0007 A run records three fields beyond the course contract.
 - ADR-0008 A critical call may also be approved in the page of the Conversation.
-- ADR-0009 The web app is FastAPI in `iris-orch`, with a page that needs no build.
+- ADR-0009 The web app is FastAPI in `iris-app`, with a page that needs no build.
 - Glossary: **Identity**, **Mode**, **Gateway**, **Provider**, **Canonical response**, **Live run**.
 
 ## Slicing rule
@@ -106,7 +106,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 
 - One developer working with the agent; hours are effective hours from `/mra-grill` to `/mra-archive`.
 - The constraints above hold for every slice; no framework or extra dependency beyond what each spec allows.
-- `00-first-contact` is greenfield: its estimate includes package setup, the test harness, the commands in `iris-orch/CLAUDE.md` and writing `docs/product/iris.md`.
+- `00-first-contact` is greenfield: its estimate includes package setup, the test harness, the commands in `iris-app/CLAUDE.md` and writing `docs/product/iris.md`.
 - No reference class yet: the first done slice calibrates the scale for the next ones.
 - `anthropic-provider` reuses the Provider pattern, harness and configuration of `00-first-contact` (about a third of its work), hence M.
 - An Anthropic API key (separate from a Claude subscription) is available for its live runs.
@@ -128,7 +128,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 1] Configuration loading with only `openai` and `pytest` allowed (`.env` parsed by hand?).
 - [slice 1] CLI flags from the exercises: `--verbose`, `--model`, `--identity`, `IRIS_IDENTITY`.
 - [slice 1] How the live run outcome (AC1, AC5) is recorded.
-- [slice 1] Package setup and test command recorded in `iris-orch/CLAUDE.md`.
+- [slice 1] Package setup and test command recorded in `iris-app/CLAUDE.md`.
 - [all] Course model names (`gpt-6-luna`, `gpt-6.1-sol`, `gpt-6-astra`) change often; live runs may need another model.
 - [slice 1] Live runs of AC1/AC5 deferred to slice 2 (no OpenAI key; `iris-aex.1.26` deferred): slice 1 is archived without them.
 - [slice 2] Default Claude model, and how `IRIS_MODEL` defaults per provider.
@@ -138,7 +138,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 2] System messages → `system` parameter; no retries, as for OpenAI.
 - [slice 2] A provider column in `docs/live-runs.md`; AC1/AC5 of slice 1 run live on Claude and recorded.
 - [slice 3] Position of the provider field in the `--verbose` line (proposed: `provider=` first); MODIFIED requirement 'Command-line options' on the cli spec; attach `iris-4ub` to the epic at `/mra-track`.
-- [slice 4] `pydantic` dependency and the update of `iris-orch/CLAUDE.md` and `pyproject.toml` (ADR-0004).
+- [slice 4] `pydantic` dependency and the update of `iris-app/CLAUDE.md` and `pyproject.toml` (ADR-0004).
 - [slice 4] Capability names (e.g. `structured-output`, `mock-backend`).
 - [slice 4] Entry points beyond the contracts: `structured_hello`, `demo_recupero`, `python -m iris.mock_backend`.
 - [slice 4] Retry outside the gateway ("do not change the gateway beyond what recovery needs"), working on both providers.

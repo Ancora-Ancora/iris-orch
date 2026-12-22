@@ -175,7 +175,7 @@ the capability it touches:
 ## 10 · The identity file
 
 The identity file is the project's first personal artefact: versioned like the code, it grows with
-IRIS. Ours is `iris-orch/SOUL.md` (personal mode), the single source: it is not copied here. The
+IRIS. Ours is `iris-app/SOUL.md` (personal mode), the single source: it is not copied here. The
 reference draft is in §10 of `materiali/L7-materiali/specifica-iris.md`.
 
 Two things hold for it:
@@ -197,6 +197,6 @@ Pointers only; the decisions themselves live in their files.
 - ADR-0001 One evolving `iris` package, not one package per course step.
 - ADR-0006, amended by ADR-0008: a critical call is approved only by a person, at a terminal or in the page
   of the Conversation, on what will actually happen.
-- ADR-0009 The web app is FastAPI in `iris-orch`, with a page that needs no build.
+- ADR-0009 The web app is FastAPI in `iris-app`, with a page that needs no build.
 - The line between "side effect" and "critical": §6, settled while grilling `02-tools-approval`.
 - Glossary: `GLOSSARY.md` (**Identity**, **Mode**, **Tool**, **Risk level**, **Approval**).
