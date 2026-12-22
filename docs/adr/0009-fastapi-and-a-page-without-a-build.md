@@ -16,4 +16,4 @@ The web app lives in the `iris` package, next to the agent loop it calls: a seco
 ## Consequences
 
 - A later course step may pick another web stack: the web layer stays thin, with no agent logic in it, so that only it would be redone.
-- `iris-app/CLAUDE.md` and `pyproject.toml` are updated by the first web slice, not before.
+- `iris-orch/CLAUDE.md` and `pyproject.toml` are updated by the first web slice, not before.

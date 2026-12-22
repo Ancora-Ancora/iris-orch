@@ -175,7 +175,7 @@ the capability it touches:
 ## 10 · The identity file
 
 The identity file is the project's first personal artefact: versioned like the code, it grows with
-IRIS. Ours is `iris-app/SOUL.md` (personal mode), the single source: it is not copied here. The
+IRIS. Ours is `iris-orch/SOUL.md` (personal mode), the single source: it is not copied here. The
 reference draft is in §10 of `materiali/L7-materiali/specifica-iris.md`.
 
 Two things hold for it:

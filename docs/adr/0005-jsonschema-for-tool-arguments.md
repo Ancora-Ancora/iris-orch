@@ -16,4 +16,4 @@ The contracts of `materiali/L9-materiali/spec-02_tools_approval.md` declare `Too
 - The registry can validate any JSON Schema, including those of tools declared outside our code (MCP, later).
 - "By hand first, frameworks later" still holds: this is a validation library, not an agent framework.
 - It brings transitive dependencies, one of them compiled (`rpds-py`).
-- `iris-app/CLAUDE.md` and `pyproject.toml` are updated by the `02-tools-approval` change, not before.
+- `iris-orch/CLAUDE.md` and `pyproject.toml` are updated by the `02-tools-approval` change, not before.

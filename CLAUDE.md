@@ -80,7 +80,7 @@ revised reference spec, the newest wins as reference, and the differences are re
   acceptance criterion names it (e.g. `AC5`).
 - Change ids follow the course spec: `spec-00_first_contact.md` → `00-first-contact`.
 - Decisions taken while grilling go to `docs/adr/`, terms to `GLOSSARY.md`, the slice plan to
-  `docs/roadmap/iris.md`. The identity file `SOUL.md` lives in `iris-app/`, versioned with the code.
+  `docs/roadmap/iris.md`. The identity file `SOUL.md` lives in `iris-orch/`, versioned with the code.
 
 ## Course materials
 
@@ -109,13 +109,13 @@ handout.
 
 ## Build & Test
 
-Code lives in the `app` repo (`iris-app/`, Python). Commands are recorded there once the first
+Code lives in the `app` repo (`iris-orch/`, Python). Commands are recorded there once the first
 change sets up the package (e.g. `python -m pytest -q`). Tests never hit the network; live model
 runs are separate and their outcome is recorded.
 
 ## Architecture Overview
 
 Orchestrator (this repo: OpenSpec specs, ADRs, glossary, roadmap, beads) plus one code repo,
-`iris-app` (see `mra-flow.toml`).
+`iris-app`, cloned in `iris-orch/` (see `mra-flow.toml`).
 
 @.mra-flow/CLAUDE.md
