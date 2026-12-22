@@ -116,6 +116,6 @@ runs are separate and their outcome is recorded.
 ## Architecture Overview
 
 Orchestrator (this repo: OpenSpec specs, ADRs, glossary, roadmap, beads) plus one code repo,
-`iris-app`, cloned in `iris-orch/` (see `mra-flow.toml`).
+`iris-orch` (see `mra-flow.toml`).
 
 @.mra-flow/CLAUDE.md

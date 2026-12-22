@@ -2,7 +2,7 @@
 status: accepted
 ---
 
-# The web app is FastAPI in `iris-app`, with a page that needs no build
+# The web app is FastAPI in `iris-orch`, with a page that needs no build
 
 The web app lives in the `iris` package, next to the agent loop it calls: a second repo would add a contract to keep aligned for one screen. Its server is FastAPI on uvicorn, two new runtime dependencies allowed from the first web slice on; FastAPI works with Pydantic, which we already use (ADR-0004), and is testable without a network. The page is plain HTML, CSS and JavaScript served by that same server: no Node, no bundler, no front-end framework.
 

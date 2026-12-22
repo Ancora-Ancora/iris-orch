@@ -24,7 +24,7 @@ Actors: the daily user (the developer, in personal or professional mode); the bu
 
 Constraints binding every slice:
 
-1. Python, in the one code repo `app` (`iris-app`, cloned in `iris-orch/`).
+1. Python, in the one code repo `app` (`iris-orch`).
 2. OpenAI (Responses API) as reference provider and default, always behind `LLMProvider`; model chosen by configuration. Claude is an additional provider, selected by configuration (ADR-0003).
 3. Credentials outside the code and outside the repo.
 4. By hand first, frameworks later: no agent framework until a course spec asks for one, and then behind the same contracts (CS9).
@@ -48,7 +48,7 @@ No deadline: the course sets the pace, one lesson at a time.
 - ADR-0006 A critical call is approved only by a person, on what will actually happen (amended by ADR-0008).
 - ADR-0007 A run records three fields beyond the course contract.
 - ADR-0008 A critical call may also be approved in the page of the Conversation.
-- ADR-0009 The web app is FastAPI in `iris-app`, with a page that needs no build.
+- ADR-0009 The web app is FastAPI in `iris-orch`, with a page that needs no build.
 - Glossary: **Identity**, **Mode**, **Gateway**, **Provider**, **Canonical response**, **Live run**.
 
 ## Slicing rule

@@ -4,7 +4,7 @@ status: accepted
 
 # One evolving `iris` package, not one package per course step
 
-The course ships every step as a project folder of its own (`00_first_contact/`, then the next), each copying the previous one. We keep a single `iris` package in the `iris-app` repo instead, extended in place by every slice on its `change/<change-id>` branch, so git history stands in for the per-step folders and the contracts fixed by each course spec stay backward compatible as later slices build on them.
+The course ships every step as a project folder of its own (`00_first_contact/`, then the next), each copying the previous one. We keep a single `iris` package in the `iris-orch` repo instead, extended in place by every slice on its `change/<change-id>` branch, so git history stands in for the per-step folders and the contracts fixed by each course spec stay backward compatible as later slices build on them.
 
 ## Considered Options
 
