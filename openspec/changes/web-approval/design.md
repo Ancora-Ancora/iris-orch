@@ -8,7 +8,7 @@
 
 **Goals:**
 - The Run's thread waits for the person without holding the state lock, and wakes with a denial on `restart` and `close`.
-- The loop (`iris/harness/*`), `ApprovalGate`, `ask_on_terminal`, the registry and `iris.chat` do not change; the course's `request(call) -> bool` stays.
+- The behaviour of the loop (`iris/harness/*`, where only a docstring of `tool_turn.py` changes), `ApprovalGate`, `ask_on_terminal`, the registry and `iris.chat` does not change; the course's `request(call) -> bool` stays.
 - A Run record keeps wall-clock times: only the check of the time limit leaves the waits out.
 
 **Non-Goals:**
@@ -19,7 +19,7 @@
 
 **A gate of its own, not an `ask` adapter.** `_PageGate(ApprovalGate)` overrides `request(call)`: it has the call itself and hands it to the `LiveConversation`, which resolves the Contact and the text with `send_message.effect`, the same source the sending uses, and puts the Pending call in the state. Through `ApprovalGate(registry, ask)` the `ask` would get only the preview text, and the call would have to be guessed from the `preview` made just before (designs A and C). A call whose effect cannot be resolved is denied, as `request` does today on any error of the preview.
 
-**One private object holds the wait.** `_Pending` per Pending call: its number, an `Event` and the answer. `decide` sets it under the state lock after checking Conversation, number and that it is still open; `restart` and `close` mark the Conversation abandoned and set the `Event` under the same lock, so whichever comes first wins. On waking, the gate reads the answer and `abandoned` under the lock and returns yes only for a yes on a Conversation still open: a yes for a Pending call already closed never sends. It never raises: `_Abandoned` comes at the next provider call, at `on_turn`, or from `_Watched.execute`, which refuses a later call of an abandoned Turn. Later critical calls of an abandoned Turn are denied without being shown.
+**One private object holds the wait.** `_Pending` per Pending call: its number, an `Event` and the answer. `decide` sets it under the state lock after checking Conversation, number and that it is still open; `restart` and `close` mark the Conversation abandoned and set the `Event` under the same lock: an answer after them is refused, and a yes given just before them, that the Run has not yet read, becomes a denial. On waking, the gate reads the answer and `abandoned` under the lock and returns yes only for a yes on a Conversation still open: a yes for a Pending call already closed never sends. It never raises: `_Abandoned` comes at the next provider call, at `on_turn`, or from `_Watched.execute`, which refuses a later call of an abandoned Turn. Later critical calls of an abandoned Turn are denied without being shown.
 
 **Numbers from the `LiveConversation`.** One counter for the whole server, increased under the lock: a number never repeats across new Conversations, so an answer left behind cannot match (review note 2: never the model's call id).
 
@@ -33,6 +33,8 @@
 
 **The page.** `view.py` renders the waiting box from `pending`, the grey outcomes from `asked`, and `Aspetta te` on top of the column; `app.js` sets the title and the announcement when `pending` appears, sends the decision with its number, and adds the line to the confirmation while a call waits. The sentence fixed in `index.html` for every denial goes (review note 4).
 
+**A message is held before it can be answered.** For one second (`NOTICING` in `app.js`) both answers are disabled, and look so, when a Pending call first appears, when the sheet closes and when the confirmation closes: a second click or tap meant for something else can fall on them, and nobody has read the message yet. The sheet closes also by itself when the page gets wider than the 760 px of `style.css` (a phone rotated, a window widened), where it would uncover the message with no action on it; turned back, the phone shows it closed. The number check cannot catch it, because the second click carries the number of the new message. The hold lives in the page only: the server cannot tell an answer given by mistake. Rejected: ignoring a click with `event.detail > 1`, which misses a slower second click.
+
 **The demo.** The message request asks for real; its simulated final answer reads the outcome in the last tool result. A seventh suggested request, `Salva la ricetta e scrivi a Marta`, asks for the note and the message in the same Turn. `_BUDGET` is measured again over the seven requests in any order, as it was for six.
 
 ## Contract
@@ -41,7 +43,7 @@ N/A - no dependent repos touched.
 
 ## UI
 
-- `/` the Pending call in the thread - roles: the person at the computer - states: waiting box with `Invia a <nome>` and `Non inviare`, box for a new request held back (`Prima decidi sul messaggio in attesa`), two Pending calls of one Turn one after the other, answer refused because already decided, tab title `Aspetta te · IRIS` - viewports: desktop, mobile
+- `/` the Pending call in the thread - roles: the person at the computer - states: waiting box with `Invia a <nome>` and `Non inviare`, box for a new request held back (`Prima decidi sul messaggio in attesa`), two Pending calls of one Turn one after the other, answer refused because already decided, answers held for one second (sketch below), tab title `Aspetta te · IRIS` - viewports: desktop, mobile
   preview: prototype docs/prototypes/conversation-screen.md
 - `/` the column with `Aspetta te` (on a phone, in the sheet and its bar) - roles: the person at the computer - states: `Aspetta te` on top, then `Messaggi inviati` or `Non fatto` once decided - viewports: desktop, mobile
   preview: prototype docs/prototypes/conversation-screen.md
@@ -70,6 +72,11 @@ APPROVATO MA L'INVIO FALLISCE (grigio)
 | Messaggio non inviato                      |
 | L'invio non è riuscito.   > Dettagli       |
 colonna: Non fatto
+
+RISPOSTE BLOCCATE (messaggio appena comparso o appena scoperto)
+| Invio questo messaggio?                    |
+| A   Luca Bianchi  ...  testo               |
+| [ Invia a Luca ]  [ Non inviare ]          |  <- grigi per 1 secondo, poi attivi
 
 Nuova conversazione, mentre un messaggio aspetta:
   Ricominciare da zero? Messaggi, note e promemoria di questa
@@ -103,4 +110,5 @@ The model's answer follows the box, as today.
 - [Positions counted outside the loop are wrong if `handle_calls` ever runs calls in parallel] → a test with three calls in one Turn, the second critical, pins the positions.
 - [Replacing `unsent` with `asked` touches the view and its tests] → done in the same task as the view's outcomes.
 - [A Pending call waits for ever on a server left running] → by decision (grill item 2): nothing is sent meanwhile, and Ctrl-C denies.
+- [While the answers are held, Tab goes past the two disabled buttons] → accepted: it lasts one second, and the focus is not moved.
 - [The flaky pty test `iris-5x6`] → unrelated; known and filed.

@@ -12,6 +12,7 @@ From the page of the Conversation IRIS can prepare a message but never send it: 
 - After a yes, until the outcome is known, the box says `Invio in corso` with no buttons. Then it turns grey: `Messaggio inviato`; `Messaggio non inviato` with `Hai scelto di non inviarlo.`; or, approved but failed, `Messaggio non inviato` with `L'invio non è riuscito.` and the cause under `Dettagli`. The sentence that sending cannot be approved from the page yet goes. The name of a message sent comes from the Contact.
 - The column lists every message put to the person and not sent among what was not done, also when a later message of the same request is sent.
 - Several critical calls in one Turn are asked one at a time, in order, each decision binding its own call.
+- A message that has just appeared, or that the sheet or the confirmation has just stopped covering, cannot be answered for about one second, with both answers looking disabled: a double click or tap meant for something else never sends or denies it.
 - Steps of a Turn show as soon as their outcome is known, so the steps before a Pending call are in view while it waits.
 - The time a Pending call waits does not count towards the Run's time limit.
 - While a call waits the tab's title is `Aspetta te · IRIS` and assistive technology hears it once; the focus never moves by itself; no notifications nor sounds.
@@ -35,6 +36,6 @@ None.
 ## Impact
 
 - Repos: `app` (`iris-app`) only; no `depends_on`, no contract between repos.
-- Changed code: `iris/live_conversation.py` (the Pending call, `decide`, a gate of its own in place of `deny_all`, the steps of the Turn in progress, a clock without the waits), `iris/web/server.py` (one route), `iris/web/view.py`, `iris/web/texts.py`, `iris/web/static/` (box states, column, title, confirmation), `iris/demo_pagina.py`, `README.md`, and their tests. The loop, `ApprovalGate`, `ask_on_terminal`, the registry and `iris.chat` do not change.
+- Changed code: `iris/live_conversation.py` (the Pending call, `decide`, a gate of its own in place of `deny_all`, the steps of the Turn in progress, a clock without the waits), `iris/tools/send_message.py` (`effect`, the one source of what is shown and what is sent), `iris/web/server.py` (one route), `iris/web/__main__.py` (the text of `--help`), `iris/web/view.py`, `iris/web/texts.py`, `iris/web/static/` (box states, column, title, confirmation), `iris/demo_pagina.py`, `README.md`, `CLAUDE.md`, and their tests. The behaviour of the loop (a docstring of `iris/harness/tool_turn.py` aside), `ApprovalGate`, `ask_on_terminal`, the registry and `iris.chat` does not change.
 - No fixed contract changes (`ApprovalGate.request(call) -> bool` stays). No new dependency.
 - Live runs: none of its own; the page adds nothing between the loop and the model.

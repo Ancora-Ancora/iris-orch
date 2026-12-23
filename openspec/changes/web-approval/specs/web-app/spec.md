@@ -140,6 +140,24 @@ Each answer SHALL name the Conversation and the number the server gave the quest
 - **THEN** the answer is refused and no message enters the Outbox
 - **AND** that page says that nothing was sent with that answer because its Conversation had already ended, and shows the one open now
 
+### Requirement: Time to see a message before answering it
+A message that has just appeared, or that the sheet of the column or the confirmation of a new Conversation has just stopped covering, SHALL NOT be answered for about one second. Meanwhile both answers SHALL look disabled; then they SHALL be available with no action of the person.
+
+#### Scenario: Double click on a yes
+- **GIVEN** a Turn that asks for a message to Marta and then one to Luca
+- **WHEN** the person double clicks `Invia a Marta` and the message to Luca appears under the pointer
+- **THEN** only the message to Marta is approved, and the one to Luca still waits
+
+#### Scenario: Double tap on what covers the message
+- **GIVEN** a Pending call on a phone, covered by the sheet or by the confirmation
+- **WHEN** the person taps twice an item of the sheet, or `Annulla`, and the answers come under the finger
+- **THEN** the message is neither sent nor denied, and still waits
+
+#### Scenario: Answers available again
+- **GIVEN** a message whose answers are held
+- **WHEN** about one second has passed
+- **THEN** `Invia a <nome>` and `Non inviare` look active again and can be chosen
+
 ### Requirement: Message being sent
 After a yes, until the outcome of the sending is known, the page SHALL show `Invio in corso` in place of the question, with the recipient and the text and no buttons.
 

@@ -59,6 +59,8 @@
 - [ ] 4.1 [app] In `iris/web/static/` show the waiting box in the thread, send the decision with its number, show the real outcome when an answer is refused, hold back the box for a new request with `Prima decidi sul messaggio in attesa` keeping its text and cursor, lead from `Aspetta te` to the question, set the title `Aspetta te · IRIS` and announce the Pending call once without moving the focus; verify with the static files test and by hand in a browser on the demo, two tabs included, against `docs/prototypes/conversation-screen/1-approval-*.png`
   Depends on: 3.3
   Covers: Answering a Pending call / Yes after a new Conversation
+  Covers: Time to see a message before answering it / Double click on a yes
+  Covers: Time to see a message before answering it / Answers available again
   Covers: Critical calls in the page / From the column to the question
   Covers: One request at a time / Second request while working
   Covers: One request at a time / Request while a call waits
@@ -68,3 +70,4 @@
   Depends on: 4.1
   Covers: New Conversation / Start again while a call waits
   Covers: New Conversation / Confirmation refused
+  Covers: Time to see a message before answering it / Double tap on what covers the message
