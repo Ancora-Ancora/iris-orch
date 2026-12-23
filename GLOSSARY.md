@@ -100,6 +100,14 @@ _Avoid_: queue, sent folder, mailbox
 The notes and the reminders a conversation produced, and those kept from earlier ones, gathered on one page for the person; the page's menu calls it `Archivio`.
 _Avoid_: archive (that is where content taken out of the context is kept), memory, agenda
 
+**Run budget**:
+What a run may spend, in tokens, in money or in both. Once used up it stays so, for every component that shares it.
+_Avoid_: context budget (that is the size of one request), quota, limit (alone)
+
+**Trace**:
+The whole record of one finished run, kept on this computer to be looked at later: request, turns, calls, outcomes, tokens, duration and cost.
+_Avoid_: log, history, report
+
 ## Memory
 
 **Memory**:

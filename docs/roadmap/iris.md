@@ -84,14 +84,15 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 11 | web-shell | The page takes the look of the course's reference screen: side menu with every entry of the finished product, those without a feature yet visible but disabled; Pending, Archive, Outbox and Theme work | app | no | 10 | prototype docs/prototypes/web-shell.md | L | 2–4 | medium | 1.5–3 | done | iris-aex.11 | 2026-12-23 10:43 | 2026-12-23 11:11 | 0.5 |
 | 12 | 05-memory-a | IRIS remembers across Conversations: selective memories behind recall, a profile present in every request, notes and reminders kept on this computer, each owner's data apart; menu entry Memory | app | no | 11 | – | L | 1.5–3 | medium | 1.5–2.5 | done | iris-aex.12 | 2026-12-23 11:12 | 2026-12-23 11:47 | 0.6 |
 | 13 | 05-memory-b | Conversations are saved and resumed with their Archive: checkpoints per owner, list of saved Conversations in the menu | app | no | 12 | sketch | M | 1–2 | medium |  | done | iris-aex.21 | 2026-12-23 11:47 | 2026-12-23 12:16 | 0.5 |
-| 14 | 06-verification | IRIS can be measured and checks its own completion: an evaluation suite with telemetry, a completion check, a rubric judge and a run budget; menu entries Runs and Evaluations | app | no | 13 | prototype | XL | 3.5–7 | medium |  | planned | iris-aex.13 |  |  |  |
-| 15 | 07-framework-rag | The loop runs on LangChain behind the same contract, and IRIS searches the user's documents, citing its sources; memory by meaning and real web search; menu entry Knowledge | app | no | 14 | prototype | XL | 4–8 | low |  | planned | iris-aex.14 |  |  |  |
-| 16 | 08-multimodal | IRIS reads images and PDFs, choosing between text and vision with a reason, and writes documents in the user's workspace; menu entry Files and the Attach button | app | no | 15 | prototype | XL | 3–6 | medium |  | planned | iris-aex.15 |  |  |  |
-| 17 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 16 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.16 |  |  |  |
-| 18 | 10-async-jobs | IRIS works in the background: jobs that survive a restart, wait for an Approval and go on until verified, also on a schedule; menu entries Activities and Schedules | app | no | 17 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.17 |  |  |  |
-| 19 | 11-security | IRIS withstands misuse: hostile content never becomes a command, permissions and data exits are checked by code, commands run in a sandbox, a delivery gate asks for evidence; menu entry Security | app | no | 18 | prototype | XL | 5–10 | low |  | planned | iris-aex.18 |  |  |  |
-| 20 | 12-deployment | IRIS is online: a service with login and separate users, releases with a way back, monitoring, emergency stop, Telegram and signed webhooks; menu entries Webhook, Operator and Log out | app | no | 19 | prototype | XL | 7–14 | low |  | planned | iris-aex.19 |  |  |  |
-| 21 | 13-subagents | IRIS delegates bounded tasks to sub-agents when it pays off, never widening permissions, within quotas | app | no | 20 | – | L | 3–6 | low |  | planned | iris-aex.20 |  |  |  |
+| 14 | 06-verification-a | What each request costs and leaves behind: a run budget in tokens and money, every run recorded with its trace; menu entry Runs | app | no | 13 | sketch | L | 1–2.5 | medium |  | in progress | iris-aex.13 |  |  |  |
+| 15 | 06-verification-b | IRIS checks its own completion and is measured by an evaluation suite: marker, evidence, registered checks, rubric judge; menu entry Evaluations | app | no | 14 | prototype | L | 1.5–3 | medium |  | planned | iris-aex.22 |  |  |  |
+| 16 | 07-framework-rag | The loop runs on LangChain behind the same contract, and IRIS searches the user's documents, citing its sources; memory by meaning and real web search; menu entry Knowledge | app | no | 15 | prototype | XL | 4–8 | low |  | planned | iris-aex.14 |  |  |  |
+| 17 | 08-multimodal | IRIS reads images and PDFs, choosing between text and vision with a reason, and writes documents in the user's workspace; menu entry Files and the Attach button | app | no | 16 | prototype | XL | 3–6 | medium |  | planned | iris-aex.15 |  |  |  |
+| 18 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 17 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.16 |  |  |  |
+| 19 | 10-async-jobs | IRIS works in the background: jobs that survive a restart, wait for an Approval and go on until verified, also on a schedule; menu entries Activities and Schedules | app | no | 18 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.17 |  |  |  |
+| 20 | 11-security | IRIS withstands misuse: hostile content never becomes a command, permissions and data exits are checked by code, commands run in a sandbox, a delivery gate asks for evidence; menu entry Security | app | no | 19 | prototype | XL | 5–10 | low |  | planned | iris-aex.18 |  |  |  |
+| 21 | 12-deployment | IRIS is online: a service with login and separate users, releases with a way back, monitoring, emergency stop, Telegram and signed webhooks; menu entries Webhook, Operator and Log out | app | no | 20 | prototype | XL | 7–14 | low |  | planned | iris-aex.19 |  |  |  |
+| 22 | 13-subagents | IRIS delegates bounded tasks to sub-agents when it pays off, never widening permissions, within quotas | app | no | 21 | – | L | 3–6 | low |  | planned | iris-aex.20 |  |  |  |
 
 ## Actuals by phase
 
@@ -250,40 +251,40 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 14] Split candidate: suite and telemetry (R1–R8) | completion check, judge and `RunBudget` (R9–R15).
 - [slice 14] What the Runs and Evaluations pages show, and whether the suite can be started from the page.
 - [slice 14] module design: the evaluation suite (it must stay green across the framework migrations of slices 15 and 17).
-- [slice 15] Source spec `materiali/L14-materiali/spec-07_framework_rag.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 15] Split candidate: migration to `create_agent` (R1–R3) | documents, citations, dates (R4–R8, R11–R13) | memory by meaning and web search (R9, R10).
-- [slice 15] The suite of slice 14 is green before the migration starts.
-- [slice 15] From here on the agent runs on OpenAI only (ADR-0003, amended): what IRIS says when `IRIS_PROVIDER` is `anthropic`.
-- [slice 15] Embeddings: `text-embedding-3-small`, relevance threshold 0.3; the texts indexed are sent to OpenAI.
-- [slice 15] New dependencies (LangChain, Chroma): ADR in the grill.
-- [slice 15] module design: the document index and its citations (slice 16 extends them).
-- [slice 16] Source spec `materiali/L15-materiali/spec-08_multimodal.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 16] Split candidate: reading images and PDFs (R1–R7) | workspace and `crea_documento` (R8–R10) | chunking comparison and supporting citations (R11, R12).
-- [slice 16] Upload in the page: size and type limits, where files live.
-- [slice 16] New dependencies for PDF and DOCX.
-- [slice 17] Source spec `materiali/L16-materiali/spec-09_deep_agent_skills.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 17] Split candidate: migration with its measure (R1, R2, R15) | profiles and skills (R3, R4, R6, R7) | file tools, dynamic confirmation, plan (R10–R13) | MCP and weather (R5, R8, R9, R14).
-- [slice 17] The suite is green before the migration starts.
-- [slice 17] Which skills make our professional mode (`docs/product/iris.md`, section 9).
-- [slice 17] What Settings holds: the entry's meaning is inferred from its name.
-- [slice 17] New dependencies (deepagents, MCP): ADR in the grill.
-- [slice 18] Source spec `materiali/L17-materiali/spec-10_async_jobs.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 18] Split candidate: persistent jobs and resume (R1–R3, R6, R7) | persistent approvals (R4, R8) | continuation until verified (R9, R10, R12) | scheduling and user actions (R5, R11).
-- [slice 18] Persistent approvals against ADR-0006 and ADR-0008; Pending shows them all.
-- [slice 18] module design: the job store and its worker (slice 20 starts jobs from webhooks).
-- [slice 19] Source spec `materiali/L18-materiali/spec-11_security.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 19] Split candidate: hostile cases, origin, permissions, output check (R1–R4, R6, R7) | network, irreversible actions, data exits, friction (R11, R12, R15–R17) | sandbox and command review (R5, R8–R10) | evidence and delivery gate (R13, R14).
-- [slice 19] Docker for the sandbox: on the host and from the devcontainer, which has no Docker socket today.
-- [slice 20] Source spec `materiali/L19-materiali/spec-12_deployment.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 20] Split candidate: service, login, per-user perimeter (R1–R3, R8, R9) | user's memory and pseudonyms (R14, R16) | releases, approved models, stop, log (R4, R5, R17–R19) | monitoring and votes (R6, R7, R20) | approvals from the channel and Telegram (R10) | webhooks (R13) | judge calibration and improvement (R11, R12, R15).
-- [slice 20] It extends our page, never a second one; ADR-0008 and constraint 11 (local only) are revised here.
-- [slice 20] Where it is hosted, and its cost; the Telegram bot token, created and stored by the user.
-- [slice 20] Acceptance walkthrough to follow: `materiali/L19-materiali/demo-iris-online.md` (scheduled activities included).
-- [slice 21] Source spec `materiali/L20-materiali/spec-13_subagents.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 21] Split candidate: delegation, permissions, telemetry (R1–R7) | validated plan, read-only, quotas (R9–R11) | repeated improvement (R8).
-- [slice 21] Whether the page shows a delegation in the steps of an answer.
+- [slice 16] Source spec `materiali/L14-materiali/spec-07_framework_rag.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 16] Split candidate: migration to `create_agent` (R1–R3) | documents, citations, dates (R4–R8, R11–R13) | memory by meaning and web search (R9, R10).
+- [slice 16] The suite of slice 14 is green before the migration starts.
+- [slice 16] From here on the agent runs on OpenAI only (ADR-0003, amended): what IRIS says when `IRIS_PROVIDER` is `anthropic`.
+- [slice 16] Embeddings: `text-embedding-3-small`, relevance threshold 0.3; the texts indexed are sent to OpenAI.
+- [slice 16] New dependencies (LangChain, Chroma): ADR in the grill.
+- [slice 16] module design: the document index and its citations (slice 16 extends them).
+- [slice 17] Source spec `materiali/L15-materiali/spec-08_multimodal.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 17] Split candidate: reading images and PDFs (R1–R7) | workspace and `crea_documento` (R8–R10) | chunking comparison and supporting citations (R11, R12).
+- [slice 17] Upload in the page: size and type limits, where files live.
+- [slice 17] New dependencies for PDF and DOCX.
+- [slice 18] Source spec `materiali/L16-materiali/spec-09_deep_agent_skills.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 18] Split candidate: migration with its measure (R1, R2, R15) | profiles and skills (R3, R4, R6, R7) | file tools, dynamic confirmation, plan (R10–R13) | MCP and weather (R5, R8, R9, R14).
+- [slice 18] The suite is green before the migration starts.
+- [slice 18] Which skills make our professional mode (`docs/product/iris.md`, section 9).
+- [slice 18] What Settings holds: the entry's meaning is inferred from its name.
+- [slice 18] New dependencies (deepagents, MCP): ADR in the grill.
+- [slice 19] Source spec `materiali/L17-materiali/spec-10_async_jobs.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 19] Split candidate: persistent jobs and resume (R1–R3, R6, R7) | persistent approvals (R4, R8) | continuation until verified (R9, R10, R12) | scheduling and user actions (R5, R11).
+- [slice 19] Persistent approvals against ADR-0006 and ADR-0008; Pending shows them all.
+- [slice 19] module design: the job store and its worker (slice 20 starts jobs from webhooks).
+- [slice 20] Source spec `materiali/L18-materiali/spec-11_security.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 20] Split candidate: hostile cases, origin, permissions, output check (R1–R4, R6, R7) | network, irreversible actions, data exits, friction (R11, R12, R15–R17) | sandbox and command review (R5, R8–R10) | evidence and delivery gate (R13, R14).
+- [slice 20] Docker for the sandbox: on the host and from the devcontainer, which has no Docker socket today.
+- [slice 21] Source spec `materiali/L19-materiali/spec-12_deployment.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 21] Split candidate: service, login, per-user perimeter (R1–R3, R8, R9) | user's memory and pseudonyms (R14, R16) | releases, approved models, stop, log (R4, R5, R17–R19) | monitoring and votes (R6, R7, R20) | approvals from the channel and Telegram (R10) | webhooks (R13) | judge calibration and improvement (R11, R12, R15).
+- [slice 21] It extends our page, never a second one; ADR-0008 and constraint 11 (local only) are revised here.
+- [slice 21] Where it is hosted, and its cost; the Telegram bot token, created and stored by the user.
+- [slice 21] Acceptance walkthrough to follow: `materiali/L19-materiali/demo-iris-online.md` (scheduled activities included).
+- [slice 22] Source spec `materiali/L20-materiali/spec-13_subagents.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 22] Split candidate: delegation, permissions, telemetry (R1–R7) | validated plan, read-only, quotas (R9–R11) | repeated improvement (R8).
+- [slice 22] Whether the page shows a delegation in the steps of an answer.
 - [slices 13–19] XL by choice: long verifications and more fix rounds are likely; decide on a split at each grill.
-- [slices 14, 16] Two framework migrations under a fixed contract (CS9): the loop's own fields beyond the course (ADR-0007) must survive them.
+- [slices 16, 18] Two framework migrations under a fixed contract (CS9): the loop's own fields beyond the course (ADR-0007) must survive them.
 - [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
 
 ## Log
@@ -316,3 +317,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-23 05-memory-a done: actual 0.6 h vs. estimate 1.5–2.5 h, read from the times of the commits as for slice 11; seven bugs found by the two reviews and fixed; integrated through https://github.com/Ancora-Ancora/iris-app/pull/3 (merge `08254bc`). The live run of AC1 and AC9 waits for the user's ok.
 - 2026-12-23 05-memory-b proposed: 1–2 h confirmed, four tasks; the page saves by itself, the chat when asked (ADR-0011); choices and the sketch of the menu delegated by the user.
 - 2026-12-23 05-memory-b done: actual 0.5 h vs. estimate 1–2 h, read from the times of the commits as for slices 11 and 12; six bugs found by the two reviews and fixed; integrated through https://github.com/Ancora-Ancora/iris-app/pull/4 (merge `5fe58bb`). Lesson L12 is complete but for the live run of AC1 and AC9, which waits for the user's ok.
+- 2026-12-23 revised (trigger: grill of `06-verification`, choices delegated by the user): `spec-06_verification.md` split into slice 14 `06-verification-a` (L, 1–2.5 h: `RunBudget`, prices, telemetry, traces, page Runs; R6, R7, R14, R15) and slice 15 `06-verification-b` (L, 1.5–3 h: suite, completion check, judge, page Evaluations; R1–R5, R8–R13), in place of one slice of 3.5–7 h; the judge spends on the budget and the suite reads the traces, hence the order; the later slices move by one number; ADR-0012.
