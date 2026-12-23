@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # New volumes can belong to root.
-sudo chown vscode:vscode iris-app/.venv "$HOME/.claude" "$HOME/.config/gh"
+sudo chown pc:pc iris-app/.venv "$HOME/.config/gh"
 
 .mra-flow/bin/mra-repo clone
 git config core.hooksPath .beads/hooks
@@ -13,4 +13,4 @@ git config core.hooksPath .beads/hooks
 uv pip install --python iris-app/.venv/bin/python -e './iris-app[dev]'
 
 echo
-echo "Ready. First time only: run 'claude' and 'gh auth login' to sign in."
+echo "Ready. First time only: run 'gh auth login' to sign in to GitHub."

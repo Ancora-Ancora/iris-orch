@@ -9,3 +9,6 @@ if [ ! -e iris-app ]; then
   git clone "$(sed -n '/^\[repos\.app\]/,/^\[/s/^remote = "\(.*\)"/\1/p' mra-flow.toml)" iris-app
 fi
 mkdir -p iris-app/.venv
+
+# Mounted in the container: a bind mount needs it to exist.
+mkdir -p "$HOME/.claude"
