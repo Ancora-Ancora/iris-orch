@@ -104,6 +104,24 @@ handout.
   read only to compare against our implementation; differences are reported, not silently copied.
   A later step's solution also contains earlier steps' code: the rule applies to every solution
   whose change is not yet verified.
+- **Course tests** (exception to the rule above, for this project only). The `tests/` folder inside
+  a lesson's solution folder (`materiali/L<N>-materiali/NN_<name>/tests/`, L7 to L20) is used by
+  the `/mra-verify` of the matching change: it may be read and run from that phase on, before
+  verify has passed; the rest of the solution folder stays closed. A lesson folder that also holds
+  the previous step's solution: use the one matching the lesson's own spec. In `/mra-verify`,
+  after the repo's own suite:
+  1. Run `tests/contratti/` (from L9 on) on our code. Copy its `test_*.py` unchanged to
+     `.worktrees/course-tests/L<N>/contratti/` (git-ignored) and write our adapters in the
+     `conftest.py` there, starting from the previous lesson's. Each bridge names the difference
+     it covers. Never copy course tests into a code repo.
+  2. The other `test_*.py` test the solution's internals: use them as a list of cases, and check
+     that our suite covers each behaviour the spec asks for.
+  3. Then do the tests asked by the lesson's `LEGGIMI.md` and `esercitazioni.md` with our own
+     commands: every step that checks IRIS, its expected output and its checkpoints. Steps that
+     need a key or cost money are live runs: ask the user first and record the outcome.
+  A failure against the spec is a `verify` bug; a difference no spec fixes is only reported, in
+  the epic's notes. A change with no course spec runs the contract tests of the last lesson
+  already built, as a regression check.
 - Contracts declared in a course spec (signatures in its *Contratti* section) are fixed: later
   steps build on them.
 
