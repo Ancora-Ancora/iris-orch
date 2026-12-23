@@ -96,6 +96,10 @@ _Avoid_: database, backend, memory
 The part of the mock store holding the messages IRIS has "sent": simulated, inspectable, never delivered to anyone.
 _Avoid_: queue, sent folder, mailbox
 
+**Records**:
+The notes and the reminders a conversation produced, gathered on one page for the person; the page's menu calls it `Archivio`.
+_Avoid_: archive (that is where content taken out of the context is kept), memory, agenda
+
 ## Models
 
 **Gateway**:
