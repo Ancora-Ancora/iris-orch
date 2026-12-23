@@ -41,7 +41,7 @@ One request of the person pursued by the agent loop until it stops: its turns, t
 _Avoid_: session, conversation, job, task
 
 **Conversation**:
-A sequence of messages between the person and IRIS in which each request is pursued by its own run and later ones build on the earlier; it ends when the person closes it, and nothing of it is kept. Closing a page that shows it does not close it.
+A sequence of messages between the person and IRIS in which each request is pursued by its own run and later ones build on the earlier; it ends when the person closes it. Its messages are not kept; the memories, the profile and the records it wrote are. Closing a page that shows it does not close it.
 _Avoid_: session, chat (except the command's name), thread
 
 **Turn**:
@@ -89,7 +89,7 @@ One way to reach a person: a name, one channel and one address on it. A person r
 _Avoid_: person, recipient, address book entry
 
 **Mock store**:
-The local, deliberately fictitious archive of notes, reminders, contacts and sent messages: it starts from a known state and the same operations always give the same result.
+The local, deliberately fictitious archive of notes, reminders, contacts and sent messages: it starts from a known state. In tests and demos it lives in memory and the same operations always give the same result; in the commands the person uses it is kept, for each owner apart.
 _Avoid_: database, backend, memory
 
 **Outbox**:
@@ -99,6 +99,24 @@ _Avoid_: queue, sent folder, mailbox
 **Records**:
 The notes and the reminders a conversation produced, gathered on one page for the person; the page's menu calls it `Archivio`.
 _Avoid_: archive (that is where content taken out of the context is kept), memory, agenda
+
+## Memory
+
+**Memory**:
+One event, decision or detail IRIS chose to keep from a conversation, with its kind, its origin and when it was written. It outlives the conversation and reaches the model only when IRIS looks for it.
+_Avoid_: note (that is what the person asked to write down), history, log
+
+**Profile**:
+What is always true of the person: preferences, people they know, stable facts. It is part of every context, as data marked with its origin, never as an instruction.
+_Avoid_: settings, mode (that is how IRIS behaves), account
+
+**Recall**:
+Looking for memories that answer a query: a few, the most relevant first, the more recent first among equals.
+_Avoid_: search (that is the web's), load
+
+**Owner**:
+The person a memory, a profile or a record belongs to. The program sets it when it starts; IRIS never chooses it.
+_Avoid_: user id (in prose), account, mode
 
 ## Models
 
