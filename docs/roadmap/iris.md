@@ -87,7 +87,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 13 | 05-memory-b | Conversations are saved and resumed with their Archive: checkpoints per owner, list of saved Conversations in the menu | app | no | 12 | sketch | M | 1–2 | medium |  | done | iris-aex.21 | 2026-12-23 11:47 | 2026-12-23 12:16 | 0.5 |
 | 14 | 06-verification-a | What each request costs and leaves behind: a run budget in tokens and money, every run recorded with its trace; menu entry Runs | app | no | 13 | sketch | L | 1–2.5 | medium |  | done | iris-aex.13 | 2026-12-23 12:19 | 2026-12-23 12:43 | 0.5 |
 | 15 | 06-verification-b | IRIS checks its own completion and is measured by an evaluation suite: marker, evidence, registered checks, rubric judge; menu entry Evaluations | app | no | 14 | sketch | L | 1.5–3 | medium |  | done | iris-aex.22 | 2026-12-23 12:43 | 2026-12-23 13:11 | 0.5 |
-| 16 | 07-framework-rag-a | The loop runs on LangChain's create_agent behind the same contracts, with the same behaviour proven by the suite | app | no | 15 | – | L | 1.5–3 | medium |  | in progress | iris-aex.14 |  |  |  |
+| 16 | 07-framework-rag-a | The loop runs on LangChain's create_agent behind the same contracts, with the same behaviour proven by the suite | app | no | 15 | – | L | 1.5–3 | medium |  | done | iris-aex.14 | 2026-12-23 13:12 | 2026-12-23 14:16 | 0.8 |
 | 17 | 07-framework-rag-b | IRIS searches the person's documents by meaning and cites its sources, dates and versions included; menu entry Knowledge | app | no | 16 | prototype | L | 2–3.5 | medium |  | planned | iris-aex.23 |  |  |  |
 | 18 | 07-framework-rag-c | Memories are found by meaning and web search is real, chosen by configuration | app | no | 17 | – | M | 1–2 | medium |  | planned | iris-aex.24 |  |  |  |
 | 19 | 08-multimodal | IRIS reads images and PDFs, choosing between text and vision with a reason, and writes documents in the user's workspace; menu entry Files and the Attach button | app | no | 18 | prototype | XL | 3–6 | medium |  | planned | iris-aex.15 |  |  |  |
@@ -118,12 +118,13 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | 05-memory-b |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 | 06-verification-a |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 | 06-verification-b |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
+| 07-framework-rag-a |  |  |  | 0.1 |  | 0.2 | 0.2 | 0.3 |  |  |  |  | 0.8 |
 
 ## Total
 
 - Estimate: 60.3–122 h
-- Forecast: 50.5–81.5 h
-- Progress: 15/24 slices; actual 19 h vs. estimated 28.8–59.5 h
+- Forecast: 49.8–79.3 h
+- Progress: 16/24 slices; actual 19.8 h vs. estimated 30.3–62.5 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -327,3 +328,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-23 06-verification-b done: actual 0.5 h vs. estimate 1.5–3 h, read from the times of the commits; ten bug issues filed from the two reviews and fixed; integrated through https://github.com/Ancora-Ancora/iris-app/pull/6 (merge `987ab1c`). Lesson L13 is complete but for the live suite, which waits for the user's ok.
 - 2026-12-23 revised (trigger: grill of `07-framework-rag`, choices delegated by the user): `spec-07_framework_rag.md` split into slice 16 `07-framework-rag-a` (L, 1.5–3 h: the loop on LangChain; R1–R3), slice 17 `07-framework-rag-b` (L, 2–3.5 h: documents, embeddings, citations, dates, page Knowledge; R4–R8, R11–R13) and slice 18 `07-framework-rag-c` (M, 1–2 h: memory by meaning, real web search; R9, R10), in place of one slice of 4–8 h; the migration goes alone because the suite must prove it changes nothing; the embeddings of the documents come before the memory that shares them; the later slices move by two numbers.
 - 2026-12-23 07-framework-rag-a proposed: 1.5–3 h confirmed, three tasks; the framework's chat component is a bridge on `LLMProvider`, so Claude keeps working in the loop (ADR-0014); choices delegated by the user.
+- 2026-12-23 07-framework-rag-a done: actual 0.8 h vs. estimate 1.5–3 h, read from the times of the commits without the pause of the usage limit; four bug issues from the two reviews and one found by a course contract, fixed; 4,000 generated scripts without a difference from the old cycle; integrated through https://github.com/Ancora-Ancora/iris-app/pull/7 (merge `c1555b9`). The course contracts of L14 ask for more than `spec-06` says on two points of the completion check: noted on the epic.

@@ -13,12 +13,12 @@
 ## Decisions
 
 1. **`AgentLoop` keeps constructor and `run`**, and delegates to `Agent.invoke`. The tests of the loop are not edited: one that has to change is a difference to explain.
-2. **One middleware holds the Run in progress.** `before_model`: limits and budget, or the last request after a denial. `wrap_model_call`: the Context from `ContextManager.build`, then the budget again. `wrap_tool_call`: the first call that arrives handles the whole batch with `handle_calls`, under a lock; the others take their result. Registry and gate see one batch per Turn, as before.
+2. **One middleware holds the Run in progress.** `before_model`: limits and budget, or the last request after a denial. The bridge: the Context from `ContextManager.build`, then the budget again. `after_model`: the whole batch of calls with `handle_calls`, in order, in the thread of the caller, where Ctrl-C arrives also at the approval question. `wrap_tool_call`, which the framework starts from several threads, only hands over the result of its call.
 3. **The chat component is a bridge**: a `BaseChatModel` that calls `LLMProvider.complete` with our messages. It returns the `LLMResponse` beside the framework's message, so usage and finish reason are not translated twice.
 4. **Our exceptions are not the framework's**: `ProviderError`, `ContextBudgetExceeded` and `BudgetExhausted` end the Run with the reasons of today; no retry is added.
-5. **The checkpointer holds the Run in progress, in memory.** The history of the Conversation stays in `ContextManager` and in the saved Conversations (ADR-0011).
+5. **A checkpointer, when one is given, holds the Run in progress; by default there is none**, since one in memory keeps every step whole and grows with the square of the Turns. The history of the Conversation stays in `ContextManager` and in the saved Conversations (ADR-0011).
 6. **Tracing is off in the code**, around every invocation. The step limit of the framework is set above what `max_turns` allows, so that ours is the one that ends a Run.
-7. **Exact versions** in `pyproject.toml`: `langchain==1.7.1`, `langgraph==1.3.6`.
+7. **Exact versions** in `pyproject.toml`: `langchain==1.7.1`, `langgraph==1.3.6`, and the packages of theirs that `agent.py` imports.
 8. **The reference report is written before the first change**, and a test compares the outcomes with a recorded table.
 
 ## Module design
@@ -29,6 +29,7 @@
 
 ## Risks / Trade-offs
 
-- [The approval question is asked from a thread of the framework] → the tests of the chat and of the page cover it; Ctrl-C at the question is tried by hand.
+- [A tool run in a thread of the framework would not hear Ctrl-C at the approval question] → no tool runs there (decision 2).
+- [The framework brings packages that change others, e.g. `websockets` and uvicorn] → the server says itself that it serves none.
 - [Slower start of every command] → measured before and after; the framework is imported at the first Run.
 - [A framework that changes fast] → exact versions, one module.
