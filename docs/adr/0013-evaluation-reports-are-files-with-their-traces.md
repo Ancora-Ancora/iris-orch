@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Evaluation reports are files that hold their traces, apart from the person's runs

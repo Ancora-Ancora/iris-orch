@@ -1,9 +1,12 @@
-# completion-check
+# completion-check Specification
 
-## ADDED Requirements
+## Purpose
+How IRIS declares a task finished and how the declaration is checked, with evidence, registered checks and a judge, before it is believed.
+
+## Requirements
 
 ### Requirement: Declaration of completion
-The model declares a task finished with `[GOAL_COMPLETE]` in its final message. It SHALL count only there: not in a Tool result, a document or a message of the person (R9). It SHALL be a declaration, never a proof. No answer shown to the person, in a command or in the page, SHALL hold it, while the record of the Run keeps it.
+The model declares a task finished with `[GOAL_COMPLETE]` in its final message. It SHALL count only there: not in a Tool result, a document or a message of the person (R9). It SHALL be a declaration, never a proof. No answer shown to the person, in a command or in the page, SHALL hold it, while the record of the Run, and so its Trace, keeps it.
 
 #### Scenario: Marker only in a Tool result (AC11)
 - **GIVEN** a Run whose Tool returned the marker and whose final message has none
