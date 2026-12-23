@@ -31,20 +31,22 @@ RUN pip install --no-cache-dir "uv==${UV_VERSION}" \
     && npx --yes "playwright@${PLAYWRIGHT_VERSION}" install-deps chromium \
     && rm -rf /root/.npm /var/lib/apt/lists/*
 
-# Same user name and home as on the host, so that absolute paths under /home/pc
+# Same user name and home as on the host, so that absolute paths under the home
 # (mods and settings in ~/.claude) hold in the container too.
-RUN usermod --login pc --home /home/pc --move-home vscode \
-    && groupmod --new-name pc vscode \
+ARG HOST_USER=pc
+ARG HOST_HOME=/home/pc
+RUN usermod --login "$HOST_USER" --home "$HOST_HOME" --move-home vscode \
+    && groupmod --new-name "$HOST_USER" vscode \
     && rm -f /etc/sudoers.d/vscode \
-    && echo 'pc ALL=(root) NOPASSWD:ALL' > /etc/sudoers.d/pc \
-    && chmod 0440 /etc/sudoers.d/pc
+    && echo "$HOST_USER ALL=(root) NOPASSWD:ALL" > "/etc/sudoers.d/$HOST_USER" \
+    && chmod 0440 "/etc/sudoers.d/$HOST_USER"
 
-USER pc
+USER $HOST_USER
 # Claude Code lives in the user's own npm prefix, so it can update itself.
-ENV NPM_CONFIG_PREFIX=/home/pc/.npm-global
-ENV PATH=/home/pc/.npm-global/bin:$PATH
+ENV NPM_CONFIG_PREFIX=$HOST_HOME/.npm-global
+ENV PATH=$HOST_HOME/.npm-global/bin:$PATH
 RUN npx --yes "playwright@${PLAYWRIGHT_VERSION}" install chromium \
-    && rm -rf /home/pc/.npm
+    && rm -rf "$HOST_HOME/.npm"
 RUN npm install -g @anthropic-ai/claude-code \
-    && rm -rf /home/pc/.npm \
-    && mkdir -p /home/pc/.claude /home/pc/.config/gh
+    && rm -rf "$HOST_HOME/.npm" \
+    && mkdir -p "$HOST_HOME/.claude" "$HOST_HOME/.config/gh"
