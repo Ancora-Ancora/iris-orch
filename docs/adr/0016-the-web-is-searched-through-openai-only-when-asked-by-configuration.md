@@ -1,10 +1,10 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # The web is searched through OpenAI, only when the configuration asks for it
 
-`search_web` stays simulated unless `IRIS_WEB_SEARCH=openai`. Then the query goes to the hosted web search of OpenAI's Responses API, and IRIS receives only the passages that service ties to an address: text without a source is dropped, so an outcome never holds a statement of unknown origin. Name, parameters and form of the results are those of the simulated one. Each search is a request to a model plus a fee (10 dollars per 1,000 searches on 2026-12-23), and both are charged to the budget of the Run.
+`search_web` stays simulated unless `IRIS_WEB_SEARCH=openai`. Then the query goes to the hosted web search of OpenAI's Responses API, and IRIS receives only the text that service puts beside an address, line by line: any other text is dropped. Name, parameters and form of the results are those of the simulated one. Each search is a request to a model plus a fee (10 dollars per 1,000 searches on 2026-12-23), and both are charged to the budget of the Run.
 
 ## Considered Options
 

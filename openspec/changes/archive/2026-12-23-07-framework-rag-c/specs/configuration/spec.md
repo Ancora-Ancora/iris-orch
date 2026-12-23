@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Which web search
-`IRIS_WEB_SEARCH` SHALL choose the search: `simulated`, the default, or `openai`. Any other value, or `openai` without an OpenAI key, SHALL stop the start of a command that offers the Tool with an error naming the setting. Demos and the evaluation suite SHALL always use the simulated one.
+`IRIS_WEB_SEARCH` SHALL choose the search: `simulated`, the default, or `openai`. Any other value SHALL stop the start of every command, and `openai` without an OpenAI key that of a command that offers the Tool, with an error naming the setting. Demos and the evaluation suite SHALL always use the simulated one.
 
 #### Scenario: Default
 - **WHEN** nothing is set and an OpenAI key is there

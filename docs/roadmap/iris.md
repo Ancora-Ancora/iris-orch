@@ -91,7 +91,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 15 | 06-verification-b | IRIS checks its own completion and is measured by an evaluation suite: marker, evidence, registered checks, rubric judge; menu entry Evaluations | app | no | 14 | sketch | L | 1.5–3 | medium |  | done | iris-aex.22 | 2026-12-23 12:43 | 2026-12-23 13:11 | 0.5 |
 | 16 | 07-framework-rag-a | The loop runs on LangChain's create_agent behind the same contracts, with the same behaviour proven by the suite | app | no | 15 | – | L | 1.5–3 | medium |  | done | iris-aex.14 | 2026-12-23 13:12 | 2026-12-23 14:16 | 0.8 |
 | 17 | 07-framework-rag-b | IRIS searches the person's documents by meaning and cites its sources, dates and versions included; menu entry Knowledge | app | no | 16 | sketch | L | 2–3.5 | medium |  | done | iris-aex.23 | 2026-12-23 14:18 | 2026-12-23 15:45 | 1 |
-| 18 | 07-framework-rag-c | Memories are found by meaning and web search is real, chosen by configuration | app | no | 17 | sketch | M | 1–2 | medium |  | in progress | iris-aex.24 |  |  |  |
+| 18 | 07-framework-rag-c | Memories are found by meaning and web search is real, chosen by configuration | app | no | 17 | sketch | M | 1–2 | medium |  | done | iris-aex.24 | 2026-12-23 16:54 | 2026-12-23 17:26 | 0.5 |
 | 19 | 08-multimodal | IRIS reads images and PDFs, choosing between text and vision with a reason, and writes documents in the user's workspace; menu entry Files and the Attach button | app | no | 18 | prototype | XL | 3–6 | medium |  | planned | iris-aex.15 |  |  |  |
 | 20 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 19 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.16 |  |  |  |
 | 21 | 10-async-jobs | IRIS works in the background: jobs that survive a restart, wait for an Approval and go on until verified, also on a schedule; menu entries Activities and Schedules | app | no | 20 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.17 |  |  |  |
@@ -122,12 +122,13 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | 06-verification-b |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 | 07-framework-rag-a |  |  |  | 0.1 |  | 0.2 | 0.2 | 0.3 |  |  |  |  | 0.8 |
 | 07-framework-rag-b |  |  |  | 0.1 |  | 0.3 | 0.3 | 0.3 |  |  |  |  | 1 |
+| 07-framework-rag-c |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 
 ## Total
 
 - Estimate: 60.3–122 h
-- Forecast: 48.8–76.8 h
-- Progress: 17/24 slices; actual 20.8 h vs. estimated 32.3–66 h
+- Forecast: 48.3–75.3 h
+- Progress: 18/24 slices; actual 21.3 h vs. estimated 33.3–68 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -335,3 +336,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-23 07-framework-rag-b proposed: 2–3.5 h confirmed, five tasks; one folder and one command, the program checks every citation, the page is read only (ADR-0015); preview from prototype to sketch, since the view reuses the pattern of `Archivio`; choices delegated by the user.
 - 2026-12-23 07-framework-rag-b done: actual 1 h vs. estimate 2–3.5 h, read from the times of the commits without the pause between two sessions; 13 bug issues from two rounds of review, fixed; integrated through https://github.com/Ancora-Ancora/iris-app/pull/8 (merge `5ecf2c1`). Real embeddings are not tried yet: the live run waits for the user's ok.
 - 2026-12-23 07-framework-rag-c proposed: 1–2 h confirmed, four tasks; vectors beside the Memories, those already kept stay found by words; the real search is OpenAI's hosted one, off by default and charged to the budget (ADR-0016); preview sketch, since the pages found join `Fonti`; choices delegated by the user.
+- 2026-12-23 07-framework-rag-c done: actual 0.5 h vs. estimate 1–2 h, read from the times of the commits; 6 bug issues from two reviews, fixed; integrated through https://github.com/Ancora-Ancora/iris-app/pull/9 (merge `abb5393`). Real embeddings and a real search are not tried yet: they need the person's consent.
