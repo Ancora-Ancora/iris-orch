@@ -2,7 +2,7 @@
 
 ## 1. app: what a Run spends
 
-- [ ] 1.1 [app] Write `iris/harness/budget.py`, read limits and prices in `iris/config.py`, and let `AgentLoop` and the summaries charge the budget; verify with `tests/test_budget.py`
+- [x] 1.1 [app] Write `iris/harness/budget.py`, read limits and prices in `iris/config.py`, and let `AgentLoop` and the summaries charge the budget; verify with `tests/test_budget.py`
   Covers: Spending of a Run / Sum done by hand (AC16)
   Covers: Spending of a Run / Summaries count
   Covers: Used up for good / Second charge from elsewhere (AC17)
@@ -15,7 +15,7 @@
 
 ## 2. app: what a Run leaves
 
-- [ ] 2.1 [app] Write `iris/runtime/telemetry.py` with its table, record each Run in `iris.agent_hello`, `iris.chat` and `iris.web`, and write `iris/demo_verifica.py`; update `README.md` and `CLAUDE.md`; verify with `tests/test_telemetry.py`, two Owners and a file reopened included
+- [x] 2.1 [app] Write `iris/runtime/telemetry.py` with its table, record each Run in `iris.agent_hello`, `iris.chat` and `iris.web`, and write `iris/demo_verifica.py`; update `README.md` and `CLAUDE.md`; verify with `tests/test_telemetry.py`, two Owners and a file reopened included
   Depends on: 1.1
   Covers: Every Run recorded / Recorded and found again
   Covers: Every Run recorded / File that cannot be written
@@ -30,7 +30,7 @@
 
 ## 3. app: the page
 
-- [ ] 3.1 [app] Serve the Runs and a Trace, draw the view `Esecuzioni` and the stop at the limit in money; verify with tests of the server and of the view, and with scripts in the browser at 1440 and 390 px
+- [x] 3.1 [app] Serve the Runs and a Trace, draw the view `Esecuzioni` and the stop at the limit in money; verify with tests of the server and of the view, and with scripts in the browser at 1440 and 390 px
   Depends on: 2.1
   Covers: Runs in the page / A Run Turn by Turn (AC7)
   Covers: Runs in the page / Written while the page is open

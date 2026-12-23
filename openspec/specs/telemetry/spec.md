@@ -1,9 +1,12 @@
-# telemetry
+# telemetry Specification
 
-## ADDED Requirements
+## Purpose
+What IRIS did for each request and what it cost, kept in the local file: the measures of a period and the Trace of each Run.
+
+## Requirements
 
 ### Requirement: Every Run recorded
-Each finished Run of the commands that keep SHALL be recorded for its Owner in the local file: its Trace, its request, the model, tokens, duration, Turns, Stop reason and cost (R6). A Run that cannot be recorded SHALL be told and SHALL NOT change the answer.
+Each finished Run of the commands that keep SHALL be recorded for its Owner in the local file: its Trace, its request, the model, tokens, duration, Turns, Stop reason and cost (R6). A Run that cannot be recorded SHALL be told and SHALL NOT change the answer. A Run cut short by an interruption, a fault or a new Conversation is not finished and is not recorded.
 
 #### Scenario: Recorded and found again
 - **GIVEN** a Run of two Turns with a Tool, ended

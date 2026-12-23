@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Runs are traced in the local file, and a cost without a price is unknown

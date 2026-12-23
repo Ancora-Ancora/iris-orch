@@ -84,8 +84,8 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 11 | web-shell | The page takes the look of the course's reference screen: side menu with every entry of the finished product, those without a feature yet visible but disabled; Pending, Archive, Outbox and Theme work | app | no | 10 | prototype docs/prototypes/web-shell.md | L | 2–4 | medium | 1.5–3 | done | iris-aex.11 | 2026-12-23 10:43 | 2026-12-23 11:11 | 0.5 |
 | 12 | 05-memory-a | IRIS remembers across Conversations: selective memories behind recall, a profile present in every request, notes and reminders kept on this computer, each owner's data apart; menu entry Memory | app | no | 11 | – | L | 1.5–3 | medium | 1.5–2.5 | done | iris-aex.12 | 2026-12-23 11:12 | 2026-12-23 11:47 | 0.6 |
 | 13 | 05-memory-b | Conversations are saved and resumed with their Archive: checkpoints per owner, list of saved Conversations in the menu | app | no | 12 | sketch | M | 1–2 | medium |  | done | iris-aex.21 | 2026-12-23 11:47 | 2026-12-23 12:16 | 0.5 |
-| 14 | 06-verification-a | What each request costs and leaves behind: a run budget in tokens and money, every run recorded with its trace; menu entry Runs | app | no | 13 | sketch | L | 1–2.5 | medium |  | in progress | iris-aex.13 |  |  |  |
-| 15 | 06-verification-b | IRIS checks its own completion and is measured by an evaluation suite: marker, evidence, registered checks, rubric judge; menu entry Evaluations | app | no | 14 | prototype | L | 1.5–3 | medium |  | planned | iris-aex.22 |  |  |  |
+| 14 | 06-verification-a | What each request costs and leaves behind: a run budget in tokens and money, every run recorded with its trace; menu entry Runs | app | no | 13 | sketch | L | 1–2.5 | medium |  | done | iris-aex.13 | 2026-12-23 12:19 | 2026-12-23 12:43 | 0.5 |
+| 15 | 06-verification-b | IRIS checks its own completion and is measured by an evaluation suite: marker, evidence, registered checks, rubric judge; menu entry Evaluations | app | no | 14 | sketch | L | 1.5–3 | medium |  | in progress | iris-aex.22 |  |  |  |
 | 16 | 07-framework-rag | The loop runs on LangChain behind the same contract, and IRIS searches the user's documents, citing its sources; memory by meaning and real web search; menu entry Knowledge | app | no | 15 | prototype | XL | 4–8 | low |  | planned | iris-aex.14 |  |  |  |
 | 17 | 08-multimodal | IRIS reads images and PDFs, choosing between text and vision with a reason, and writes documents in the user's workspace; menu entry Files and the Attach button | app | no | 16 | prototype | XL | 3–6 | medium |  | planned | iris-aex.15 |  |  |  |
 | 18 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 17 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.16 |  |  |  |
@@ -113,12 +113,13 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | web-shell |  |  |  | 0.2 |  | 0.1 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 | 05-memory-a |  |  |  | 0.1 |  | 0.3 | 0.1 | 0.1 |  |  |  |  | 0.6 |
 | 05-memory-b |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
+| 06-verification-a |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 
 ## Total
 
-- Estimate: 60.8–123 h
-- Forecast: 52.5–87 h
-- Progress: 13/21 slices; actual 18 h vs. estimated 26.3–54 h
+- Estimate: 59.8–121.5 h
+- Forecast: 51–83.5 h
+- Progress: 14/22 slices; actual 18.5 h vs. estimated 27.3–56.5 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -247,10 +248,10 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 12] module design: the memory store and its per-user view (later slices build on them).
 - [slice 13] Source spec `materiali/L12-materiali/spec-05_memory.md` (R2 checkpoint, `StateManager`, AC8 and the checkpoint part of AC7).
 - [slice 13] What a saved Conversation is called and when it is saved: by itself after each request, or when asked.
-- [slice 14] Source spec `materiali/L13-materiali/spec-06_verification.md`; the code-touching parts of that lesson's exercises in scope or not.
-- [slice 14] Split candidate: suite and telemetry (R1–R8) | completion check, judge and `RunBudget` (R9–R15).
-- [slice 14] What the Runs and Evaluations pages show, and whether the suite can be started from the page.
-- [slice 14] module design: the evaluation suite (it must stay green across the framework migrations of slices 15 and 17).
+- [slice 15] Source spec `materiali/L13-materiali/spec-06_verification.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 15] Split candidate: suite and telemetry (R1–R8) | completion check, judge and `RunBudget` (R9–R15).
+- [slice 15] What the Runs and Evaluations pages show, and whether the suite can be started from the page.
+- [slice 15] module design: the evaluation suite (it must stay green across the framework migrations of slices 16 and 18).
 - [slice 16] Source spec `materiali/L14-materiali/spec-07_framework_rag.md`; the code-touching parts of that lesson's exercises in scope or not.
 - [slice 16] Split candidate: migration to `create_agent` (R1–R3) | documents, citations, dates (R4–R8, R11–R13) | memory by meaning and web search (R9, R10).
 - [slice 16] The suite of slice 14 is green before the migration starts.
@@ -318,3 +319,5 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-23 05-memory-b proposed: 1–2 h confirmed, four tasks; the page saves by itself, the chat when asked (ADR-0011); choices and the sketch of the menu delegated by the user.
 - 2026-12-23 05-memory-b done: actual 0.5 h vs. estimate 1–2 h, read from the times of the commits as for slices 11 and 12; six bugs found by the two reviews and fixed; integrated through https://github.com/Ancora-Ancora/iris-app/pull/4 (merge `5fe58bb`). Lesson L12 is complete but for the live run of AC1 and AC9, which waits for the user's ok.
 - 2026-12-23 revised (trigger: grill of `06-verification`, choices delegated by the user): `spec-06_verification.md` split into slice 14 `06-verification-a` (L, 1–2.5 h: `RunBudget`, prices, telemetry, traces, page Runs; R6, R7, R14, R15) and slice 15 `06-verification-b` (L, 1.5–3 h: suite, completion check, judge, page Evaluations; R1–R5, R8–R13), in place of one slice of 3.5–7 h; the judge spends on the budget and the suite reads the traces, hence the order; the later slices move by one number; ADR-0012.
+- 2026-12-23 06-verification-a done: actual 0.5 h vs. estimate 1–2.5 h, read from the times of the commits; seven bugs found by the two reviews, six fixed and one settled in the spec (Runs cut short are not recorded); integrated through https://github.com/Ancora-Ancora/iris-app/pull/5 (merge `1dc231a`).
+- 2026-12-23 06-verification-b proposed: 1.5–3 h confirmed, four tasks; reports are files apart from the person's runs (ADR-0013), the page does not start the suite; preview from prototype to sketch, since the view reuses the pattern of `Esecuzioni`; choices delegated by the user.

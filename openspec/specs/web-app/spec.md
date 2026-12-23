@@ -140,7 +140,7 @@ The page SHALL let the person mark a request, before sending it, as one to keep 
 - **AND** the next request is not marked unless the person marks it again
 
 ### Requirement: Stops explained in Italian
-When a Run stops before its end, the page SHALL say so in Italian, from the Stop reason and the record and not by translating a sentence: the limit reached with its value, the model that could not be reached, or the Context that does not fit, with the advice to write a shorter message or start a new Conversation. The technical detail of an error SHALL be available folded under `Dettagli`.
+When a Run stops before its end, the page SHALL say so in Italian, from the Stop reason and the record and not by translating a sentence: the limit reached with its value, the limit in money, the model that could not be reached, or the Context that does not fit, with the advice to write a shorter message or start a new Conversation. The technical detail of an error SHALL be available folded under `Dettagli`.
 
 #### Scenario: Turn limit
 - **GIVEN** a limit of 8 turns
@@ -154,6 +154,11 @@ When a Run stops before its end, the page SHALL say so in Italian, from the Stop
 #### Scenario: Context too large
 - **WHEN** a Run stops because its Context does not fit the budget
 - **THEN** the page advises a shorter message or a new Conversation
+
+#### Scenario: Limit in money
+- **GIVEN** a limit in money
+- **WHEN** a Run reaches it
+- **THEN** the page says that IRIS stopped because it reached the spending limit of the request
 
 ### Requirement: Answers cut short or missing
 An answer of the model SHALL be shown word for word. When it is incomplete the page SHALL show the text that came and say that it is not complete. When the model gave no text, the page SHALL say so and point to the steps.
@@ -367,7 +372,7 @@ While a call waits, the title of the page SHALL be `Aspetta te · IRIS`, and ass
 - **THEN** the text and the cursor stay where they were, only sending is held back, and the announcement is made once
 
 ### Requirement: Menu of the page
-The page SHALL have a menu with these entries, in order: `Nuova conversazione`, `In attesa`; under `Lavoro` `Attività`, `Pianificazioni`, `Webhook`; under `Dati` `Archivio`, `Posta in uscita`, `Memoria`, `Conoscenza`, `File`; under `Controllo` `Esecuzioni`, `Sicurezza`, `Valutazioni`, `Laboratorio`; at the end `Operatore`, `Impostazioni`, `Tema`, `Esci`. It SHALL say that Conversations are not saved yet. On a wide screen the person can close it and open it again.
+The page SHALL have a menu with these entries, in order: `Nuova conversazione`, `In attesa`; under `Lavoro` `Attività`, `Pianificazioni`, `Webhook`; under `Dati` `Archivio`, `Posta in uscita`, `Memoria`, `Conoscenza`, `File`; under `Controllo` `Esecuzioni`, `Sicurezza`, `Valutazioni`, `Laboratorio`; at the end `Operatore`, `Impostazioni`, `Tema`, `Esci`. Under `Conversazioni` it SHALL list the saved Conversations. On a wide screen the person can close it and open it again.
 
 #### Scenario: Menu closed and opened
 - **GIVEN** a window 1440 pixels wide
@@ -391,7 +396,7 @@ When the open Conversation has requests, the menu SHALL show it after the other 
 - **THEN** the menu shows no entry for it
 
 ### Requirement: Entries not yet available
-An entry whose feature does not exist yet, and `Allega` in the box, SHALL be visible in its place, dimmed but legible (contrast at least 4.5 to 1), outside the order of the keyboard and with no effect when chosen. It SHALL say `Non ancora disponibile` on hover and to assistive technology. Only `Nuova conversazione`, `In attesa`, `Archivio`, `Posta in uscita`, `Memoria` and `Tema` are available.
+An entry whose feature does not exist yet, and `Allega` in the box, SHALL be visible in its place, dimmed but legible (contrast at least 4.5 to 1), outside the order of the keyboard and with no effect when chosen. It SHALL say `Non ancora disponibile` on hover and to assistive technology. Only `Nuova conversazione`, `In attesa`, `Archivio`, `Posta in uscita`, `Memoria`, `Esecuzioni` and `Tema` are available.
 
 #### Scenario: Entry chosen before its time
 - **WHEN** the person clicks `Conoscenza`
@@ -402,7 +407,7 @@ An entry whose feature does not exist yet, and `Allega` in the box, SHALL be vis
 - **THEN** it reads `Conoscenza` followed by `Non ancora disponibile`, and Tab never stops on it
 
 ### Requirement: Views of the page
-The Conversation, `In attesa`, `Archivio`, `Posta in uscita` and `Memoria` SHALL be views of the one page, each with an address that reloading keeps and that the browser's Back returns to. An unknown address SHALL show the Conversation. Changing view SHALL NOT stop a Run, lose the text being written or stop the updates. The title at the top SHALL be the name of the view; for the Conversation, its first request, or `Nuova conversazione` when empty.
+The Conversation, `In attesa`, `Archivio`, `Posta in uscita`, `Memoria` and `Esecuzioni` SHALL be views of the one page, each with an address that reloading keeps and that the browser's Back returns to. An unknown address SHALL show the Conversation. Changing view SHALL NOT stop a Run, lose the text being written or stop the updates. The title at the top SHALL be the name of the view; for the Conversation, its first request, or `Nuova conversazione` when empty.
 
 #### Scenario: Back to the Conversation
 - **GIVEN** a text being written in the box
@@ -572,3 +577,25 @@ The menu SHALL list, under `Conversazioni`, the open Conversation first and then
 - **GIVEN** a Run in progress
 - **WHEN** the person chooses a saved Conversation
 - **THEN** the same confirmation as for a new one is asked, and `Annulla` changes nothing
+
+### Requirement: Runs in the page
+`Esecuzioni` SHALL show the summary of the last 7 days and the latest 50 Runs of the Owner, newest first, each with its request, date, how it ended, Turns, tokens, duration and cost, in Italian. A Run opened SHALL show its Turns, with calls, arguments, outcomes and tokens. An unknown cost SHALL be said to be unknown. It SHALL be read only and be brought up to date while IRIS works.
+
+#### Scenario: A Run Turn by Turn (AC7)
+- **GIVEN** a request that used two Tools
+- **WHEN** the person opens its Run in `Esecuzioni`
+- **THEN** each Turn is there with its calls, their outcomes and its tokens
+
+#### Scenario: Written while the page is open
+- **GIVEN** the page on `Esecuzioni`
+- **WHEN** a Run ends
+- **THEN** it appears first and the summary counts it
+
+#### Scenario: Cost unknown
+- **GIVEN** no price configured
+- **WHEN** the person opens `Esecuzioni`
+- **THEN** the cost is said to be unknown, never zero
+
+#### Scenario: Nothing yet
+- **WHEN** no Run was recorded
+- **THEN** it says what will be there
