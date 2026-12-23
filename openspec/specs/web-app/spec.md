@@ -27,7 +27,7 @@ The page SHALL show the requests of the Conversation with their answers, in orde
 - **THEN** it shows three example requests, each sent when chosen
 
 ### Requirement: The server holds the Conversation
-The Conversation SHALL live in the server from its start to its end, and the page only show it. Reloading the page or opening another SHALL show the same Conversation, and closing every page SHALL NOT stop a Run. Nothing SHALL be kept once the server ends.
+The Conversation SHALL live in the server from its start to its end, and the page only show it. Reloading the page or opening another SHALL show the same Conversation, and closing every page SHALL NOT stop a Run. Its messages SHALL NOT be kept once the server ends; the memory and the store of the Owner are.
 
 #### Scenario: Page reloaded during a Run
 - **GIVEN** a Run with one Turn done
@@ -94,12 +94,12 @@ Each call SHALL be one step with a sentence in Italian that says what was done, 
 - **THEN** the steps are still unfolded, and the text and its cursor are where they were
 
 ### Requirement: New Conversation
-The page SHALL let the person start a new Conversation, after a confirmation that says what is lost, and, while a call waits, that its message will not be sent. The new one SHALL start with no messages, its own Mock store in the initial state and its own Archive. It SHALL be possible while a Run is in progress: the page starts again at once, a Pending call is denied, what the model answers later is discarded with no action taken, and no further request is sent for the old Run.
+The page SHALL let the person start a new Conversation, after a confirmation that says that its messages are lost, while notes, reminders and memory stay, and, while a call waits, that its message will not be sent. The new one SHALL start with no messages and its own Archive, on the same store and memory. It SHALL be possible during a Run: the page starts again at once, a Pending call is denied, a late answer of the model is discarded with no action, and the old Run sends no further request.
 
 #### Scenario: Start again
 - **GIVEN** a Conversation with a saved note
 - **WHEN** the person confirms a new Conversation
-- **THEN** every page shows no messages and no notes, and the next request's Context holds nothing of the earlier ones
+- **THEN** every page shows no messages, `Archivio` still lists the note, and the next request's Context holds nothing of the earlier ones but the Profile
 
 #### Scenario: Start again while IRIS works
 - **GIVEN** a Run waiting for the model, whose answer will ask for a note
@@ -385,18 +385,18 @@ When the open Conversation has requests, the menu SHALL show it after the other 
 - **THEN** the menu shows no entry for it
 
 ### Requirement: Entries not yet available
-An entry whose feature does not exist yet, and `Allega` in the box, SHALL be visible in its place, dimmed but legible (contrast at least 4.5 to 1), outside the order of the keyboard and with no effect when chosen. It SHALL say `Non ancora disponibile` on hover and to assistive technology. Only `Nuova conversazione`, `In attesa`, `Archivio`, `Posta in uscita` and `Tema` are available.
+An entry whose feature does not exist yet, and `Allega` in the box, SHALL be visible in its place, dimmed but legible (contrast at least 4.5 to 1), outside the order of the keyboard and with no effect when chosen. It SHALL say `Non ancora disponibile` on hover and to assistive technology. Only `Nuova conversazione`, `In attesa`, `Archivio`, `Posta in uscita`, `Memoria` and `Tema` are available.
 
 #### Scenario: Entry chosen before its time
-- **WHEN** the person clicks `Memoria`
+- **WHEN** the person clicks `Conoscenza`
 - **THEN** nothing changes and the server receives nothing
 
 #### Scenario: Read by assistive technology
 - **WHEN** a screen reader reads the menu
-- **THEN** it reads `Memoria` followed by `Non ancora disponibile`, and Tab never stops on it
+- **THEN** it reads `Conoscenza` followed by `Non ancora disponibile`, and Tab never stops on it
 
 ### Requirement: Views of the page
-The Conversation, `In attesa`, `Archivio` and `Posta in uscita` SHALL be views of the one page, each with an address that reloading keeps and that the browser's Back returns to. An unknown address SHALL show the Conversation. Changing view SHALL NOT stop a Run, lose the text being written or stop the updates. The title at the top SHALL be the name of the view; for the Conversation, its first request, or `Nuova conversazione` when empty.
+The Conversation, `In attesa`, `Archivio`, `Posta in uscita` and `Memoria` SHALL be views of the one page, each with an address that reloading keeps and that the browser's Back returns to. An unknown address SHALL show the Conversation. Changing view SHALL NOT stop a Run, lose the text being written or stop the updates. The title at the top SHALL be the name of the view; for the Conversation, its first request, or `Nuova conversazione` when empty.
 
 #### Scenario: Back to the Conversation
 - **GIVEN** a text being written in the box
@@ -425,7 +425,7 @@ The Conversation, `In attesa`, `Archivio` and `Posta in uscita` SHALL be views o
 - **THEN** the button of the menu is marked, and its name for assistive technology says that something waits
 
 ### Requirement: Outbox in the page
-`Posta in uscita` SHALL list the messages of the Conversation: those sent, and under `Non inviati` each one put to the person and not sent, also when a later one of the same request is sent, and each other one that failed and was not followed by one sent in the same request. It SHALL say that the data is simulated and not kept. Choosing a message SHALL lead to its request.
+`Posta in uscita` SHALL list the messages sent before this Conversation, under `Prima di questa conversazione`, and those of the Conversation: those sent, and under `Non inviati` each one put to the person and not sent, also when a later one of the same request is sent, and each other one that failed and was not followed by one sent in the same request. It SHALL say that sending is simulated. Choosing a message of the Conversation SHALL lead to its request; an earlier one leads nowhere.
 
 #### Scenario: Message failed, another one sent
 - **GIVEN** a request in which a message to Marta was approved and failed, and then one to Luca was approved and sent
@@ -437,12 +437,12 @@ The Conversation, `In attesa`, `Archivio` and `Posta in uscita` SHALL be views o
 - **THEN** it says that the messages of this Conversation will be there
 
 ### Requirement: Records in the page
-`Archivio` SHALL list the reminders, with their date in Italian, and the notes the Conversation produced, and under `Non salvati` each one that failed and was not followed by a successful call of the same Tool in the same request. What was in the Mock store before SHALL NOT be listed. It SHALL say that the data is simulated and not kept. Choosing an item SHALL lead to its request.
+`Archivio` SHALL list the reminders, with their date in Italian, and the notes the Conversation produced, and under `Non salvati` each one that failed and was not followed by a successful call of the same Tool in the same request. Those kept from before SHALL be listed under `Prima di questa conversazione`, the initial content of the store never. It SHALL say that they are kept on this computer. Choosing an item of the Conversation SHALL lead to its request; an earlier one leads nowhere.
 
 #### Scenario: Note and reminder listed
 - **GIVEN** a Conversation that saved a note and set a reminder
 - **WHEN** the person opens `Archivio`
-- **THEN** it lists the note's text and the reminder with its date in Italian, and neither notes nor reminders that were in the Mock store before
+- **THEN** it lists the note's text and the reminder with its date in Italian, and nothing of the initial content of the store
 
 #### Scenario: Failure put right
 - **GIVEN** a request in which a reminder failed and was then set
@@ -452,6 +452,11 @@ The Conversation, `In attesa`, `Archivio` and `Posta in uscita` SHALL be views o
 #### Scenario: From an item to its request
 - **WHEN** the person chooses a note
 - **THEN** the Conversation is shown with the request that saved it in view and marked
+
+#### Scenario: Note of an earlier Conversation
+- **GIVEN** a note saved before the server was started again
+- **WHEN** the person opens `Archivio`
+- **THEN** the note is under `Prima di questa conversazione` and cannot be chosen
 
 ### Requirement: New Conversation with nothing to lose
 When the open Conversation is empty, `Nuova conversazione` SHALL show it with no confirmation, and start no other one.
@@ -504,3 +509,20 @@ Every critical call of a Run started from the page SHALL become a Pending call, 
 - **GIVEN** a Pending call out of view
 - **WHEN** the person opens `In attesa` and chooses the message
 - **THEN** the Conversation is shown with the question in view
+
+### Requirement: Memory in the page
+`Memoria` SHALL show what IRIS knows of the person: the Profile, with preferences, known people and stable facts, and the latest 50 Memories, newest first, each with its kind and its date in Italian. It SHALL be read only, be brought up to date while IRIS works, and say when there is nothing yet or when the memory cannot be read. A step that writes or searches the memory SHALL be told in Italian in its request.
+
+#### Scenario: What IRIS knows
+- **GIVEN** a Profile with the city Valencia and a Memory about the pool
+- **WHEN** the person opens `Memoria`
+- **THEN** both are there, the Memory with its date in Italian
+
+#### Scenario: Written while the page is open
+- **GIVEN** the page on `Memoria`
+- **WHEN** IRIS changes the Profile
+- **THEN** the change appears without any action of the person
+
+#### Scenario: Nothing known yet
+- **WHEN** Profile and Memories are empty
+- **THEN** it says that what IRIS remembers will be there

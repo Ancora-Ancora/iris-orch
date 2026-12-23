@@ -61,3 +61,21 @@ A line that starts with `!` SHALL be sent without it and its message SHALL be Pr
 #### Scenario: Memory on request
 - **WHEN** the person writes `/memory`
 - **THEN** the Profile and the latest Memories are shown with their dates, and no request is sent
+
+### Requirement: End of the page command
+An interruption (Ctrl-C), also while a Run is in progress, SHALL end the server within a few seconds with exit code 0 after printing the effects of all its Conversations, as `iris.chat` does. No further request SHALL be sent to the model.
+
+#### Scenario: Effects at the end of the page
+- **GIVEN** a Conversation in which a note was saved
+- **WHEN** the person presses Ctrl-C
+- **THEN** the note is listed among the effects and the exit code is 0
+
+#### Scenario: Interrupted while IRIS works
+- **GIVEN** a Run waiting for a model that does not answer
+- **WHEN** the person presses Ctrl-C
+- **THEN** the command ends without waiting for the model and without a stack trace
+
+#### Scenario: Effects of an earlier Conversation
+- **GIVEN** a note saved before a new Conversation was started from the page
+- **WHEN** the person presses Ctrl-C
+- **THEN** the note is listed among the effects

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Memory in the page
-`Memoria` SHALL show what IRIS knows of the person: the Profile, with preferences, known people and stable facts, and the latest 50 Memories, newest first, each with its kind and its date in Italian. It SHALL be read only, be brought up to date while IRIS works, and say when there is nothing yet. A step that writes or searches the memory SHALL be told in Italian in its request.
+`Memoria` SHALL show what IRIS knows of the person: the Profile, with preferences, known people and stable facts, and the latest 50 Memories, newest first, each with its kind and its date in Italian. It SHALL be read only, be brought up to date while IRIS works, and say when there is nothing yet or when the memory cannot be read. A step that writes or searches the memory SHALL be told in Italian in its request.
 
 #### Scenario: What IRIS knows
 - **GIVEN** a Profile with the city Valencia and a Memory about the pool

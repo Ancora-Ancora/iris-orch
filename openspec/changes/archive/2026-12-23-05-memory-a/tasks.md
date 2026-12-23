@@ -2,7 +2,7 @@
 
 ## 1. app: what is kept
 
-- [ ] 1.1 [app] Write `iris/schemas/memory.py`, `iris/harness/database.py` and `iris/harness/memory.py`: Memories, Recall, Profile, Owners; verify with unit tests in `tests/test_memory.py`, files in a temporary folder and a second connection included
+- [x] 1.1 [app] Write `iris/schemas/memory.py`, `iris/harness/database.py` and `iris/harness/memory.py`: Memories, Recall, Profile, Owners; verify with unit tests in `tests/test_memory.py`, files in a temporary folder and a second connection included
   Covers: Memories kept across Conversations / Memory complete (AC2)
   Covers: Memories kept across Conversations / Empty field refused
   Covers: Memories kept across Conversations / After a restart (AC1)
@@ -20,7 +20,7 @@
   Covers: Memory readable from outside / Read with a client (AC5)
   Covers: Memory readable from outside / Write that fails
   Covers: Memory readable from outside / Two programs at once
-- [ ] 1.2 [app] Write `iris/mock_backend/sqlite_store.py`; verify by running the tests of the store on both stores and with `tests/test_sqlite_store.py`
+- [x] 1.2 [app] Write `iris/mock_backend/sqlite_store.py`; verify by running the tests of the store on both stores and with `tests/test_sqlite_store.py`
   Depends on: 1.1
   Covers: Kept store / Note after a restart (AC11)
   Covers: Kept store / Stores of two Owners (AC11)
@@ -29,7 +29,7 @@
 
 ## 2. app: IRIS uses it
 
-- [ ] 2.1 [app] Connect `recall`, add `remember` and `update_profile`, put the Profile in every request, update `SOUL.md`; verify with unit tests of the Tools, the context manager and the loop with a fake provider
+- [x] 2.1 [app] Connect `recall`, add `remember` and `update_profile`, put the Profile in every request, update `SOUL.md`; verify with unit tests of the Tools, the context manager and the loop with a fake provider
   Depends on: 1.1
   Covers: Initial tools / Risk levels match the effects (AC2)
   Covers: Initial tools / Reading tool only in the agent loop
@@ -48,7 +48,7 @@
   Covers: Personal-mode identity / SOUL.md for tasks of several steps
   Covers: Personal-mode identity / SOUL.md for a long conversation
   Covers: Personal-mode identity / SOUL.md says what to remember
-- [ ] 2.2 [app] Read `IRIS_DB` and `IRIS_USER`; make `iris.chat`, `iris.web` and `iris.agent_hello` keep, with their effects and `/memory`; write `iris/demo_memoria.py` and the live test; update `README.md`, `.env.example`, `.gitignore`; verify with tests that run the commands twice as separate programs
+- [x] 2.2 [app] Read `IRIS_DB` and `IRIS_USER`; make `iris.chat`, `iris.web` and `iris.agent_hello` keep, with their effects and `/memory`; write `iris/demo_memoria.py` and the live test; update `README.md`, `.env.example`, `.gitignore`; verify with tests that run the commands twice as separate programs
   Depends on: 1.2, 2.1
   Covers: Where the memory is / Defaults of the memory
   Covers: Where the memory is / File that is not a memory
@@ -60,6 +60,9 @@
   Covers: Marks and commands of the chat / Unknown command
   Covers: Marks and commands of the chat / Memory on request
   Covers: Commands that keep / Two programs (AC1, AC9)
+  Covers: End of the page command / Effects at the end of the page
+  Covers: End of the page command / Interrupted while IRIS works
+  Covers: End of the page command / Effects of an earlier Conversation
   Covers: Commands that keep / Effects that are kept
   Covers: Memory demo without a key / Three Conversations
   Covers: Memory demo without a key / Two Owners in the demo
@@ -67,7 +70,7 @@
 
 ## 3. app: the page
 
-- [ ] 3.1 [app] Keep store and memory across the Conversations of the page, list what came before, add the view `Memoria` and its steps in Italian; verify with unit tests of the view, the server and the static files, and with Playwright on the demo at 1440 and 390 pixels
+- [x] 3.1 [app] Keep store and memory across the Conversations of the page, list what came before, add the view `Memoria` and its steps in Italian; verify with unit tests of the view, the server and the static files, and with Playwright on the demo at 1440 and 390 pixels
   Depends on: 2.2
   Covers: The server holds the Conversation / Page reloaded during a Run
   Covers: The server holds the Conversation / Two pages

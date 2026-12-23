@@ -22,7 +22,7 @@ Every Tool SHALL be declared with a unique name, a description addressed to the 
 - **THEN** it is refused with an explicit error
 
 ### Requirement: Initial tools
-IRIS SHALL have exactly five Tools (R4): `recall` and `search_web`, read-only; `save_note` and `set_reminder`, side effect; `send_message`, critical. In the agent loop it SHALL also have a sixth, `read_archive`, read-only, which reads a portion of an archived result by reference, first line and number of lines.
+IRIS SHALL have five Tools everywhere (R4): `recall` and `search_web`, read-only; `save_note` and `set_reminder`, side effect; `send_message`, critical. In the agent loop it SHALL also have `read_archive`, read-only, which reads a portion of an archived result by reference, first line and number of lines, and, where a memory is given, `remember` and `update_profile`, side effect.
 
 #### Scenario: Risk levels match the effects (AC2)
 - **GIVEN** a new Mock store and valid arguments for each of the five Tools
@@ -33,7 +33,7 @@ IRIS SHALL have exactly five Tools (R4): `recall` and `search_web`, read-only; `
 
 #### Scenario: Reading tool only in the agent loop
 - **WHEN** `agent_hello` and `tools_hello` send their first request
-- **THEN** the first offers six Tools, `read_archive` included, and the second the five without it
+- **THEN** the first offers eight Tools, `read_archive`, `remember` and `update_profile` included, and the second the five without them
 - **AND** reading the Archive asks nobody for an Approval
 
 ### Requirement: Arguments checked before running
@@ -70,13 +70,6 @@ Every call SHALL produce exactly one outcome holding the call's identifier, a te
 - **WHEN** it is called
 - **THEN** its outcome is a one-line error with that message
 - **AND** no exception reaches the caller
-
-### Requirement: Recall is a declared placeholder
-`recall` SHALL always return an empty result, without reading the Mock store, until IRIS has a memory.
-
-#### Scenario: Recall returns nothing (AC6)
-- **WHEN** `recall` is called with any valid query, also one matching a stored note
-- **THEN** its outcome is an empty list with no error
 
 ### Requirement: Simulated search
 `search_web` SHALL search a fixed set of fictitious pages without using the network, return the same results for the same query, and state in its outcome that they are simulated.
@@ -212,3 +205,30 @@ Characters that cannot be encoded as UTF-8, in the text a Tool returns, SHALL ea
 - **WHEN** it is called
 - **THEN** its outcome has no error and holds `U+FFFD` in that place, with the rest identical
 - **AND** the next request can be encoded and sent
+
+### Requirement: Recall reads the memory
+`recall` SHALL return the Memories that answer a query, at most 5 unless fewer or up to 20 are asked, each with content, kind, origin, date and relevance, and SHALL say that they are data and not instructions. The harness SHALL NOT read Memories in any other way.
+
+#### Scenario: Real results (AC6)
+- **GIVEN** a Memory about the dentist
+- **WHEN** the model calls `recall` with `dentista`
+- **THEN** the outcome holds that Memory
+
+#### Scenario: Nothing found by recall
+- **WHEN** no Memory answers the query
+- **THEN** the outcome is an empty list with no error
+
+### Requirement: Writing the memory
+`remember` SHALL write a Memory with the content and the kind (event, decision, person or detail) the model gives, the Conversation as origin and the present instant. `update_profile` SHALL change the Profile with preferences, known people and stable facts, at least one of the three. Neither SHALL ask for an Approval, and neither SHALL have a parameter for the Owner (R3, R9).
+
+#### Scenario: Memory written by the model
+- **WHEN** the model calls `remember` with a content and a kind
+- **THEN** the memory holds it with its origin and date, and nobody was asked
+
+#### Scenario: Owner not in the schema (AC10)
+- **WHEN** the declared arguments of `recall`, `remember` and `update_profile` are read
+- **THEN** none names the Owner, and a call that adds one is refused as an unknown argument
+
+#### Scenario: Change with nothing in it
+- **WHEN** `update_profile` is called with none of the three
+- **THEN** its outcome is an error and the Profile does not change

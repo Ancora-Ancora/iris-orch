@@ -17,7 +17,7 @@ A Memory SHALL hold an identifier, a content, a kind, an origin and the instant 
 - **THEN** it finds that Memory
 
 ### Requirement: Recall of Memories
-Recall SHALL return at most the number of Memories asked, 5 by default, those with the largest share of the query's words, the more recent first among equals; one that shares no word SHALL NOT be returned (R4, R6). Case, accents and punctuation SHALL NOT count, nor words shorter than three letters when the query has longer ones. A blank query or a number below 1 SHALL be refused.
+Recall SHALL return at most the number of Memories asked, 5 by default, those with the largest share of the query's words, the more recent first among equals; one that shares no word SHALL NOT be returned (R4, R6). Case, accents and punctuation SHALL NOT count, nor words shorter than three letters when the query has longer ones. A blank query or a number below 1 SHALL be refused; one with no word finds nothing.
 
 #### Scenario: At most as many as asked (AC3)
 - **GIVEN** 40 Memories that hold `dentista`
@@ -39,7 +39,7 @@ Recall SHALL return at most the number of Memories asked, 5 by default, those wi
 - **THEN** none is returned
 
 ### Requirement: Profile of the person
-The Profile SHALL hold preferences and known people, as names with a value, and stable facts, as short sentences. A change SHALL add or replace only the names given, never repeat a fact already there whatever its case, and refuse unknown fields, empty changes and an entry too long, keeping the Profile as it was (R9). The Profile SHALL hold at most 60 entries, of at most 200 characters each; past that a change SHALL be refused saying that it is full.
+The Profile SHALL hold preferences and known people, as names with a value, and stable facts, as short sentences. A change SHALL add or replace only the names given, never repeat a fact already there whatever its case, and refuse unknown fields, empty changes and an entry too long, keeping the Profile as it was (R9). The Profile SHALL hold at most 60 entries, each name, value and sentence of at most 200 characters; past that a change SHALL be refused saying that it is full.
 
 #### Scenario: One preference changed (AC10)
 - **GIVEN** a Profile with `dieta: vegana` and `città: Valencia`

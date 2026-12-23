@@ -97,7 +97,7 @@ The part of the mock store holding the messages IRIS has "sent": simulated, insp
 _Avoid_: queue, sent folder, mailbox
 
 **Records**:
-The notes and the reminders a conversation produced, gathered on one page for the person; the page's menu calls it `Archivio`.
+The notes and the reminders a conversation produced, and those kept from earlier ones, gathered on one page for the person; the page's menu calls it `Archivio`.
 _Avoid_: archive (that is where content taken out of the context is kept), memory, agenda
 
 ## Memory
