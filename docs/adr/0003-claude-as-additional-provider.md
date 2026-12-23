@@ -20,3 +20,5 @@ The course fixes OpenAI (Responses API) as IRIS's reference provider and allows 
 ## Amendment (2026-12-23)
 
 Claude is not carried into the framework steps. From `07-framework-rag` on, the loop runs on LangChain and then deepagents, where every provider needs its own adapter and its own tests; the user now takes an OpenAI key, and the course's embeddings (`text-embedding-3-small`) need one anyway, since Anthropic offers no embedding model. The Anthropic Provider keeps working for what it does up to `06-verification`; what IRIS says when it is selected afterwards is settled in the grill of `07-framework-rag`.
+
+Settled in that grill (2026-12-23): the framework reaches the model through our `LLMProvider` (ADR-0014), so Claude keeps working in the loop; only the embeddings need OpenAI.
