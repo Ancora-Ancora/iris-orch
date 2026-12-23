@@ -28,6 +28,11 @@
 
 - [ ] 2.1 [app] In `iris/web/view.py` and `iris/web/texts.py` show the Pending call (`Invio questo messaggio?`, name from the Contact, channel, address, text, `Invia a <nome>`, `Non inviare`, its number), the three outcomes from `Asked` and the step's status, `Aspetta te` on top of the column then `Messaggi inviati` or `Non fatto`, and the steps of `current`; drop the sentence that sending cannot be approved from the page; verify with unit tests in `tests/test_web_view.py`
   Depends on: 1.2
+  Covers: What came of the Conversation / Note and reminder listed
+  Covers: What came of the Conversation / Failure put right
+  Covers: What came of the Conversation / Message failed, another one sent
+  Covers: What came of the Conversation / From an item to its request
+  Covers: Message being sent / Outcome not known yet
   Covers: Outcome of a message in the page / Message sent
   Covers: Outcome of a message in the page / Message not sent by choice
   Covers: Outcome of a message in the page / Approved and failed
@@ -53,6 +58,7 @@
 
 - [ ] 4.1 [app] In `iris/web/static/` show the waiting box in the thread, send the decision with its number, show the real outcome when an answer is refused, hold back the box for a new request with `Prima decidi sul messaggio in attesa` keeping its text and cursor, lead from `Aspetta te` to the question, set the title `Aspetta te · IRIS` and announce the Pending call once without moving the focus; verify with the static files test and by hand in a browser on the demo, two tabs included, against `docs/prototypes/conversation-screen/1-approval-*.png`
   Depends on: 3.3
+  Covers: Answering a Pending call / Yes after a new Conversation
   Covers: Critical calls in the page / From the column to the question
   Covers: One request at a time / Second request while working
   Covers: One request at a time / Request while a call waits

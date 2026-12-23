@@ -23,7 +23,7 @@
 
 **Numbers from the `LiveConversation`.** One counter for the whole server, increased under the lock: a number never repeats across new Conversations, so an answer left behind cannot match (review note 2: never the model's call id).
 
-**`Asked` in place of `Unsent`.** Every critical message put to the person is one `Asked` in its exchange: number, Turn, position in the Turn, the Contact's name, channel and address, the stripped text, and the answer (`WAITING`, `YES`, `NO`). The view tells the three outcomes from the answer and the step's status (YES and done: sent; NO: not sent by choice; YES and failed: approved and failed), and the name of a message sent now comes from the Contact (review note 6). `ConversationState.pending` gives the `Asked` still waiting, if any.
+**`Asked` in place of `Unsent`.** Every critical message put to the person is one `Asked` in its exchange: number, Turn, position in the Turn, the Contact's name, channel and address, the stripped text, and the answer (`WAITING`, `YES`, `NO`). The view tells the three outcomes from the answer and the step's status (YES and done: sent; NO: not sent by choice; YES and failed: approved and failed); a YES with no step yet is a message being sent (`Invio in corso`, no buttons). In the column every `Asked` not sent is listed among what was not done, whatever later call of `send_message` succeeds in the same request: each one was a decision of its own, to its own recipient. The rule that hides a failure put right stays for the other Tools and for a `send_message` never put to the person. The name of a message sent now comes from the Contact (review note 6). `ConversationState.pending` gives the `Asked` still waiting, if any.
 
 **Steps of the Turn in progress.** The `_Conversation` wraps the registry it builds in a `_Watched` registry with the same methods, which appends each outcome of `check` refusals and `execute` to `Exchange.current` at once, and the gate appends its denials; `on_turn` moves them into `turns` and empties `current` (review note 3). The position of a call is counted from the calls seen in the Turn, which holds because `handle_calls` goes through every call in order.
 
@@ -98,7 +98,7 @@ The model's answer follows the box, as today.
 
 ## Risks / Trade-offs
 
-- [A yes and `close` meet: `close` takes its snapshot of the Mock store while the approved message is being sent] → `close` and the gate's waking use the same lock, and a yes read after `close` is a denial; a message whose sending started before `close` is listed or not depending on which took the lock first: both are true effects.
+- [A yes and `close` meet: `close` takes its snapshot of the Mock store while the approved message is being sent] → `close` and the gate's waking use the same lock, and a yes read after `close` is a denial. The sending itself happens outside the lock: a message approved just before `close` may be sent after the snapshot and be missing from the final list. Accepted: the window is short, and `_Watched.execute` narrows it by refusing a call of an abandoned Conversation.
 - [`_Watched` repeats the registry's methods by hand, and a method added to `ToolRegistry` later would miss the record] → a test checks that every public method of `ToolRegistry` is on `_Watched`.
 - [Positions counted outside the loop are wrong if `handle_calls` ever runs calls in parallel] → a test with three calls in one Turn, the second critical, pins the positions.
 - [Replacing `unsent` with `asked` touches the view and its tests] → done in the same task as the view's outcomes.

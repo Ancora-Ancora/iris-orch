@@ -1,5 +1,27 @@
 ## MODIFIED Requirements
 
+### Requirement: What came of the Conversation
+Beside the Conversation the page SHALL list the notes, the reminders and the messages it produced, and what was not done: each message put to the person and not sent, also when a later one of the same request is sent; each other denied call; and each other failed one not followed by a successful call of the same Tool in the same request. It SHALL say that the data is simulated and not kept. Choosing an item SHALL lead to its request.
+
+#### Scenario: Note and reminder listed
+- **GIVEN** a Conversation that saved a note and set a reminder
+- **WHEN** the person looks at the column
+- **THEN** it lists the note's text and the reminder with its date in Italian, and neither notes nor reminders that were in the Mock store before
+
+#### Scenario: Failure put right
+- **GIVEN** a request in which a reminder failed and was then set
+- **WHEN** the person looks at the column
+- **THEN** the reminder is listed and the failure is not
+
+#### Scenario: Message failed, another one sent
+- **GIVEN** a request in which a message to Marta was approved and failed, and then one to Luca was approved and sent
+- **WHEN** the person looks at the column
+- **THEN** it lists the message to Luca among the messages and the one to Marta among what was not done
+
+#### Scenario: From an item to its request
+- **WHEN** the person chooses a note in the column
+- **THEN** the request that saved it is in view and marked
+
 ### Requirement: Critical calls in the page
 Every critical call of a Run started from the page SHALL become a Pending call, asked in the thread under its request: `Invio questo messaggio?`, the recipient's full name, channel and address, the whole text, `Invia a <nome>` and `Non inviare`. The Run SHALL wait for the decision. The column SHALL show `Aspetta te` with the message on top while it waits, leading to the question. Every page open on the Conversation SHALL show the same question.
 
@@ -116,6 +138,15 @@ Each answer SHALL name the Conversation and the number the server gave the quest
 - **GIVEN** a page left behind on a Pending call, and a new Conversation started from another page
 - **WHEN** the first page chooses `Invia a Marta`
 - **THEN** the answer is refused and no message enters the Outbox
+- **AND** that page says that nothing was sent with that answer because its Conversation had already ended, and shows the one open now
+
+### Requirement: Message being sent
+After a yes, until the outcome of the sending is known, the page SHALL show `Invio in corso` in place of the question, with the recipient and the text and no buttons.
+
+#### Scenario: Outcome not known yet
+- **GIVEN** a Pending call the person has just approved
+- **WHEN** the sending has not ended
+- **THEN** the page shows `Invio in corso` with the recipient and the text, and neither `Invia a Marta` nor `Non inviare`
 
 ### Requirement: Outcome of a message in the page
 Once decided, the question SHALL give way to its outcome under the request, above the model's answer, with the recipient and the text: `Messaggio inviato`; `Messaggio non inviato` with `Hai scelto di non inviarlo.`; or, approved and then failed, `Messaggio non inviato` with `L'invio non è riuscito.` and the cause under `Dettagli`. The name shown SHALL be the Contact's. The column SHALL list the message sent, or among what was not done.
