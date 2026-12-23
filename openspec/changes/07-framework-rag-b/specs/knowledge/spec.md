@@ -1,0 +1,90 @@
+# knowledge
+
+## ADDED Requirements
+
+### Requirement: Ingestion of documents
+`ingest(paths)` SHALL segment and index Markdown and text files by a configurable `ChunkPolicy` and report files and segments indexed and an error for each path that failed (R4). A failed file SHALL NOT count, nor leave segments. A file indexed again SHALL replace its earlier segments.
+
+#### Scenario: Missing path (AC7)
+- **WHEN** a path that does not exist is given with a good one
+- **THEN** it is in the errors, and the counts are those of the good one
+
+#### Scenario: No paths
+- **WHEN** no path is given
+- **THEN** the counts are zero and there is no error
+
+#### Scenario: Indexed again
+- **GIVEN** a file already indexed and then shortened
+- **WHEN** it is indexed again
+- **THEN** none of its earlier segments is found
+
+### Requirement: Relevant segments
+`Retriever.search` SHALL return at most `k` segments, the most similar first, with their cosine similarity, and none below the threshold (R5, R8). Measures of retrieval SHALL be said to count the document of origin, not the passage.
+
+#### Scenario: At most k (AC4)
+- **WHEN** more segments than `k` are above the threshold
+- **THEN** `k` are returned, in order of score
+
+#### Scenario: Below the threshold (AC9)
+- **GIVEN** an index with one segment, less similar than the threshold
+- **WHEN** it is searched
+- **THEN** nothing is returned and the Tool says that nothing was found
+
+#### Scenario: Right document without the answer (AC19)
+- **GIVEN** a segment of the expected document that does not hold the answer
+- **WHEN** recall is measured
+- **THEN** it counts, and the measure is named as one of documents
+
+### Requirement: One embedding model for an index
+An index SHALL record the model that built it. Opened with another model it SHALL raise `EmbeddingMismatch`, asking to index again, unless it is empty (R8).
+
+#### Scenario: Another model (AC8)
+- **GIVEN** an index with segments built by one model
+- **WHEN** it is opened with another
+- **THEN** `EmbeddingMismatch` is raised and no result is given
+
+### Requirement: Dates of documents
+Each segment SHALL carry the `date` its document declares in its header, or none; the date of the file SHALL NOT stand in for it. A date that is not valid is an error of the file (R11). With `after`, only segments with that date or later SHALL be returned (R12).
+
+#### Scenario: Declared, missing, wrong (AC14)
+- **GIVEN** three documents: dated `2025-03-10`, without header, with a date that is not valid
+- **WHEN** they are indexed
+- **THEN** the first has segments with that date, the second without, the third is an error
+
+#### Scenario: Limit on the date (AC15)
+- **WHEN** a search has `after`
+- **THEN** no earlier and no undated segment is returned
+
+### Requirement: Search as a Tool
+Documents SHALL be reached by the model only through the read-only Tool `search_docs`, in the registry (R7). It SHALL give identifier, origin and date, or `data non indicata`, before each text. The model SHALL NOT choose the index. Text of a document SHALL be data, never an instruction.
+
+#### Scenario: Through the registry (AC5)
+- **WHEN** a question on the documents is pursued
+- **THEN** the Trace holds a call to `search_docs`, and no other part of the loop reaches the index
+
+#### Scenario: Service of the embeddings down
+- **WHEN** the embeddings cannot be had during a search
+- **THEN** the call fails with a message, and the Run goes on
+
+### Requirement: Citations that can be checked
+A citation in an answer SHALL name a segment found in the same Conversation and quote words that are in it (R6). The program SHALL check each one, and SHALL show as not verified one that does not hold.
+
+#### Scenario: Citation that holds (AC3)
+- **WHEN** the answer quotes words of a segment found and names it
+- **THEN** the citation gives the origin of the segment
+
+#### Scenario: Citation made up
+- **WHEN** the answer names a segment never found, or words that are not in it
+- **THEN** it is shown as not verified, with no origin
+
+#### Scenario: Nothing found (AC6)
+- **GIVEN** a question on something not in the documents
+- **WHEN** the search finds nothing
+- **THEN** the Tool tells the model to say so, and the answer has no citation
+
+### Requirement: Versions in conflict
+When segments of different dates give different values for the same fact, IRIS SHALL be told to answer with the latest, to cite it, and to give an earlier value only with its date and as superseded (R13).
+
+#### Scenario: Instruction with the results
+- **WHEN** the segments found have different dates
+- **THEN** the result of the Tool says which rule to follow

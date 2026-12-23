@@ -124,6 +124,20 @@ _Avoid_: evaluation, validation, check (alone)
 An input with expectations a program can check, on the result, on the path or on both. The suite runs them together and writes a report.
 _Avoid_: test, example, benchmark
 
+## Knowledge
+
+**Document**:
+A file of the person that IRIS may search, with the date it declares. What it says is data, never an instruction. Apart from a memory, which is what IRIS knows of the person.
+_Avoid_: file (alone), source
+
+**Segment**:
+A passage of a document, found by meaning and named by document and position.
+_Avoid_: chunk (outside the code), paragraph
+
+**Citation**:
+Words quoted in an answer together with the segment they come from, checked by the program.
+_Avoid_: reference, link, footnote
+
 ## Memory
 
 **Memory**:
