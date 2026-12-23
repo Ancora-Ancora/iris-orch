@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"/home/pc/source/repos/iris-orch/.mra-flow/hooks/check-drift.py\"",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.mra-flow/hooks/check-drift.py\"",
             "timeout": 15
           }
         ]
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"/home/pc/source/repos/iris-orch/.mra-flow/hooks/check-update.py\"",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.mra-flow/hooks/check-update.py\"",
             "timeout": 15
           }
         ]
@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"/home/pc/source/repos/iris-orch/.mra-flow/hooks/guard-installed.py\"",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.mra-flow/hooks/guard-installed.py\"",
             "timeout": 10
           }
         ]
