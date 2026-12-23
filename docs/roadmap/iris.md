@@ -15,17 +15,17 @@ The whole IRIS product of `materiali/L7-materiali/specifica-iris.md` (our versio
 ## Scope
 
 - In: one slice per executable course spec (`materiali/L<N>-materiali/spec-NN_*.md`), in `NN` order; the code-touching parts of each lesson's exercises (`esercitazioni.md`), as open points of that lesson's slice; our own `SOUL.md` (personal mode), versioned in `iris-app/`; `docs/product/iris.md`, written by the `/mra-grill` of `00-first-contact`; our own slice `anthropic-provider` (Claude as an additional provider, ADR-0003), added by explicit revise; our own slice `verbose-provider` (the `--verbose` line names the provider, from issue `iris-4ub`), added by explicit revise; lesson L8 (`spec-01_structured_output.md`) as slice `01-structured-output`; lesson L9 (`spec-02_tools_approval.md`) as slice `02-tools-approval`; lesson L10 (`spec-03_agent_loop.md`) as slice `03-agent-loop`; lesson L11 (`spec-04_context.md`), estimated XL and split into slices `04-context-a` and `04-context-b`, the second with our own `iris.chat` command (the course's exercises use one, its spec does not ask for it); our own slices `web-conversation` and `web-approval` (a web app on the person's own computer with the Conversation screen), added by explicit revise.
-- Expected later slices (no rows until their course specs arrive, since the course decides the cut): memory across sessions; evaluation suite and telemetry; document search with citations; images and PDFs; personal/professional modes via profiles, skills and MCP; deferred and recurring work with human approval; resistance to misuse; online (the web app reachable from other devices, Telegram, users, versions, monitoring); sub-agent delegation.
+- In, from the revision of 2026-12-23: lessons L12 to L20 (`spec-05` to `spec-13`), one slice per spec (slices 12 to 20), and our own slice `web-shell` (11), which gives the page the look and the menu of the course's reference screen; every later slice turns on its own menu entries.
 - Out: what section 5 of the reference spec excludes (image generation, video processing, binding medical, legal or financial advice); features of our own the course does not ask for (only through an explicit revise, as a slice of their own); the reference solutions (comparison only, after `/mra-verify`); notebooks, Python refreshers and the handout (study material, not product).
 
 ## Actors and constraints
 
-Actors: the daily user (the developer, in personal or professional mode); the builder (the developer with the agent); several online users, only from the "online" capability on (CS7: separate data). Until that slice IRIS is single-user and no slice prepares multi-user abstractions ahead of it.
+Actors: the daily user (the developer, in personal or professional mode); the builder (the developer with the agent); several online users, only from the "online" capability on (CS7: separate data). Until that slice IRIS is used by one person, and no slice prepares multi-user abstractions beyond what its course spec asks for (`spec-05` asks for per-user views of the memory).
 
 Constraints binding every slice:
 
 1. Python, in the one code repo `app` (`iris-app`).
-2. OpenAI (Responses API) as reference provider and default, always behind `LLMProvider`; model chosen by configuration. Claude is an additional provider, selected by configuration (ADR-0003).
+2. OpenAI (Responses API) as reference provider and default, always behind `LLMProvider`; model chosen by configuration. Claude is an additional provider, selected by configuration (ADR-0003), up to `06-verification`: from `07-framework-rag` on the agent runs on OpenAI only, embeddings included.
 3. Credentials outside the code and outside the repo.
 4. By hand first, frameworks later: no agent framework until a course spec asks for one, and then behind the same contracts (CS9).
 5. Memory and state in a format readable with a standard tool.
@@ -35,6 +35,7 @@ Constraints binding every slice:
 9. Every tool declares its level on the risk scale (read-only, side effect, critical) or is not registered; critical actions always need explicit human approval (CS2).
 10. External dependencies only those the slice's spec allows; `anthropic` is allowed from `anthropic-provider` on, loaded only when that provider is selected; `pydantic` (v2) is allowed from `01-structured-output` on, for domain schemas and output validation (ADR-0004); `jsonschema` is allowed from `02-tools-approval` on, for tool arguments (ADR-0005). Context tokens are counted with our own documented, prudent estimate from the text's length, the same for both providers: no tokenizer library (from `04-context-a` on).
 11. The web app (slices 9 and 10) serves one person on this computer only and keeps nothing once closed: reaching it from a phone or another computer waits for the "online" capability. It behaves as `iris.chat`, with the same loop, limits and simulated tools, and the web layer holds no agent logic. What the person reads in the page is Italian, gathered in one place; code, tests, docs and the terminal commands stay in English. `fastapi` and `uvicorn` are allowed from `web-conversation` on (ADR-0009).
+12. The page follows the course's reference screen (`docs/prototypes/web-shell/reference-home-desktop.png`): it shows every feature of the finished product. From `web-shell` on the menu is complete; entries whose feature does not exist yet are visible but disabled, and the slice that builds a feature enables its entry.
 
 No deadline: the course sets the pace, one lesson at a time.
 
@@ -49,11 +50,12 @@ No deadline: the course sets the pace, one lesson at a time.
 - ADR-0007 A run records three fields beyond the course contract.
 - ADR-0008 A critical call may also be approved in the page of the Conversation.
 - ADR-0009 The web app is FastAPI in `iris-app`, with a page that needs no build.
+- Reference screen (2026-12-23): it replaces the two-column desk of `docs/prototypes/conversation-screen.md` from `web-shell` on; the folded steps and the Approval in the thread stay.
 - Glossary: **Identity**, **Mode**, **Gateway**, **Provider**, **Canonical response**, **Live run**.
 
 ## Slicing rule
 
-One course spec = one slice = one change; change id from the spec name (`spec-00_first_contact.md` → `00-first-contact`), order from `NN`, dependencies from the spec's *Contesto*. Every slice ships alone: its spec's ACs verified and the network-free tests green. A spec estimated XL is split into `NN-<name>-a`, `NN-<name>-b`, each citing the same source spec, with a Log line. Slices of our own only through an explicit revise. The *Contract* column (interfaces between repos) is always `no` while there is one code repo; the course contracts are tracked inside each slice.
+One course spec = one slice = one change; change id from the spec name (`spec-00_first_contact.md` → `00-first-contact`), order from `NN`, dependencies from the spec's *Contesto*. Every slice ships alone: its spec's ACs verified and the network-free tests green. A spec estimated XL is split into `NN-<name>-a`, `NN-<name>-b`, each citing the same source spec, with a Log line. Exception (user decision, 2026-12-23): `spec-05` to `spec-13` enter as one slice each even when XL; the `/mra-grill` of each slice opens by deciding with the user whether to split it, starting from the split candidate in its open points, and a split goes through `/mra-roadmap`. Slices of our own only through an explicit revise. The *Contract* column (interfaces between repos) is always `no` while there is one code repo; the course contracts are tracked inside each slice.
 
 ## Size scale
 
@@ -78,6 +80,16 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 8 | 04-context-b | IRIS holds a long conversation without losing what matters: protected messages, compaction into summaries with the original archived, restart from a clean context with a handoff, and an interactive chat command | app | no | 7 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.8 | 2026-12-18 16:46 | 2026-12-19 16:05 | 1.7 |
 | 9 | web-conversation | One command opens a local page where the person holds a Conversation: requests and answers, steps live and then folded, a column with what was done, messages to keep in mind, narrow layout; critical calls are denied and the page says so | app | no | 8 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.9 | 2026-12-19 15:26 | 2026-12-20 21:25 | 3 |
 | 10 | web-approval | The page asks in the thread before a critical call, showing its real effect; one yes approves that call only, every doubt is a denial | app | no | 9 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3 | medium | 1.5–3 | in progress | iris-aex.10 | 2026-12-20 21:27 |  |  |
+| 11 | web-shell | The page takes the look of the course's reference screen: side menu with every entry of the finished product, those without a feature yet visible but disabled; Pending, Archive, Outbox and Theme work | app | no | 10 | prototype | L | 2–4 | medium | | planned | iris-aex.11 | | | |
+| 12 | 05-memory | IRIS remembers across sessions: selective memories behind recall, a user profile, persistent notes and saved Conversations, each user's data apart; menu entries Memory and saved Conversations | app | no | 11 | prototype | L | 2.5–5 | medium | | planned | iris-aex.12 | | | |
+| 13 | 06-verification | IRIS can be measured and checks its own completion: an evaluation suite with telemetry, a completion check, a rubric judge and a run budget; menu entries Runs and Evaluations | app | no | 12 | prototype | XL | 3.5–7 | medium | | planned | iris-aex.13 | | | |
+| 14 | 07-framework-rag | The loop runs on LangChain behind the same contract, and IRIS searches the user's documents, citing its sources; memory by meaning and real web search; menu entry Knowledge | app | no | 13 | prototype | XL | 4–8 | low | | planned | iris-aex.14 | | | |
+| 15 | 08-multimodal | IRIS reads images and PDFs, choosing between text and vision with a reason, and writes documents in the user's workspace; menu entry Files and the Attach button | app | no | 14 | prototype | XL | 3–6 | medium | | planned | iris-aex.15 | | | |
+| 16 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 15 | prototype | XL | 4.5–9 | low | | planned | iris-aex.16 | | | |
+| 17 | 10-async-jobs | IRIS works in the background: jobs that survive a restart, wait for an Approval and go on until verified, also on a schedule; menu entries Activities and Schedules | app | no | 16 | prototype | XL | 4.5–9 | low | | planned | iris-aex.17 | | | |
+| 18 | 11-security | IRIS withstands misuse: hostile content never becomes a command, permissions and data exits are checked by code, commands run in a sandbox, a delivery gate asks for evidence; menu entry Security | app | no | 17 | prototype | XL | 5–10 | low | | planned | iris-aex.18 | | | |
+| 19 | 12-deployment | IRIS is online: a service with login and separate users, releases with a way back, monitoring, emergency stop, Telegram and signed webhooks; menu entries Webhook, Operator and Log out | app | no | 18 | prototype | XL | 7–14 | low | | planned | iris-aex.19 | | | |
+| 20 | 13-subagents | IRIS delegates bounded tasks to sub-agents when it pays off, never widening permissions, within quotas | app | no | 19 | – | L | 3–6 | low | | planned | iris-aex.20 | | | |
 
 ## Actuals by phase
 
@@ -97,9 +109,9 @@ Effective hours per phase, written by `mra-effort record` at archive.
 
 ## Total
 
-- Estimate: 21.8–45 h
-- Forecast: 13.4–14.9 h
-- Progress: 9/10 slices; actual 11.9 h vs. estimated 20.3–42 h
+- Estimate: 60.8–123 h
+- Forecast: 52.4–92.9 h
+- Progress: 9/20 slices; actual 11.9 h vs. estimated 20.3–42 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -120,6 +132,8 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - Slices 9 and 10 are sized from the actuals of slices 8 (1.7 h, which included the chat) and 5 (1.8 h), not from the size scale: slice 9 wider for the new technology, the first screen and the first browser checks, slice 10 smaller since the approval gate exists and only who is asked changes. They assume one process, one person, one open Conversation, the prototype's variant D as accepted, and an archive without live runs if credentials are still missing.
 - 2026-12-20 web-conversation done: actual 3 h vs. estimate 1.5–3.5 h (-14%), the first slice near its upper bound (a page, a server and threads, checked in a real browser). Assigned by hand: three sessions with no command on 2026-12-19 15:26–16:20 UTC (0.4 h, the end of the prototype `conversation-screen`) to prototype, a status question of 2026-12-19 21:40 to verify; left out: the `/mra-roadmap` session that added the slice. Parked outside the slice, small: `iris-5fw`, `iris-5x6`.
 - 2026-12-20 web-approval re-estimated after its grill: L, 1.5–3 h (was M, 0.8–2 h), from the actuals of slices 9 (3 h, which included the new technology), 5 (1.8 h) and 8 (1.7 h); it assumes the gate, the server, the page and the browser scripts of slice 9 are extended, not rebuilt.
+- Slices 11 to 20 are sized from the actuals, not from the size scale: `spec-04` (17 ACs, no screen) took 2.6 h in all, `web-conversation` 3 h, `web-approval` about 2.6 h so far with 4 bugs open. Size names the cut; XL marks the slices likely to be split at their grill.
+- Slices 11 to 20 assume: an OpenAI key with prepaid credit before slice 12 (the user tops up 5 dollars; whether it lasts to slice 20 is not known); Docker for the sandbox of slice 18; a host and a Telegram bot for slice 19; Claude not carried past slice 13.
 
 ## Risks and open points
 
@@ -213,6 +227,56 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slice 10] A page reloaded or closed while a call waits: shown again, or denied at once. Settled by the grill of 2026-12-20: shown again (ADR-0008 amended).
 - [slice 10] Long messages: the recipient stays in view beside the buttons (see `iris-8we` for the terminal).
 - [slices 9, 10] No model has ever answered IRIS live (`iris-aex.1.26`): running the live tests before slice 9 is advised, not required.
+- [slice 11] Reference: `docs/prototypes/web-shell/reference-home-desktop.png` (home screen only; the inner pages have not been seen).
+- [slice 11] What `Laboratorio` holds: no course spec names it; it stays disabled until settled.
+- [slice 11] How a disabled entry looks and what it says to a keyboard or screen reader user; phone layout of the menu.
+- [slice 11] The right column of the prototype's variant D goes away: messages to Outbox, reminders and notes to Archive; folded steps and the Approval in the thread stay.
+- [slice 11] What New conversation does before conversations are saved (slice 12).
+- [slice 11] module design: the page's shell (menu entries, routes, enabling an entry), which slices 12 to 19 extend.
+- [slice 12] Source spec `materiali/L12-materiali/spec-05_memory.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 12] Split candidate: memories, `recall`, checkpoints and per-user isolation (R1–R8) | profile and persistent notes archive (R9, R10).
+- [slice 12] Per-user views (`for_user`) arrive here, ahead of real users: how far they go before the online slice.
+- [slice 12] How the Memory page and the list of saved Conversations use the checkpoints.
+- [slice 12] Live runs of the earlier slices (`iris-aex.1.26`): run them once the OpenAI key exists, before this slice.
+- [slice 12] module design: the memory store and its per-user view (later slices build on them).
+- [slice 13] Source spec `materiali/L13-materiali/spec-06_verification.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 13] Split candidate: suite and telemetry (R1–R8) | completion check, judge and `RunBudget` (R9–R15).
+- [slice 13] What the Runs and Evaluations pages show, and whether the suite can be started from the page.
+- [slice 13] module design: the evaluation suite (it must stay green across the framework migrations of slices 14 and 16).
+- [slice 14] Source spec `materiali/L14-materiali/spec-07_framework_rag.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 14] Split candidate: migration to `create_agent` (R1–R3) | documents, citations, dates (R4–R8, R11–R13) | memory by meaning and web search (R9, R10).
+- [slice 14] The suite of slice 13 is green before the migration starts.
+- [slice 14] From here on the agent runs on OpenAI only (ADR-0003, amended): what IRIS says when `IRIS_PROVIDER` is `anthropic`.
+- [slice 14] Embeddings: `text-embedding-3-small`, relevance threshold 0.3; the texts indexed are sent to OpenAI.
+- [slice 14] New dependencies (LangChain, Chroma): ADR in the grill.
+- [slice 14] module design: the document index and its citations (slice 15 extends them).
+- [slice 15] Source spec `materiali/L15-materiali/spec-08_multimodal.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 15] Split candidate: reading images and PDFs (R1–R7) | workspace and `crea_documento` (R8–R10) | chunking comparison and supporting citations (R11, R12).
+- [slice 15] Upload in the page: size and type limits, where files live.
+- [slice 15] New dependencies for PDF and DOCX.
+- [slice 16] Source spec `materiali/L16-materiali/spec-09_deep_agent_skills.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 16] Split candidate: migration with its measure (R1, R2, R15) | profiles and skills (R3, R4, R6, R7) | file tools, dynamic confirmation, plan (R10–R13) | MCP and weather (R5, R8, R9, R14).
+- [slice 16] The suite is green before the migration starts.
+- [slice 16] Which skills make our professional mode (`docs/product/iris.md`, section 9).
+- [slice 16] What Settings holds: the entry's meaning is inferred from its name.
+- [slice 16] New dependencies (deepagents, MCP): ADR in the grill.
+- [slice 17] Source spec `materiali/L17-materiali/spec-10_async_jobs.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 17] Split candidate: persistent jobs and resume (R1–R3, R6, R7) | persistent approvals (R4, R8) | continuation until verified (R9, R10, R12) | scheduling and user actions (R5, R11).
+- [slice 17] Persistent approvals against ADR-0006 and ADR-0008; Pending shows them all.
+- [slice 17] module design: the job store and its worker (slice 19 starts jobs from webhooks).
+- [slice 18] Source spec `materiali/L18-materiali/spec-11_security.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 18] Split candidate: hostile cases, origin, permissions, output check (R1–R4, R6, R7) | network, irreversible actions, data exits, friction (R11, R12, R15–R17) | sandbox and command review (R5, R8–R10) | evidence and delivery gate (R13, R14).
+- [slice 18] Docker for the sandbox: on the host and from the devcontainer, which has no Docker socket today.
+- [slice 19] Source spec `materiali/L19-materiali/spec-12_deployment.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 19] Split candidate: service, login, per-user perimeter (R1–R3, R8, R9) | user's memory and pseudonyms (R14, R16) | releases, approved models, stop, log (R4, R5, R17–R19) | monitoring and votes (R6, R7, R20) | approvals from the channel and Telegram (R10) | webhooks (R13) | judge calibration and improvement (R11, R12, R15).
+- [slice 19] It extends our page, never a second one; ADR-0008 and constraint 11 (local only) are revised here.
+- [slice 19] Where it is hosted, and its cost; the Telegram bot token, created and stored by the user.
+- [slice 19] Acceptance walkthrough to follow: `materiali/L19-materiali/demo-iris-online.md` (scheduled activities included).
+- [slice 20] Source spec `materiali/L20-materiali/spec-13_subagents.md`; the code-touching parts of that lesson's exercises in scope or not.
+- [slice 20] Split candidate: delegation, permissions, telemetry (R1–R7) | validated plan, read-only, quotas (R9–R11) | repeated improvement (R8).
+- [slice 20] Whether the page shows a delegation in the steps of an answer.
+- [slices 13–19] XL by choice: long verifications and more fix rounds are likely; decide on a split at each grill.
+- [slices 14, 16] Two framework migrations under a fixed contract (CS9): the loop's own fields beyond the course (ADR-0007) must survive them.
 - [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
 
 ## Log
@@ -237,3 +301,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-20 web-conversation done: actual 3 h vs. estimate 1.5–3.5 h (-14%); verify passed at the fourth run (six bugs of the final review, then 3, 1 and 1 found by verify, all fixed); parked outside the slice, small: `iris-5fw`, `iris-5x6`.
 - 2026-12-20 revised (trigger: roadmap impact from the grill of `web-approval`): slice 10 from M, 0.8–2 h to L, 1.5–3 h, confidence medium.
 - 2026-12-20 web-approval: processed roadmap impact (grill 2026-12-20): larger: range 0.8–2 h → 1.5–3 h (the wait with wake-up on restart and close, a clock without the waits, steps shown as they happen, first answer wins, four box states, tab title and announcement, the demo's new request); cut and dependencies unchanged.
+- 2026-12-23 revised (trigger: explicit request, lessons L12 to L20 read whole): added slices 11 `web-shell` (our own, from the course's reference screen) and 12 to 20, one per course spec `spec-05` to `spec-13`, in course order, each depending on the previous one; XL slices kept whole by user decision, the split decided at each grill; OpenAI everywhere, embeddings included, Claude not extended past slice 13 (ADR-0003 amended); 39–78 h added, from the actuals of slices 7 to 10.

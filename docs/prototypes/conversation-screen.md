@@ -13,3 +13,5 @@ Not settled by this prototype, and settled since in `/mra-roadmap` unless noted:
 - ADR-0006 lets a critical call be approved only at a terminal: ADR-0008 now allows it in the page too.
 - The language of the interface: Italian in the page, English in the code and the commands.
 - Real data, errors and waiting times: model and store are simulated (still open).
+
+Replaced in part on 2026-12-23: from slice `web-shell` on, the page follows the course's reference screen (`docs/prototypes/web-shell/reference-home-desktop.png`), so the right column goes away; the folded steps and the Approval in the thread stay.
