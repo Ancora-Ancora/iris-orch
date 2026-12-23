@@ -10,6 +10,11 @@ The server SHALL save the open Conversation after each finished Run, before the 
 - **WHEN** the server starts again and the person chooses the Conversation in the menu
 - **THEN** the page shows its requests, steps, message outcomes and answers as before
 
+#### Scenario: Stopped Run found again
+- **GIVEN** a saved Conversation with a Run stopped by a limit of 1 Turn
+- **WHEN** it is opened by a server with other limits
+- **THEN** the page still names the limit of 1 Turn
+
 #### Scenario: Save that fails in the page
 - **GIVEN** a file that cannot be written
 - **WHEN** a Run ends

@@ -47,9 +47,10 @@ preview: sketch accepted by delegation (the user asked to go on without question
 
 ### context_manager
 
-`resume(messages)` before the first request, `conversation()` for the messages to save. Nobody else sees the state of compaction.
+`resume(messages, runs)` before the first request, `conversation()` for the messages to save. Nobody else sees the state of compaction.
 
 ## Risks / Trade-offs
 
-- [After a resume, a Handoff lists only the actions still in the Context] → critical ones are Protected and always there; the rest stays readable in the Archive.
+- [After a resume, the messages no longer tell what a compaction summarised] → a Handoff lists the actions from the Runs of the saved record, not from the messages.
+- [Two programs go on with the same Conversation] → a write names the Checkpoint it replaces and is refused when another came meanwhile (`Changed`); nothing is merged and nothing is lost.
 - [A Conversation of many large results makes a large row] → local file, one row replaced for each answer.

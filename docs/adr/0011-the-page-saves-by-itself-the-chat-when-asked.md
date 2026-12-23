@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # The page saves every Conversation by itself, the chat when asked
@@ -15,4 +15,4 @@ The course asks for an explicit checkpoint, saved in its chat with a command. Th
 
 - Everything written in the page stays on the computer, in clear, until the file is deleted: deleting one Conversation waits for `11-security`, with forgetting.
 - A request whose Run did not finish is not saved.
-- Two programs that go on with the same Conversation do not merge: the last to save wins.
+- Two programs that go on with the same Conversation do not merge, and neither erases the other: the page goes on as a new Conversation, the chat asks for a new name.

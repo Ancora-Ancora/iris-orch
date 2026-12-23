@@ -23,6 +23,14 @@ IRIS SHALL save a Conversation, when asked by the program, under an identifier f
 - **WHEN** the file is read with a SQLite client
 - **THEN** messages, archived texts and Owner are readable as text
 
+### Requirement: No program erases what another saved
+A program going on with a saved Conversation SHALL NOT replace a Checkpoint that another program saved after it read its own. The page SHALL then go on as a new Conversation, saved with all its messages; the chat SHALL say so and ask for a new name.
+
+#### Scenario: Page and chat on the same Conversation
+- **GIVEN** a Conversation open in the page, taken up again and saved by another program meanwhile
+- **WHEN** the next Run of the page ends
+- **THEN** both are saved, each with its own messages, and the page goes on with its own
+
 ### Requirement: Nothing passes to a new Conversation
 A new Conversation SHALL start with no messages and an empty Archive, whatever is saved.
 
