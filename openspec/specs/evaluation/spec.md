@@ -59,3 +59,10 @@ Each run of the suite SHALL write a new report, never overwriting one, with inst
 - **GIVEN** a report
 - **WHEN** the start of a Run's identifier is given to the command
 - **THEN** it prints that Run Turn by Turn
+
+### Requirement: Case on two versions of a document
+The cases of the project SHALL hold one on a small corpus with two dated versions of a document that give a different value (R13).
+
+#### Scenario: Version in force (AC16)
+- **WHEN** the suite runs
+- **THEN** the case passes only if the answer gives the latest value with a citation of that version that holds, and the earlier value only with its date

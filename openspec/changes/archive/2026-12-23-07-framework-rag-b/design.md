@@ -16,12 +16,15 @@
 2. **A segment is named by its document and position**, `hr-smart-working-2025.md#3`, so an answer can be read by a person and a new indexing does not change the names of what did not change.
 3. **`ChunkPolicy(size=800, overlap=100, strategy="recursive")`**, in characters: paragraphs, then lines, sentences, words. `fixed` is the other strategy. Written by us: about thirty lines, no other package.
 4. **The date is a number in the index** (`20250310`), because Chroma filters on numbers; `Chunk.date` is a date.
-5. **A file is indexed whole or not at all**: its vectors are had before its earlier segments are removed.
+5. **A file is indexed whole or not at all**: its vectors are had before its earlier segments are removed. A file whose embeddings fail stays as it was and is an error; after two failures in a row the others are not tried. A path outside the folder is an error.
 6. **`Embeddings` is an interface**; the real one is in `iris/providers/`, with `openai` and no other library. The simulated one gives vectors chosen by the test.
-7. **Citations are written `«words» [document#3]`.** The Tool asks for this form; `citations(answer, runs)` finds and checks them against the results of `search_docs` in the Trace. Only spaces and quotation marks are normalised. The page puts the sources under the answer; the terminal prints them on standard error.
+7. **Citations are written `«words» [document#3]`.** The Tool asks for this form; `check(answer, found)` checks them against the results of `search_docs` in the Trace. Spaces, the shape of quotation marks and the marks of bold, italics and code do not count, and part of a number is not a quotation; the common variants of the form are read too. The page puts the sources under the answer; the terminal prints them on standard error.
 8. **`search_docs` is offered only when there is an index with segments**: without documents every request stays as it is today.
 9. **Chroma is imported only when an index is opened**, and only by `iris/rag/index.py`.
 10. **The sample corpus of the tests and of the demo is ours**: the Ventura Bike documents are course material and are not copied into the repo. The live trial reads them from `materiali/`.
+
+11. **Reading never writes; a rebuild goes aside.** `current.json`, in the folder of the index, names the subfolder in use and changes at each write: whoever reads opens the index again when it does. An index of another model, or damaged, is built in a new subfolder that takes its place at the end (`commit`), so an open page neither disturbs it nor loses the old one. An index still good is not replaced by one in which some embeddings failed. One program at a time writes (a lock of the system), and only folders marked as ours are deleted.
+12. **The evaluation cases** may expect `cites` (a citation of this document that holds) and `dated` (a text the answer may give only together with another, its date).
 
 ## UI
 

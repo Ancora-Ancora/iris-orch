@@ -1,6 +1,9 @@
-# knowledge
+# knowledge Specification
 
-## ADDED Requirements
+## Purpose
+Knowledge lets IRIS answer from the person's own documents: they are indexed from one folder, searched by meaning, and cited in a form the program checks, with their dates.
+
+## Requirements
 
 ### Requirement: Ingestion of documents
 `ingest(paths)` SHALL segment and index Markdown and text files by a configurable `ChunkPolicy` and report files and segments indexed and an error for each path that failed (R4). A failed file SHALL NOT count, nor leave segments. A file indexed again SHALL replace its earlier segments.
@@ -17,6 +20,23 @@
 - **GIVEN** a file already indexed and then shortened
 - **WHEN** it is indexed again
 - **THEN** none of its earlier segments is found
+
+### Requirement: Index in use while it changes
+A program that searches SHALL find what another program indexed meanwhile, without being started again. Reading SHALL NOT change the index. An index made anew SHALL take the place of the one there only when finished; if no document could be indexed, the earlier one SHALL stay.
+
+#### Scenario: Indexed by another program
+- **GIVEN** an open program that has already searched
+- **WHEN** another one indexes changed documents
+- **THEN** the next search finds the new texts by their own meaning
+
+#### Scenario: New model whose service is down
+- **GIVEN** an index of one model
+- **WHEN** it is made anew with another and no embedding can be had
+- **THEN** the command ends with an error and the earlier index is still there
+
+#### Scenario: Path outside the folder
+- **WHEN** a path outside the folder of the documents is given
+- **THEN** it is an error and no indexed document changes
 
 ### Requirement: Relevant segments
 `Retriever.search` SHALL return at most `k` segments, the most similar first, with their cosine similarity, and none below the threshold (R5, R8). Measures of retrieval SHALL be said to count the document of origin, not the passage.

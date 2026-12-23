@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Documents are indexed in a local Chroma, with embeddings asked of OpenAI
