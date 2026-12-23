@@ -108,6 +108,22 @@ _Avoid_: context budget (that is the size of one request), quota, limit (alone)
 The whole record of one finished run, kept on this computer to be looked at later: request, turns, calls, outcomes, tokens, duration and cost.
 _Avoid_: log, history, report
 
+**Goal**:
+A task together with how to tell that it is done: its text, registered checks and a rubric.
+_Avoid_: request (what the person writes), objective
+
+**Completion marker**:
+The text `[GOAL_COMPLETE]` with which the model declares a goal finished. A declaration, never a proof.
+_Avoid_: done flag, stop token
+
+**Verification**:
+The judgement on whether a run completed its goal: completed, incomplete or verification failed. Apart from the stop reason, which says why the loop ended.
+_Avoid_: evaluation, validation, check (alone)
+
+**Evaluation case**:
+An input with expectations a program can check, on the result, on the path or on both. The suite runs them together and writes a report.
+_Avoid_: test, example, benchmark
+
 ## Memory
 
 **Memory**:
