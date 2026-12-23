@@ -41,7 +41,7 @@ One request of the person pursued by the agent loop until it stops: its turns, t
 _Avoid_: session, conversation, job, task
 
 **Conversation**:
-A sequence of messages between the person and IRIS in which each request is pursued by its own run and later ones build on the earlier; it ends when the person closes it. Its messages are not kept; the memories, the profile and the records it wrote are. Closing a page that shows it does not close it.
+A sequence of messages between the person and IRIS in which each request is pursued by its own run and later ones build on the earlier; it ends when the person closes it. Its messages are kept only in a checkpoint; the memories, the profile and the records it wrote always are. Closing a page that shows it does not close it.
 _Avoid_: session, chat (except the command's name), thread
 
 **Turn**:
@@ -117,6 +117,10 @@ _Avoid_: search (that is the web's), load
 **Owner**:
 The person a memory, a profile or a record belongs to. The program sets it when it starts; IRIS never chooses it.
 _Avoid_: user id (in prose), account, mode
+
+**Checkpoint**:
+What is saved of a conversation so that the same one can be taken up again, also by another program: its messages as IRIS had them in context, its archive and what the person saw. A new conversation never receives it.
+_Avoid_: memory, backup, snapshot, session
 
 ## Models
 
