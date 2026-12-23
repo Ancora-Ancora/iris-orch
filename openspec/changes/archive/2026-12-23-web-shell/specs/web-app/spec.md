@@ -14,6 +14,18 @@ The page SHALL have a menu with these entries, in order: `Nuova conversazione`, 
 - **WHEN** the person chooses `Archivio`
 - **THEN** that entry is marked as the current one, also for assistive technology
 
+### Requirement: Open Conversation in the menu
+When the open Conversation has requests, the menu SHALL show it after the other groups, by its first request on one line, and choosing it SHALL show the Conversation.
+
+#### Scenario: Back from another view
+- **GIVEN** a Conversation whose first request is `Ricordami di chiamare il dentista`, and the page on `Archivio`
+- **WHEN** the person chooses `Ricordami di chiamare il dentista` in the menu
+- **THEN** the Conversation is shown
+
+#### Scenario: Empty Conversation in the menu
+- **WHEN** the open Conversation has no requests
+- **THEN** the menu shows no entry for it
+
 ### Requirement: Entries not yet available
 An entry whose feature does not exist yet, and `Allega` in the box, SHALL be visible in its place, dimmed but legible (contrast at least 4.5 to 1), outside the order of the keyboard and with no effect when chosen. It SHALL say `Non ancora disponibile` on hover and to assistive technology. Only `Nuova conversazione`, `In attesa`, `Archivio`, `Posta in uscita` and `Tema` are available.
 
@@ -23,7 +35,7 @@ An entry whose feature does not exist yet, and `Allega` in the box, SHALL be vis
 
 #### Scenario: Read by assistive technology
 - **WHEN** a screen reader reads the menu
-- **THEN** it reads `Memoria` followed by `Non ancora disponibile`, and Tab goes from `Posta in uscita` to `Tema`
+- **THEN** it reads `Memoria` followed by `Non ancora disponibile`, and Tab never stops on it
 
 ### Requirement: Views of the page
 The Conversation, `In attesa`, `Archivio` and `Posta in uscita` SHALL be views of the one page, each with an address that reloading keeps and that the browser's Back returns to. An unknown address SHALL show the Conversation. Changing view SHALL NOT stop a Run, lose the text being written or stop the updates. The title at the top SHALL be the name of the view; for the Conversation, its first request, or `Nuova conversazione` when empty.

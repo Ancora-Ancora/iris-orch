@@ -28,7 +28,7 @@ See proposal.md for the why. The page is `iris/web/static/index.html` with `styl
 
 **Notices.** `IRIS non risponde` stands above every view; the refusals stay with the box. The two `role=status` regions stay outside the views.
 
-**New Conversation.** With no exchanges, the entry only shows the Conversation; else the dialog of today, whose code does not change, and after the confirmation the Conversation view.
+**New Conversation.** With no exchanges, the entry only shows the Conversation; else the dialog of today, whose code does not change, and after the confirmation the Conversation view. The way back to a Conversation with requests is its own entry in the menu, where the saved ones will be from slice 12 on (found in the build: the prototype had only the browser's Back).
 
 **Theme before the first drawing.** `theme.js` is a small classic script in the `<head>`, not a module, so it runs before the body is drawn. It sets `data-theme` (`light` or `dark`) on the root from `localStorage` or from the system, and follows the system while that is the choice. The colours are custom properties in two blocks of `style.css`. `localStorage` is read and written inside `try`: without it, the defaults.
 
@@ -57,7 +57,7 @@ N/A - no dependent repos touched.
 
 ### shell
 
-- **Interface**: `iris/web/static/shell.js` exports `openShell({ onShow, onUncover })`, called once, `showView(name)` and `currentView()`. A view is a `<section data-view="<name>" data-title="...">` in `<main>`; an available entry is an `<a href="#<name>" data-entry="<name>">` in the menu. `onShow(name)` is called after a view is shown, the first included; `onUncover()` after the drawer closes or the Conversation is shown again. Invariants: exactly one view is visible; a fragment that names no section shows the Conversation, whose name is the empty string; the entry of the visible view has `aria-current="page"`. It throws nothing: without storage it uses the defaults. A later slice enables its entry by turning the `<span>` into an `<a>`, adding its `<section>`, and drawing it in `app.js`.
+- **Interface**: `iris/web/static/shell.js` exports `openShell({ onShow, onUncover })`, called once, `showView(name)`, `currentView()`, `nameView(name, title)`, which changes the title of a view, and `markMenu(marked)`, which marks the button of the menu. A view is a `<section data-view="<name>" data-title="...">` in `<main>`; an available entry is an `<a href="#<name>" data-entry="<name>">` in the menu. `onShow(name)` is called after a view is shown, the first included; `onUncover()` after the drawer closes or the Conversation is shown again. Invariants: exactly one view is visible; a fragment that names no section shows the Conversation, whose name is the empty string; the entry of the visible view has `aria-current="page"`. It throws nothing: without storage it uses the defaults. A later slice enables its entry by turning the `<span>` into an `<a>`, adding its `<section>`, and drawing it in `app.js`.
 - **Seam**: the file `shell.js`; it knows nothing of Conversations, and `app.js` knows nothing of the drawer, the fragments or the storage. No adapters.
 - **Rejected**: a registry in JavaScript that generates menu and views (`register({name, title, icon, draw})`): moves Italian words into the code, against the rule of `iris-app/CLAUDE.md`, and the page would be empty without the script. A menu sent by the server with its enabled entries: a new route and state for something that changes only with the code.
 - **Callers**: slices 12 to 19, each for its own entries.

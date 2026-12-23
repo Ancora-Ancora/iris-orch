@@ -80,7 +80,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 8 | 04-context-b | IRIS holds a long conversation without losing what matters: protected messages, compaction into summaries with the original archived, restart from a clean context with a handoff, and an interactive chat command | app | no | 7 | – | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.8 | 2026-12-18 16:46 | 2026-12-19 16:05 | 1.7 |
 | 9 | web-conversation | One command opens a local page where the person holds a Conversation: requests and answers, steps live and then folded, a column with what was done, messages to keep in mind, narrow layout; critical calls are denied and the page says so | app | no | 8 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3.5 | medium | 1.5–3 | done | iris-aex.9 | 2026-12-19 15:26 | 2026-12-20 21:25 | 3 |
 | 10 | web-approval | The page asks in the thread before a critical call, showing its real effect; one yes approves that call only, every doubt is a denial | app | no | 9 | prototype docs/prototypes/conversation-screen.md | L | 1.5–3 | medium | 1.5–3 | done | iris-aex.10 | 2026-12-20 21:27 | 2026-12-23 09:39 | 4.5 |
-| 11 | web-shell | The page takes the look of the course's reference screen: side menu with every entry of the finished product, those without a feature yet visible but disabled; Pending, Archive, Outbox and Theme work | app | no | 10 | prototype docs/prototypes/web-shell.md | L | 2–4 | medium | 1.5–3 | in progress | iris-aex.11 |  |  |  |
+| 11 | web-shell | The page takes the look of the course's reference screen: side menu with every entry of the finished product, those without a feature yet visible but disabled; Pending, Archive, Outbox and Theme work | app | no | 10 | prototype docs/prototypes/web-shell.md | L | 2–4 | medium | 1.5–3 | done | iris-aex.11 | 2026-12-23 10:43 | 2026-12-23 11:11 | 0.5 |
 | 12 | 05-memory | IRIS remembers across sessions: selective memories behind recall, a user profile, persistent notes and saved Conversations, each user's data apart; menu entries Memory and saved Conversations | app | no | 11 | prototype | L | 2.5–5 | medium |  | planned | iris-aex.12 |  |  |  |
 | 13 | 06-verification | IRIS can be measured and checks its own completion: an evaluation suite with telemetry, a completion check, a rubric judge and a run budget; menu entries Runs and Evaluations | app | no | 12 | prototype | XL | 3.5–7 | medium |  | planned | iris-aex.13 |  |  |  |
 | 14 | 07-framework-rag | The loop runs on LangChain behind the same contract, and IRIS searches the user's documents, citing its sources; memory by meaning and real web search; menu entry Knowledge | app | no | 13 | prototype | XL | 4–8 | low |  | planned | iris-aex.14 |  |  |  |
@@ -107,12 +107,13 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | 04-context-b | 0.1 |  |  | 0.2 | 0.1 | 1.1 | 0.1 | 0.1 |  | 0.1 |  |  | 1.7 |
 | web-conversation | 0.1 | 0.4 |  | 0.1 | 0 | 1.5 | 0.5 | 0.2 |  | 0.1 |  |  | 3 |
 | web-approval | 0.4 |  |  | 0.1 | 0.1 | 1.2 | 1.7 | 0.7 | 0.2 | 0.1 |  |  | 4.5 |
+| web-shell |  |  |  | 0.2 |  | 0.1 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 
 ## Total
 
 - Estimate: 60.8–123 h
-- Forecast: 55.4–94.4 h
-- Progress: 10/20 slices; actual 16.4 h vs. estimated 21.8–45 h
+- Forecast: 53.9–90.9 h
+- Progress: 11/20 slices; actual 16.9 h vs. estimated 23.8–49 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -306,3 +307,4 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-23 revised (trigger: explicit request, lessons L12 to L20 read whole): added slices 11 `web-shell` (our own, from the course's reference screen) and 12 to 20, one per course spec `spec-05` to `spec-13`, in course order, each depending on the previous one; XL slices kept whole by user decision, the split decided at each grill; OpenAI everywhere, embeddings included, Claude not extended past slice 13 (ADR-0003 amended); 39–78 h added, from the actuals of slices 7 to 10.
 - 2026-12-23 web-approval done: actual 4.5 h vs. estimate 1.5–3 h (+50%); verify passed at the tenth run; integrated through the pull request https://github.com/Ancora-Ancora/iris-app/pull/1 (merge `c2ca275`).
 - 2026-12-23 web-shell proposed: 1.5–3 h (was 2–4 h), from its three tasks and the actuals of slices 9 (3 h, server and page from nothing) and 10; no server or loop change. The grill's choices were delegated by the user; the course adds nothing to this slice.
+- 2026-12-23 web-shell done: actual 0.5 h vs. estimate 1.5–3 h, read from the times of the commits (the phases ran without their commands, so `mra-effort measure` attributes nothing); five bugs found by the reviews and fixed, verify passed at the second run; integrated through the pull request https://github.com/Ancora-Ancora/iris-app/pull/2 (merge `0e43fe8`).
