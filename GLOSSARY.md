@@ -135,7 +135,7 @@ A passage of a document, found by meaning and named by document and position.
 _Avoid_: chunk (outside the code), paragraph
 
 **Citation**:
-Words quoted in an answer together with the segment they come from, checked by the program.
+Words quoted in an answer together with the segment they come from, checked by the program. When only the document is named, the program looks for the segment. The name of a document without quoted words is a mention, not a citation.
 _Avoid_: reference, link, footnote
 
 ## Memory
