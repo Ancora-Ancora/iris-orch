@@ -187,3 +187,11 @@ Compaction SHALL be configured like the other settings, with the same precedence
 #### Scenario: No key for the real one
 - **WHEN** `IRIS_WEB_SEARCH` is `openai` and there is no OpenAI key
 - **THEN** the command ends with an error naming what is missing, before any request
+
+### Requirement: Folders of files and Readings
+`IRIS_FILES` (default `data/files/` in the project), with a folder for each Owner, and `IRIS_READINGS` (default `data/readings/`) SHALL be read like the other settings. Both defaults SHALL be ignored by git.
+
+#### Scenario: Folder chosen
+- **GIVEN** `IRIS_FILES` set to another folder
+- **WHEN** a file is attached
+- **THEN** it is under that folder, in that of its Owner
