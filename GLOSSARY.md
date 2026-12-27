@@ -146,6 +146,14 @@ _Avoid_: extraction (outside the code), OCR, parsing
 A file the person gives together with a request. IRIS may read it in that conversation and later, but it is not among the documents it searches.
 _Avoid_: upload, document (that is one IRIS may search), media
 
+**Workspace**:
+The folder of one owner where IRIS puts the files it produces. Its tools cannot leave it, whatever path the model asks for. The files stay until the person deletes them.
+_Avoid_: attachments (that is what the person gives), documents folder (that is what IRIS searches), sandbox
+
+**Created document**:
+A PDF or DOCX that IRIS wrote in the workspace because the person asked for it. It is not among the documents IRIS searches, so IRIS never cites itself as a source.
+_Avoid_: document (alone), export, report, attachment
+
 ## Memory
 
 **Memory**:

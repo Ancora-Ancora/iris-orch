@@ -94,7 +94,7 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 18 | 07-framework-rag-c | Memories are found by meaning and web search is real, chosen by configuration | app | no | 17 | sketch | M | 1–2 | medium |  | done | iris-aex.24 | 2026-12-23 16:54 | 2026-12-23 17:26 | 0.5 |
 | 19 | knowledge-dates-citations | A document's date written as `data:` counts and a wrong form is an error, and a citation that names only the document is checked | app | no | 18 | – | S | 0.5–1 | high | 0.5–1 | done | iris-aex.27 | 2026-12-23 20:59 | 2026-12-24 11:31 | 1.1 |
 | 20 | 08-multimodal-a | IRIS reads images and PDFs, choosing between text and vision with a reason, cites the page they come from and says what the reading cost; the Attach button | app | no | 19 | sketch | L | 1.5–3 | medium | 1.5–3 | done | iris-aex.15 | 2026-12-23 21:09 | 2026-12-26 21:03 | 6.7 |
-| 21 | 08-multimodal-b | IRIS writes PDF and DOCX documents in the person's own folder, which its tools cannot leave; menu entry Files | app | no | 20 | sketch | M | 1–2 | medium |  | planned | iris-aex.25 |  |  |  |
+| 21 | 08-multimodal-b | IRIS writes PDF and DOCX documents in the person's own folder, which its tools cannot leave; menu entry Files | app | no | 20 | sketch | M | 1–2 | medium | 1–2 | done | iris-aex.25 | 2026-12-26 21:19 | 2026-12-27 21:58 | 6.8 |
 | 22 | 08-multimodal-c | The chunking of the documents is chosen by measuring it on PDFs with tables, counting only the citations that support the value | app | no | 21 | – | M | 0.8–1.5 | medium |  | planned | iris-aex.26 |  |  |  |
 | 23 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 22 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.16 |  |  |  |
 | 24 | 10-async-jobs | IRIS works in the background: jobs that survive a restart, wait for an Approval and go on until verified, also on a schedule; menu entries Activities and Schedules | app | no | 23 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.17 |  |  |  |
@@ -128,12 +128,13 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | 07-framework-rag-c |  |  |  | 0.1 |  | 0.2 | 0.1 | 0.1 |  |  |  |  | 0.5 |
 | knowledge-dates-citations | 0.2 |  |  | 0.1 | 0 | 0.6 | 0.2 | 0 |  | 0 |  |  | 1.1 |
 | 08-multimodal-a | 0.1 |  |  | 0.1 | 0.1 | 0.9 | 2.6 | 2.8 |  |  |  | 0.1 | 6.7 |
+| 08-multimodal-b | 0.2 |  |  | 0.1 | 0.1 | 3.6 | 1.8 | 0.7 | 0.3 | 0.1 |  |  | 6.8 |
 
 ## Total
 
 - Estimate: 61.1–123.5 h
-- Forecast: 54.9–80.6 h
-- Progress: 20/27 slices; actual 29.1 h vs. estimated 35.3–72 h
+- Forecast: 60.7–85.4 h
+- Progress: 21/27 slices; actual 35.9 h vs. estimated 36.3–74 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -351,3 +352,5 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-24 knowledge-dates-citations done: actual 1.1 h vs. estimate 0.5–1 h (+10%), measured by `mra-effort` and confirmed by the user, without 0.1 h of commands of no phase and the unattributed stretches, which belong to other work; four bugs found by the reviews of build and verify, fixed; verify passed at the second run; integrated through https://github.com/Ancora-Ancora/iris-app/pull/18 (merge `379eb8e`). Minor leftovers are in `iris-2yr`, not a slice.
 - 2026-12-24 08-multimodal-a proposed: 1.5–3 h confirmed, eight tasks (reference: `07-framework-rag-b`, five tasks in 1 h); textual Reading by `pdfplumber`, visual by the model page by page (ADR-0017), Attachments as files of their Owner (ADR-0018); choices delegated by the user.
 - 2026-12-26 08-multimodal-a done: actual 6.7 h vs. estimate 1.5–3 h (+123%), measured by `mra-effort` and confirmed by the user; the build took 0.9 h, verify and fix 5.4 h: about ten more rounds, most of them on how text in columns is told from a list in a PDF; integrated through https://github.com/Ancora-Ancora/iris-app/pull/19 (merge `780ef0e`). Minor leftovers are in `iris-2yr`, `iris-j3x`, `iris-5fc`, `iris-v6t` and `iris-u2e`, not a slice.
+- 2026-12-26 08-multimodal-b proposed: 1–2 h confirmed, five tasks (reference: `07-framework-rag-b`, five tasks in 1 h; the overrun of `08-multimodal-a` came from guessing the layout of PDFs, which writing one does not need); module design of the Workspace done, for `09-deep-agent-skills` too; settled in the design: a PDF also refuses right-to-left text and characters beyond U+FFFF, which ReportLab spoils in silence (ADR-0019 made precise).
+- 2026-12-27 08-multimodal-b done: actual 6.8 h vs. estimate 1–2 h (+240%), measured by `mra-effort` and confirmed by the user, without 0.2 h of commands and questions of no phase; the build took 3.6 h, and eight failed verify runs with their fixes 2.4 h, the last ones on small side effects of the fix before; integrated through https://github.com/Ancora-Ancora/iris-app/pull/20 (open). Still by hand: a created DOCX opened in Word. Minor leftovers are in `iris-e4b`, `iris-wdg` and `iris-5g1`, not a slice.
