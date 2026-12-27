@@ -9,6 +9,8 @@ argument-hint: <change-id> [bug description]
 
 Fix the change's open bugs one at a time, root cause first, test first.
 
+If `$ARGUMENTS` ends with `/c`, the `mra-clear` mod is not loaded: do nothing of what follows, tell the user to run `/clear`, then this command without `/c`.
+
 ## Steps
 
 1. If `$ARGUMENTS` includes a bug description, file it first: `bd create "<bug>" -t bug --parent <epic> -l repo:<key> -d "<repro>"` (ask which repo if unclear).
@@ -20,7 +22,7 @@ Fix the change's open bugs one at a time, root cause first, test first.
    - Commit citing `<id>` and `<change-id>`; `bd close <id> --reason "<root cause + fix, commit sha>"`, then `bd update <id> --set-metadata models="<role>=<model>; ..."` (see *Record* in `.mra-flow/docs/agents/model-display.md`).
    - A new defect discovered on the way: file it with `--deps discovered-from:<id>`, do not fold it in; one this change did not cause goes outside the epic (`needs-triage`) and is listed at the end. A bug whose fix turns out to be an effort of its own (a redesign, another capability, a contract change) is a roadmap impact: record it as *Roadmap impact* in `.mra-flow/docs/agents/roadmap.md` says instead of fixing it here.
 4. Repeat step 2 until no bug is ready.
-5. End with the `Roadmap impact:` lines, if any, with their `/mra-roadmap` prompt, and the next command: `/mra-verify <change-id>` (always re-verify after fixes).
+5. End with the `Roadmap impact:` lines, if any, with their `/mra-roadmap` prompt, and the next command: `/mra-verify <change-id> /c` (always re-verify after fixes).
 
 ## Choosing the diagnosis skill
 

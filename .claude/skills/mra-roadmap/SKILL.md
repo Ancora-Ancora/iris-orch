@@ -9,6 +9,8 @@ argument-hint: <topic> | <initiative> (revise) | --from <wayfinder-map-epic> | -
 
 Cut the effort in `$ARGUMENTS` into slices, one change each, estimate them and record the result as `docs/roadmap/<initiative>.md` plus an initiative epic with one slice epic per slice. The project has **one** initiative, `go-live` unless the user names it otherwise, and every change is a slice of it (*One initiative per project*). The file format, the size scale, the totals, the actuals and the beads conventions are in `.mra-flow/docs/agents/roadmap.md`: read it first and follow it exactly.
 
+If `$ARGUMENTS` ends with `/c`, the `mra-clear` mod is not loaded: do nothing of what follows, tell the user to run `/clear`, then this command without `/c`.
+
 ## Modes
 
 Pick the mode from `$ARGUMENTS`:
@@ -70,7 +72,7 @@ The initiative is the one roadmap in `docs/roadmap/`, whatever its name. When th
    - prototype notes in `docs/prototypes/` and research notes in `docs/research/` written during the session;
    - `bd epic status` for the initiative epic (every change epic is its child);
    - in retro mode, the actual hours per done slice and the hours so far of the in-progress ones;
-   - the next command: `/mra-grill <change-id of the first slice with no open dependency>`.
+   - the next command: `/mra-grill <change-id of the first slice with no open dependency> /c`.
 
 ## Rules
 
