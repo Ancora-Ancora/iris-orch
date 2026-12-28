@@ -143,8 +143,12 @@ A citation of a value in a table whose extract, the words quoted with the headin
 _Avoid_: valid citation (that is one that holds: its words are in the segment), correct source
 
 **Reading**:
-Turning a document or an image into text IRIS can use, together with where it comes from and what it cost. It is **textual** when it takes the text written in the file, **visual** when a model looks at the page and transcribes it, **automatic** when a declared rule chooses between the two.
+Turning a document or an image into text IRIS can use, together with where it comes from and what it cost. It is **textual** when it takes the text written in the file, with its ruled tables rebuilt, **visual** when a model looks at the page and transcribes it, **automatic** when a declared rule chooses between the two.
 _Avoid_: extraction (outside the code), OCR, parsing
+
+**Ruled table**:
+A table of a document whose cells are parted by drawn lines, so that the program can tell row and column of each value without a model. One with merged cells is ruled, but is not rebuilt.
+_Avoid_: grid, structured table, table (alone, when the borders matter)
 
 **Attachment**:
 A file the person gives together with a request. IRIS may read it in that conversation and later, but it is not among the documents it searches.
