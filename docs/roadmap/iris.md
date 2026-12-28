@@ -95,12 +95,12 @@ One course spec = one slice = one change; change id from the spec name (`spec-00
 | 19 | knowledge-dates-citations | A document's date written as `data:` counts and a wrong form is an error, and a citation that names only the document is checked | app | no | 18 | – | S | 0.5–1 | high | 0.5–1 | done | iris-aex.27 | 2026-12-23 20:59 | 2026-12-24 11:31 | 1.1 |
 | 20 | 08-multimodal-a | IRIS reads images and PDFs, choosing between text and vision with a reason, cites the page they come from and says what the reading cost; the Attach button | app | no | 19 | sketch | L | 1.5–3 | medium | 1.5–3 | done | iris-aex.15 | 2026-12-23 21:09 | 2026-12-26 21:03 | 6.7 |
 | 21 | 08-multimodal-b | IRIS writes PDF and DOCX documents in the person's own folder, which its tools cannot leave; menu entry Files | app | no | 20 | sketch | M | 1–2 | medium | 1–2 | done | iris-aex.25 | 2026-12-26 21:19 | 2026-12-27 21:58 | 6.8 |
-| 22 | 08-multimodal-c | The chunking of the documents is chosen by measuring it on PDFs with tables, counting only the citations that support the value | app | no | 21 | – | M | 0.8–1.5 | medium |  | planned | iris-aex.26 |  |  |  |
-| 23 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 22 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.16 |  |  |  |
-| 24 | 10-async-jobs | IRIS works in the background: jobs that survive a restart, wait for an Approval and go on until verified, also on a schedule; menu entries Activities and Schedules | app | no | 23 | prototype | XL | 4.5–9 | low |  | planned | iris-aex.17 |  |  |  |
-| 25 | 11-security | IRIS withstands misuse: hostile content never becomes a command, permissions and data exits are checked by code, commands run in a sandbox, a delivery gate asks for evidence; menu entry Security | app | no | 24 | prototype | XL | 5–10 | low |  | planned | iris-aex.18 |  |  |  |
-| 26 | 12-deployment | IRIS is online: a service with login and separate users, releases with a way back, monitoring, emergency stop, Telegram and signed webhooks; menu entries Webhook, Operator and Log out | app | no | 25 | prototype | XL | 7–14 | low |  | planned | iris-aex.19 |  |  |  |
-| 27 | 13-subagents | IRIS delegates bounded tasks to sub-agents when it pays off, never widening permissions, within quotas | app | no | 26 | – | L | 3–6 | low |  | planned | iris-aex.20 |  |  |  |
+| 22 | 08-multimodal-c | The chunking of the documents is chosen by measuring it on PDFs with tables, counting only the citations that support the value | app | no | 21 | – | M | 0.8–1.5 | low | 4–7 | done | iris-aex.26 | 2026-12-27 23:03 | 2026-12-28 16:43 | 2.4 |
+| 23 | 09-deep-agent-skills | IRIS runs on deepagents with personal and professional profiles, skills, file tools, a plan and external services over MCP; menu entry Settings | app | no | 22 | prototype | XL | 4.5–9 | low | 10–20 | planned | iris-aex.16 |  |  |  |
+| 24 | 10-async-jobs | IRIS works in the background: jobs that survive a restart, wait for an Approval and go on until verified, also on a schedule; menu entries Activities and Schedules | app | no | 23 | prototype | XL | 4.5–9 | low | 10–20 | planned | iris-aex.17 |  |  |  |
+| 25 | 11-security | IRIS withstands misuse: hostile content never becomes a command, permissions and data exits are checked by code, commands run in a sandbox, a delivery gate asks for evidence; menu entry Security | app | no | 24 | prototype | XL | 5–10 | low | 12–22 | planned | iris-aex.18 |  |  |  |
+| 26 | 12-deployment | IRIS is online: a service with login and separate users, releases with a way back, monitoring, emergency stop, Telegram and signed webhooks; menu entries Webhook, Operator and Log out | app | no | 25 | prototype | XL | 7–14 | low | 16–32 | planned | iris-aex.19 |  |  |  |
+| 27 | 13-subagents | IRIS delegates bounded tasks to sub-agents when it pays off, never widening permissions, within quotas | app | no | 26 | – | L | 3–6 | low | 5–11 | planned | iris-aex.20 |  |  |  |
 
 ## Actuals by phase
 
@@ -129,12 +129,13 @@ Effective hours per phase, written by `mra-effort record` at archive.
 | knowledge-dates-citations | 0.2 |  |  | 0.1 | 0 | 0.6 | 0.2 | 0 |  | 0 |  |  | 1.1 |
 | 08-multimodal-a | 0.1 |  |  | 0.1 | 0.1 | 0.9 | 2.6 | 2.8 |  |  |  | 0.1 | 6.7 |
 | 08-multimodal-b | 0.2 |  |  | 0.1 | 0.1 | 3.6 | 1.8 | 0.7 | 0.3 | 0.1 |  |  | 6.8 |
+| 08-multimodal-c | 0.1 |  |  | 0.2 | 0.1 | 1.5 | 0.4 | 0.2 |  | 0 |  |  | 2.4 |
 
 ## Total
 
 - Estimate: 61.1–123.5 h
-- Forecast: 60.7–85.4 h
-- Progress: 21/27 slices; actual 35.9 h vs. estimated 36.3–74 h
+- Forecast: 91.3–143.3 h
+- Progress: 22/27 slices; actual 38.3 h vs. estimated 37.1–75.5 h
 - Period: 2026-12-13 18:23 → in progress (UTC)
 
 ## Assumptions
@@ -158,6 +159,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-23 web-approval done: actual 4.5 h vs. estimate 1.5–3 h, the first slice over its upper bound: 2.4 h went to ten verify runs and their fixes, against 1.2 h of build. Late findings came from the real browser (double clicks and taps on an answer not yet read, a rotated phone), so a slice whose page takes irreversible answers needs those cases in its grill. The measure needs the logs of three folders, for the renames of 2026-12-22: `-home-pc-source-repos-iris`, `-home-pc-source-repos-iris-orch` and `-home-pc-source-repos-iris-iris-orch`. Left out: stretches with no command (devcontainer, renames, questions, the resumed handoff of 2026-12-23) and the two `/mra-roadmap` sessions. Parked outside the slice, small: `iris-3d6`, `iris-ba2`, `iris-2ri`, more notes in `iris-5fw`.
 - Slices 11 to 20 are sized from the actuals, not from the size scale: `spec-04` (17 ACs, no screen) took 2.6 h in all, `web-conversation` 3 h, `web-approval` about 2.6 h so far with 4 bugs open. Size names the cut; XL marks the slices likely to be split at their grill.
 - Slices 11 to 21 assume: an OpenAI key with prepaid credit before slice 12 (the user tops up 5 dollars; whether it lasts to slice 21 is not known); Docker for the sandbox of `11-security`; a host and a Telegram bot for `12-deployment`; Claude not carried past slice 13.
+- 2026-12-27: slices 22 to 27 are re-estimated in *Revised (h)*, their original ranges kept. Reference class: the slices with a page or a new library measured from the session logs, `web-approval` (4.5 h), `08-multimodal-a` (6.7 h) and `08-multimodal-b` (6.8 h). Slices 11 to 18 (0.5–1 h) are a weak reference: their hours were read from the times of the commits. An XL slice is counted as its split candidates, one change each. `/mra-propose` replaces these ranges from `tasks.md`.
 
 ## Risks and open points
 
@@ -304,6 +306,9 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - [slices 23–26] XL by choice: long verifications and more fix rounds are likely; decide on a split at each grill.
 - [slices 16, 23] Two framework migrations under a fixed contract (CS9): the loop's own fields beyond the course (ADR-0007) must survive them.
 - [all] A later lesson may ship a revised reference spec: the newest wins, reviewed with `/mra-roadmap`.
+- [all] Fixes that bring new bugs: verify and fix took 5.4 h of the 6.7 h of `08-multimodal-a` (48 bugs) and 2.5 h of the 6.8 h of `08-multimodal-b` (23 bugs, the last three failed verify runs for one P4 bug each). After two fixes of the same rule, decide the rule as a whole again before a third.
+- [slice 22] Its result depends on how the tables of the PDFs are read, the part that cost most in `08-multimodal-a`.
+- [slices 23–26] With the ranges of 2026-12-27 a split is advised at each grill; the decision stays there.
 
 ## Log
 
@@ -354,3 +359,7 @@ Effective hours per phase, written by `mra-effort record` at archive.
 - 2026-12-26 08-multimodal-a done: actual 6.7 h vs. estimate 1.5–3 h (+123%), measured by `mra-effort` and confirmed by the user; the build took 0.9 h, verify and fix 5.4 h: about ten more rounds, most of them on how text in columns is told from a list in a PDF; integrated through https://github.com/Ancora-Ancora/iris-app/pull/19 (merge `780ef0e`). Minor leftovers are in `iris-2yr`, `iris-j3x`, `iris-5fc`, `iris-v6t` and `iris-u2e`, not a slice.
 - 2026-12-26 08-multimodal-b proposed: 1–2 h confirmed, five tasks (reference: `07-framework-rag-b`, five tasks in 1 h; the overrun of `08-multimodal-a` came from guessing the layout of PDFs, which writing one does not need); module design of the Workspace done, for `09-deep-agent-skills` too; settled in the design: a PDF also refuses right-to-left text and characters beyond U+FFFF, which ReportLab spoils in silence (ADR-0019 made precise).
 - 2026-12-27 08-multimodal-b done: actual 6.8 h vs. estimate 1–2 h (+240%), measured by `mra-effort` and confirmed by the user, without 0.2 h of commands and questions of no phase; the build took 3.6 h, and eight failed verify runs with their fixes 2.4 h, the last ones on small side effects of the fix before; integrated through https://github.com/Ancora-Ancora/iris-app/pull/20 (merge `18d518d`). Still by hand: a created DOCX opened in Word. Minor leftovers are in `iris-e4b`, `iris-wdg` and `iris-5g1`, not a slice.
+- 2026-12-27 revised (trigger: roadmap impact from the archive of `08-multimodal-b`): only the ranges of the open slices change, confirmed by the user; cut, order and dependencies stay. *Revised (h)*: 08-multimodal-c 2–4 (was 0.8–1.5, confidence medium → low), 09-deep-agent-skills 10–20 (was 4.5–9), 10-async-jobs 10–20 (was 4.5–9), 11-security 12–22 (was 5–10), 12-deployment 16–32 (was 7–14), 13-subagents 5–11 (was 3–6); work left 55–109 h (was 24.8–49.5 h).
+- 2026-12-27 08-multimodal-b: processed roadmap impact (archive 2026-12-27): larger: the open slices re-estimated from the measured actuals of slices 10, 20 and 21; no slice added, split or dropped.
+- 2026-12-27 08-multimodal-c proposed: 4–7 h (was 2–4, original 0.8–1.5), seven tasks; reference: `08-multimodal-a` (6.7 h) and `08-multimodal-b` (6.8 h, five tasks). Reasons: it touches the matcher of the Citations, where a fix easily brings a new bug, adds a chunking, a line in the page, a corpus drawn by us and a comparison with a live run. Size M holds, no split.
+- 2026-12-28 08-multimodal-c done: actual 2.4 h vs. estimate 0.8–1.5 h (+60%), under the revised 4–7 h, measured by `mra-effort` and confirmed by the user, without 0.5 h of commands and questions of no phase, all before the grill; three verify runs, eight bugs. The chunking chosen by measure is `table` 1200/100, by one cell found over `table` 800/100. Integrated through https://github.com/Ancora-Ancora/iris-app/pull/21 (open). Minor leftovers are in `iris-9p3`, `iris-zm9`, `iris-578` and `iris-wf4`, not a slice.

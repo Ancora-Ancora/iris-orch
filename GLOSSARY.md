@@ -131,12 +131,16 @@ A file of the person that IRIS may search, with the date it declares. What it sa
 _Avoid_: file (alone), source
 
 **Segment**:
-A passage of a document, found by meaning and named by document and position. In a document with pages it never crosses from one to the next, and says which one it comes from.
+A passage of a document, found by meaning and named by document and position. In a document with pages it never crosses from one to the next, and says which one it comes from. One that goes on with a table may repeat its headings.
 _Avoid_: chunk (outside the code), paragraph
 
 **Citation**:
 Words quoted in an answer together with the segment they come from, checked by the program. When only the document is named, the program looks for the segment. The name of a document without quoted words is a mention, not a citation.
 _Avoid_: reference, link, footnote
+
+**Supporting citation**:
+A citation of a value in a table whose extract, the words quoted with the headings of their table, holds the value on the row of its heading and the heading of its column. One of the right document without them is a citation, but not a proof of the value.
+_Avoid_: valid citation (that is one that holds: its words are in the segment), correct source
 
 **Reading**:
 Turning a document or an image into text IRIS can use, together with where it comes from and what it cost. It is **textual** when it takes the text written in the file, **visual** when a model looks at the page and transcribes it, **automatic** when a declared rule chooses between the two.
